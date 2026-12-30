@@ -835,6 +835,8 @@
  .ipa-letter-language button[aria-pressed=true] { background:#f9e7ee; color:#923650; border-color:#d9a4b7; font-weight:600; }
  .ipa-letter-language button:focus-visible { outline:2px solid #a13a58; outline-offset:2px; }
  .ipa-signature-note { font-size:12px; line-height:1.4; color:#626873; margin:4px 0 0; }
+ .ipa-flow-header h1 { font-size:15px; font-weight:600; line-height:1.35; letter-spacing:0; }
+ @media(max-width:639px) { .ipa-flow-header h1 { font-size:14px; font-weight:500; } }
 </style>
 </head>
 <body class="text-slate-900 min-h-[100dvh] flex flex-col items-center">
@@ -1658,7 +1660,7 @@ Examples of completion time:
                 text: {
                     bm: `Maklumat Penghantar (anda):
 * Nama penuh:
-* Alamat surat-menyurat:
+* Alamat penuh:
 
 Maklumat Penerima:
 * Nama penerima:
@@ -1679,7 +1681,7 @@ Isi / Butiran penting yang perlu dimasukkan:
 Surat BM/BI?`,
                     en: `Sender Information (You):
 * Full Name:
-* Mailing Address:
+* Full address:
 
 Recipient Information:
 * Recipient Name:
@@ -1707,7 +1709,7 @@ Malay or English letter?`
 * Nama penuh:
 * Jawatan semasa:
 * ID Pekerja (pilihan/tak wajib):
-* Alamat surat-menyurat:
+* Alamat penuh:
 
 *Maklumat Syarikat*
 * Nama syarikat:
@@ -1730,7 +1732,7 @@ Surat BM/BI?
 * Full Name:
 * Current Position:
 * Employee ID (optional):
-* Mailing Address:
+* Full address:
 
 *Company Information*
 * Company Name:
@@ -1754,7 +1756,7 @@ Malay or English letter?
                 text: {
                     bm: `*Maklumat Waris (Penghantar Surat)*
 * Nama penuh:
-* Alamat surat-menyurat:
+* Alamat penuh:
 * Hubungan dengan pelajar (contoh: ibu/bapa/penjaga):
 
 *Maklumat Penerima*
@@ -1772,7 +1774,7 @@ Malay or English letter?
 * Tarikh surat:`,
                     en: `*Guardian Information (Letter Sender)*
 * Full Name:
-* Mailing Address:
+* Full address:
 * Relationship with student (e.g., mother/father/guardian):
 
 *Recipient Information*
@@ -2332,7 +2334,7 @@ function fieldMarkup(f){
         else if(/^(?:Nombor Telefon|Phone Number)$/i.test(label))placeholder=currentLang==='bm'?'Cth: 0123456789':'E.g. 0123456789';
         else if(/^(?:E-mel|Email)$/i.test(label))placeholder=currentLang==='bm'?'Cth: ali@email.com':'E.g. ali@email.com';
         else if(/^(?:Bandar & Negeri Semasa|Current City & State)$/i.test(label))placeholder=currentLang==='bm'?'Cth: Shah Alam, Selangor':'E.g. Shah Alam, Selangor';
-        else if(/^(?:Alamat penuh|Full Address|Alamat surat-menyurat|Mailing Address)$/i.test(label))placeholder=currentLang==='bm'?'Alamat surat-menyurat':'Mailing address';
+        else if(/^(?:Alamat penuh|Full Address|Alamat surat-menyurat|Mailing Address)$/i.test(label))placeholder=currentLang==='bm'?'Cth: No. 12, Jalan Melati, Shah Alam':'E.g. No. 12, Jalan Melati, Shah Alam';
         placeholder=placeholder||placeholderFor(label);const attrs=' id="'+id+'" data-fill-key="'+f.key+'" autocomplete="off"'+(placeholder?' placeholder="'+safeText(placeholder)+'"':'');
         const mode=f.kind==='text'&&/(?:Tahun|Year)\s*(?:Tamat|Bermula|Dijangka Tamat|of Completion|of Entry|Expected)/i.test(label)?'numeric':f.kind;
         const control=f.mode==='score'?'<select'+attrs+'><option value="">'+(currentLang==='bm'?'Pilih tahap':'Choose level')+'</option>'+(currentLang==='bm'?['Tiada','Asas','Baik','Fasih']:['None','Basic','Good','Fluent']).map(v=>'<option value="'+safeText(v)+'">'+safeText(v)+'</option>').join('')+'</select>':f.kind==='long' ? '<textarea'+attrs+' rows="2"></textarea>' : '<input'+attrs+' type="text" '+(mode!=='text'?'inputmode="'+mode+'"':'')+'>';
