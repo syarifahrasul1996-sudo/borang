@@ -1770,8 +1770,49 @@ Malay or English letter?`
         if (/(?:alamat|address|tugasan|daily tasks|peranan|role|sebab|reason|butiran|details|purpose|tujuan|projek|description|content)/i.test(label)) return 'long';
         return 'text';
     }
+    // Examples use the business timezone, regardless of the customer's device timezone.
+    function exampleOrderTime(now=new Date()){
+        const hour=3600000,offset=8*hour;
+        let wall=new Date(Math.ceil((now.getTime()+offset)/hour)*hour);
+        const h=wall.getUTCHours();
+        if(h<8)wall.setUTCHours(8,0,0,0);
+        else if(h>21){wall.setUTCDate(wall.getUTCDate()+1);wall.setUTCHours(8,0,0,0);}
+        return wall;
+    }
+    function formatExampleTime(wall,lang){
+        const en=lang==='en',h=wall.getUTCHours();
+        const days=en?['Sunday','Monday','Tuesday','Wednesday','Thursday','Friday','Saturday']:['Ahad','Isnin','Selasa','Rabu','Khamis','Jumaat','Sabtu'];
+        const months=en?['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec']:['Jan','Feb','Mac','Apr','Mei','Jun','Jul','Ogos','Sep','Okt','Nov','Dis'];
+        const time=en?(h%12||12)+' '+(h<12?'AM':'PM'):h===0?'12 tengah malam':h===12?'12 tengah hari':(h%12||12)+' '+(h<12?'pagi':h<19?'petang':'malam');
+        return days[wall.getUTCDay()]+', '+wall.getUTCDate()+' '+months[wall.getUTCMonth()]+' '+wall.getUTCFullYear()+', '+time;
+    }
+    function currentManualTemplate(page,lang,now=new Date()){
+        const original=templates[page].text[lang];
+        if(page!=='resume'&&page!=='internship')return original;
+        const en=lang==='en',start=exampleOrderTime(now);
+        const packageRows=[
+            ['💰',en?'Budget Resume - 7 Days':'Resume Bajet - 7 Hari',168],
+            ['🐢',en?(page==='internship'?'Non Urgent - 3 Days':'Not Urgent - 3 Days'):'Tak Urgent - 3 Hari',72],
+            ['🐇',en?'Semi Urgent - 2 Days':'Semi Urgent - 2 Hari',48],
+            ['🚗',en?'Urgent - 24 Hours':'Urgent - 24 Jam',24],
+            ['🚀',en?'Super Urgent - 2 Hours':'Super Urgent - 2 Jam',2]
+        ];
+        const example=packageRows.map(([icon,label,hours])=>'* '+icon+' '+label+'\n'+(page==='internship'?'  ':'')+'Order *'+formatExampleTime(start,lang)+'* → '+(en?'Ready':'Siap')+' *'+formatExampleTime(new Date(start.getTime()+hours*3600000),lang)+'*').join('\n\n');
+        return original.replace(/((?:Contoh pengiraan masa siap|Completion time calculation examples|Examples of completion time):\n\n)[\s\S]*?(?=\n\n📌)/,(_,heading)=>heading+example);
+    }
+    function refreshTimeExamples(){
+        if(currentPage!=='resume'&&currentPage!=='internship')return;
+        const raw=currentManualTemplate(currentPage,currentLang);
+        if(formMode==='preview'){
+            const pre=document.querySelector('.ipa-blank-screen .ipa-flow-preview');
+            if(pre&&pre.dataset.timeExample!==raw){formattedPreview(pre,raw.replace(/\n{3,}/g,'\n\n'));pre.dataset.timeExample=raw;}
+        }else if(formMode==='fill'){
+            const pre=document.querySelector('.ipa-guidance-body .ipa-preview-text');
+            if(pre){const model=buildFillModel(currentPage,currentLang,draftFor(currentPage,currentLang));const locked=model.items.filter(item=>item.type==='locked').map(item=>item.line).join('\n');if(pre.textContent!==locked)pre.textContent=locked;}
+        }
+    }
     function buildFillModel(page, lang, draft={values:{},extraWork:0}) {
-        const blank=templates[page].text[lang], lines=blank.split('\n');
+        const blank=currentManualTemplate(page,lang), lines=blank.split('\n');
         const items=[];
         let example=false, locked=false, bulletLabel='', bulletNo=0, workNumber=0, workStart=-1, workEnd=-1;
         let workTemplate=[], workInsert=-1;
@@ -2619,11 +2660,12 @@ function fieldMarkup(f){
                 const modes='<div class="ipa-inline-mode ipa-mode-explained" role="group" aria-label="'+(en?'Form mode':'Cara isi borang')+'"><button type="button" aria-pressed="'+(formMode==='preview')+'" onclick="setFormMode(\'preview\')"><strong>'+(en?'Copy blank form':'Salin borang kosong')+'</strong><small>'+(en?'Fill it in WhatsApp or Notes':'Isi sendiri di WhatsApp atau Notes')+'</small></button><button type="button" aria-pressed="'+(formMode==='fill')+'" onclick="setFormMode(\'fill\')" '+(canFill?'':'disabled')+'><strong>'+(en?'Fill in here':'Isi di sini')+'</strong><small>'+(en?'Complete the form on this page':'Isi terus dalam laman ini')+'</small></button></div>';
                 let body='';
                 if(formMode==='preview'){
-                    body='<section class="ipa-blank-screen"><div class="ipa-flow-actions"><button type="button" class="ipa-flow-primary" onclick="copyText(templates[currentPage].text[currentLang])"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect width="13" height="13" x="8" y="8" rx="2"/><path d="M16 8V5a2 2 0 0 0-2-2H5a2 2 0 0 0-2 2v9a2 2 0 0 0 2 2h3"/></svg>'+safeText(content[currentLang].copyBtn)+'</button><a class="ipa-flow-secondary ipa-whatsapp" href="'+WHATSAPP_URL+'" target="_blank" rel="noopener noreferrer"><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20.6 11.7A8.6 8.6 0 0 1 8 19.3L3.5 20.5l1.2-4.4A8.6 8.6 0 1 1 20.6 11.7Z"/><path d="M8 7.8c.3-.5.7-.5 1-.3l1.2 2.3c.2.3-.1.8-.7 1.3.7 1.4 1.6 2.3 3 3 .5-.6 1-.9 1.3-.7l2.3 1.2c.4.2.1 1.5-.4 1.8-1.1.7-3.6-.4-5.5-2.2C8.2 12.2 7 9.2 8 7.8Z"/></svg>WhatsApp</a></div><pre class="ipa-preview-text ipa-flow-preview"></pre><p class="ipa-review-message">'+safeText(content[currentLang].hint)+'</p></section>';
+                    body='<section class="ipa-blank-screen"><div class="ipa-flow-actions"><button type="button" class="ipa-flow-primary" onclick="copyText(currentManualTemplate(currentPage,currentLang))"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect width="13" height="13" x="8" y="8" rx="2"/><path d="M16 8V5a2 2 0 0 0-2-2H5a2 2 0 0 0-2 2v9a2 2 0 0 0 2 2h3"/></svg>'+safeText(content[currentLang].copyBtn)+'</button><a class="ipa-flow-secondary ipa-whatsapp" href="'+WHATSAPP_URL+'" target="_blank" rel="noopener noreferrer"><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20.6 11.7A8.6 8.6 0 0 1 8 19.3L3.5 20.5l1.2-4.4A8.6 8.6 0 1 1 20.6 11.7Z"/><path d="M8 7.8c.3-.5.7-.5 1-.3l1.2 2.3c.2.3-.1.8-.7 1.3.7 1.4 1.6 2.3 3 3 .5-.6 1-.9 1.3-.7l2.3 1.2c.4.2.1 1.5-.4 1.8-1.1.7-3.6-.4-5.5-2.2C8.2 12.2 7 9.2 8 7.8Z"/></svg>WhatsApp</a></div><pre class="ipa-preview-text ipa-flow-preview"></pre><p class="ipa-review-message">'+safeText(content[currentLang].hint)+'</p></section>';
                 }else body=renderFillPanel(model);
                 root.innerHTML='<div class="ipa-flow-shell">'+header+'<div class="ipa-flow-content">'+modes+(canFill?'':'<p class="ipa-review-message">'+ui.unavailable+'</p>')+body+'</div></div>';
                 if(formMode==='fill')populateFillPanel(model);
-                else if(formMode==='preview')formattedPreview(document.querySelector('.ipa-flow-preview'),template.text[currentLang].replace(/\n{3,}/g,'\n\n'));
+                else if(formMode==='preview')formattedPreview(document.querySelector('.ipa-flow-preview'),currentManualTemplate(currentPage,currentLang).replace(/\n{3,}/g,'\n\n'));
+                refreshTimeExamples();
             }
         }
 
@@ -2639,6 +2681,8 @@ function fieldMarkup(f){
         }
 
         render();
+        setInterval(refreshTimeExamples,15000);
+        document.addEventListener('visibilitychange',()=>{if(!document.hidden)refreshTimeExamples();});
     </script>
 </body>
 </html>
