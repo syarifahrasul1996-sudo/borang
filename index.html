@@ -922,7 +922,13 @@ Malay or English letter?`
                                                 ${content[currentLang].forms[id]}
                                             </span>
                                             <span class="text-xs sm:text-sm font-semibold text-slate-400 group-hover:text-slate-500">
-                                                ${currentLang === 'bm' ? 'Klik untuk copy borang' : 'Click to copy template'}
+                                                ${currentLang === 'bm' ? ({
+                                                    resume: 'Untuk mencari kerja',
+                                                    internship: 'Untuk mencari latihan industri',
+                                                    general: 'Untuk urusan rasmi dan peribadi',
+                                                    resign: 'Untuk berhenti kerja',
+                                                    leave: 'Untuk ketidakhadiran ke sekolah'
+                                                })[id] : 'Click to copy template'}
                                             </span>
                                         </div>
                                     </div>
