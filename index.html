@@ -100,8 +100,9 @@
                 bottom: calc(12px + env(safe-area-inset-bottom, 0px));
                 padding: 12px;
             }
+            html.ipa-form-open #to-top { display: none; }
             #toast {
-                top: calc(64px + env(safe-area-inset-top, 0px));
+                bottom: calc(16px + env(safe-area-inset-bottom, 0px));
                 width: calc(100% - 24px);
             }
             #toast > div {
@@ -863,12 +864,14 @@
  .ipa-flow-header { position:sticky; top:0; }
  .ipa-flow-content { padding-top:12px; }
  .ipa-inline-mode { scroll-margin-top:72px; }
-</style>
+    #toast.ipa-toast-error > div { border-color: #fecaca; }
+        #toast.ipa-toast-error #toast-title { color: #dc2626; }
+    </style>
 </head>
 <body class="text-slate-900 min-h-[100dvh] flex flex-col items-center">
 
     <!-- Notifikasi Toast -->
-    <div id="toast" class="fixed top-6 sm:top-10 left-1/2 -translate-x-1/2 z-50 transition-all duration-700 transform w-[90%] max-w-md opacity-0 pointer-events-none translate-y-[-20px]">
+    <div id="toast" role="status" aria-live="polite" class="fixed bottom-6 sm:bottom-10 left-1/2 -translate-x-1/2 z-50 transition-all duration-300 transform w-[90%] max-w-md opacity-0 pointer-events-none translate-y-[-20px]">
         <div class="bg-white border-2 border-pink-100 text-slate-800 px-6 py-5 rounded-3xl shadow-[0_20px_50px_rgba(219,39,119,0.15)] flex items-center gap-4 mx-auto">
             <div class="bg-pink-500 p-2.5 rounded-2xl shrink-0 shadow-lg shadow-pink-200">
                 <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="text-white"><path d="m12 15 2 2 4-4"/><rect width="14" height="20" x="5" y="2" rx="2"/><path d="M9 2h6"/></svg>
@@ -1001,13 +1004,13 @@ Thank you for reading 💕`;
         const content = {
             bm: {
                 title: "IPA Typing Services",
-                subtitle: "Copy borang anda dan isi dengan maklumat lengkap",
-                copyBtn: "Copy Teks",
+                subtitle: "Pilih borang, isi maklumat anda, dan hantar kepada kami di WhatsApp",
+                copyBtn: "Salin Teks",
                 whatsappBtn: "Hantar Sini (WhatsApp)",
-                copiedMsg: "Berjaya Disalin! Paste ke dalam nota atau dokumen anda, isi, dan hantar semula kepada kami.",
+                copiedMsg: "Tampal dalam nota atau WhatsApp, isi maklumat, dan hantar kepada kami.",
                 backBtn: "Kembali",
                 footer: "IPA Typing Services, EST 2023",
-                toastTitle: "Berjaya!",
+                toastTitle: "Disalin",
                 hint: "💡 Sila copy teks di atas, paste ke dalam WhatsApp atau nota anda, dan isi maklumat yang diperlukan.",
                 forms: {
                     resume: "Borang Resume",
@@ -1019,13 +1022,13 @@ Thank you for reading 💕`;
             },
             en: {
                 title: "IPA Typing Services",
-                subtitle: "Copy your forms and fill them out with complete information",
+                subtitle: "Choose a form, fill in your details, and send it to us on WhatsApp",
                 copyBtn: "Copy Text",
                 whatsappBtn: "Send Here (WhatsApp)",
-                copiedMsg: "Copied! Now paste it into your notes or document, fill in the info, and send it back to us.",
+                copiedMsg: "Paste it into your notes or WhatsApp, fill in your details, and send it to us.",
                 backBtn: "Back",
                 footer: "IPA Typing Services, EST 2023",
-                toastTitle: "Success!",
+                toastTitle: "Copied",
                 hint: "💡 Please copy the text above, paste it into WhatsApp or your notes, and fill in the required details.",
                 forms: {
                     resume: "Resume Form",
@@ -1041,7 +1044,7 @@ Thank you for reading 💕`;
             resume: {
                 title: { bm: "Borang Resume Lengkap", en: "Complete Resume Form" },
                 text: { 
-                    bm: `✨*COPY & PASTE KAT NOTES UNTUK MUDAH ISI*
+                    bm: `✨*SALIN & TAMPAL DALAM NOTA SUPAYA MUDAH DIISI*
 
 ✅ *DOUBLE CHECK MAKLUMAT SEBELUM SEND*
 
@@ -1052,6 +1055,8 @@ Perubahan/Penambahan selepas resume siap akan dikenakan Caj Tambahan
 
 
 *BORANG RESUME*
+
+Resume BM/BI?
 
 🔹 *1. MAKLUMAT DIRI*
 
@@ -1066,6 +1071,7 @@ Perubahan/Penambahan selepas resume siap akan dikenakan Caj Tambahan
 
 *SPM / Setaraf* _(ubah kepada sijil lain kalau tiada SPM)_
 • Nama Sekolah / Institusi:
+• Aliran / Bidang _(jika ada)_:
 • Lokasi (Bandar/Daerah):
 • Tahun Tamat:
 • Keputusan / Gred _(jika cemerlang)_:
@@ -1132,13 +1138,13 @@ _(Sambung kerja 4 dan seterusnya jika ada lebih daripada 3 pengalaman kerja.)_
 
 
 🌍 *5. PENGUASAAN BAHASA*
-_Nilai dari 0 hingga 10 (mahir)_
+_Tulis tahap: Asas, Baik, Sangat Baik atau Fasih_
 
-• Melayu:  /10
-• Inggeris:  /10
-• Mandarin :  /10
-• Bahasa Tamil :  /10
-• Bahasa Lain _(nyatakan)_: ______ /10
+• Melayu: (tahap)
+• Inggeris: (tahap)
+• Mandarin: (tahap)
+• Bahasa Tamil: (tahap)
+• Bahasa Lain _(nyatakan)_: ______ (tahap)
 
 
 📞 *6. RUJUKAN* _(Jika ada)_
@@ -1181,6 +1187,8 @@ Changes/Additions after the resume is ready will incur Additional Charges
 
 *RESUME FORM*
 
+Malay or English resume?
+
 🔹 *1. PERSONAL INFORMATION*
 
 • Full Name:
@@ -1194,6 +1202,7 @@ Changes/Additions after the resume is ready will incur Additional Charges
 
 *SPM / O-Level Equivalent* _(change to other certificate if no SPM)_
 • School / Institution Name:
+• Stream / Field _(if any)_:
 • Location (City/District):
 • Year of Completion:
 • Result / Grade _(if excellent)_:
@@ -1260,13 +1269,13 @@ _(Continue with work 4 and so on if you have more than 3 work experiences.)_
 
 
 🌍 *5. LANGUAGE PROFICIENCY*
-_Rate from 0 to 10 (expert)_
+_Write your level: Basic, Good, Very Good or Fluent_
 
-• Malay:  /10
-• English:  /10
-• Mandarin:  /10
-• Tamil:  /10
-• Other Language _(specify)_: ______ /10
+• Malay: (level)
+• English: (level)
+• Mandarin: (level)
+• Tamil: (level)
+• Other Language _(specify)_: ______ (level)
 
 
 📞 *6. REFERENCES* _(If any)_
@@ -1311,6 +1320,8 @@ Perubahan/Penambahan selepas resume siap akan dikenakan Caj Tambahan
 
 
 *BORANG RESUME INTERNSHIP*
+
+Resume BM/BI?
 
 🔹 *1. MAKLUMAT ANDA*
 
@@ -1399,19 +1410,19 @@ Peranan, Penerangan & Hasil Projek:
   - Komunikasi, Kepimpinan
 
 • *Kemahiran Bahasa*
-_Nilai dari 1 (lemah) hingga 10 (mahir)_
+_Tulis tahap: Asas, Baik, Sangat Baik atau Fasih_
 
 Bahasa Melayu:
-  - Lisan: /10
-  - Penulisan: /10
+  - Lisan: (tahap)
+  - Penulisan: (tahap)
 
 Bahasa Inggeris:
-  - Lisan: /10
-  - Penulisan: /10
+  - Lisan: (tahap)
+  - Penulisan: (tahap)
 
 Bahasa ______:
-  - Lisan: /10
-  - Penulisan: /10
+  - Lisan: (tahap)
+  - Penulisan: (tahap)
 
 
 🏅 *6. PENCAPAIAN / ANUGERAH* _(jika ada)_
@@ -1497,6 +1508,8 @@ Changes/Additions after the resume is ready will incur Additional Charges
 
 
 *INTERNSHIP RESUME FORM*
+
+Malay or English resume?
 
 🔹 *1. YOUR INFORMATION*
 
@@ -1585,19 +1598,19 @@ Role, Description & Project Outcomes:
   - Communication, Leadership
 
 • *Language Skills*
-_Rate from 1 (weak) to 10 (expert)_
+_Write your level: Basic, Good, Very Good or Fluent_
 
 Malay:
-  - Speaking: /10
-  - Writing: /10
+  - Speaking: (level)
+  - Writing: (level)
 
 English:
-  - Speaking: /10
-  - Writing: /10
+  - Speaking: (level)
+  - Writing: (level)
 
 Other Language ______:
-  - Speaking: /10
-  - Writing: /10
+  - Speaking: (level)
+  - Writing: (level)
 
 
 🏅 *6. ACHIEVEMENTS / AWARDS* _(if any)_
@@ -1718,6 +1731,8 @@ Key Details / Content to Include:
 
 > Send a signature image if you want it included directly
 
+(Please fill in as completely as possible. If anything is missing, I will let you know so you can complete it.)
+
 Malay or English letter?`
                 }
             },
@@ -1737,12 +1752,12 @@ Malay or English letter?`
 * Alamat syarikat:
 * Nama atau jawatan penerima (pilihan/tak wajib):
 
-*Notis Pemberhentian*
+*Notis Peletakan Jawatan*
 * Tarikh surat:
 * Tarikh akhir kerja:
 * Tempoh notis:
 
-*Sebab Pemberhentian (pilihan/tak wajib):*
+*Sebab Letak Jawatan (pilihan/tak wajib):*
 
 Surat BM/BI?
 
@@ -1760,7 +1775,7 @@ Surat BM/BI?
 * Company Address:
 * Recipient name or job title (optional):
 
-*Termination Notice*
+*Resignation Notice*
 * Letter Date:
 * Last Working Day:
 * Notice Period (e.g., 1 month / 2 weeks):
@@ -1792,7 +1807,9 @@ Malay or English letter?
 *Cuti*
 * Sebab tidak hadir (contoh: sakit, urusan keluarga, lain-lain):
 * Tarikh cuti:
-* Tarikh surat:`,
+* Tarikh surat:
+
+Surat BM/BI?`,
                     en: `*Guardian Information (Letter Sender)*
 * Full Name:
 * Full address:
@@ -1810,7 +1827,9 @@ Malay or English letter?
 *Leave Details*
 * Reason for Absence (e.g., sick, family matter, others):
 * Absence Dates:
-* Letter Date:`
+* Letter Date:
+
+Malay or English letter?`
                 }
             }
         };
@@ -1901,23 +1920,24 @@ Malay or English letter?
             }else if(/^_\((?:Jika ada pendidikan lebih tinggi|If you have higher education)/i.test(trimmed)){
                 type='field';
                 fields.push(modelField(key+'-extra', fillLabel(trimmed),'after','long'));
-            }else if(/______\s*\/10$/.test(trimmed)){
+            }else if(/______\s*\((?:tahap|level)\)$/.test(trimmed)){
                 type='field';
                 fields.push(modelField(key+'-lang',fillLabel(trimmed.split(':')[0]),'underscore'));
-                fields.push(modelField(key+'-score',(lang==='bm'?'Nilai':'Rating')+' /10','score','numeric'));
+                fields.push(modelField(key+'-score',lang==='bm'?'Tahap':'Proficiency','score','numeric'));
             }else if(/^(?:Bahasa|Other Language) ______:$/.test(trimmed)){
                 type='field';
                 fields.push(modelField(key+'-lang',lang==='bm'?'Bahasa Lain':'Other Language','underscore'));
-            }else if(/\/10$/.test(trimmed)){
+            }else if(/\((?:tahap|level)\)$/.test(trimmed)){
                 type='field';
-                fields.push(modelField(key,fillLabel(trimmed.replace(/\/10$/,''))+' /10','score','numeric'));
+                fields.push(modelField(key,fillLabel(trimmed.replace(/\s*\((?:tahap|level)\)$/,'')),'score','numeric'));
             }else if(/^\s*-\s*$/.test(line)){
                 type='field';
                 bulletNo++;
                 fields.push(modelField(key,(bulletLabel||ordinal)+' '+bulletNo,'bullet','long'));
-            }else if(/^(?:Surat BM\/BI\?|Malay or English letter\?)$/.test(trimmed)){
-                type='field';fields.push(modelField('letter-language',lang==='bm'?'Bahasa surat':'Letter language','letter-language','text'));
-            }else if((page==='resign' && /^\*(?:Sebab Pemberhentian|Reason for Resignation).+:\*$/.test(trimmed))||
+            }else if(/^(?:Surat BM\/BI\?|Malay or English letter\?|Resume BM\/BI\?|Malay or English resume\?)$/.test(trimmed)){
+                const isResumeLang=/resume/i.test(trimmed);
+                type='field';fields.push(modelField('letter-language',isResumeLang?(lang==='bm'?'Bahasa resume':'Resume language'):(lang==='bm'?'Bahasa surat':'Letter language'),'letter-language','text'));
+            }else if((page==='resign' && /^\*(?:Sebab Pemberhentian|Sebab Letak Jawatan|Reason for Resignation).+:\*$/.test(trimmed))||
                      /^(?:•\s+|[*]\s+).+:$/.test(trimmed)||
                      (/^[^*•>_⚠️].+:$/.test(trimmed)
                          && !/^(?:Maklumat Penghantar \(anda\)|Maklumat Penerima|Sender Information \(You\)|Recipient Information|Bahasa Melayu|Bahasa Inggeris|Malay|English):$/.test(trimmed))) {
@@ -1991,7 +2011,7 @@ Malay or English letter?
             if(!value)continue;
             if(f.mode==='certificate')line=line.replace(/\*[^*]+\*/,()=>'*'+value+'*');
             else if(f.mode==='underscore')line=line.replace('______',()=>value);
-            else if(f.mode==='score')line=line.replace(/\/10$/,()=>value);
+            else if(f.mode==='score')line=line.replace(/\((?:tahap|level)\)$/,()=>value);
             else if(f.mode==='bullet'){
                 const m=line.match(/^(\s*-)(\s*)$/);
                 line=m?m[1]+' '+value+m[2]:line+' '+value;
@@ -2019,7 +2039,7 @@ Malay or English letter?
                         if(items.slice(a,b+1).some(it=>it.fields.some(f=>!!values[f.key])))continue;
                     }
                     let line=filledLine(item,values);
-                    if(structuredFilled&&item.fields.some(f=>f.mode==='score')&&!item.fields.some(f=>f.mode==='score'&&values[f.key]))line=line.replace(/\/10\s*$/,'');
+                    if(structuredFilled&&item.fields.some(f=>f.mode==='score')&&!item.fields.some(f=>f.mode==='score'&&values[f.key]))line=line.replace(/\s*\((?:tahap|level)\)\s*$/,'');
                     output.push(line);
                 }
             }
@@ -2032,9 +2052,55 @@ Malay or English letter?
     const formDrafts=Object.create(null);
     let formMode='preview';
     const fillUI={
-        bm:{empty:'Borang Kosong',fill:'Isi Borang',copy:'Copy Borang Diisi',copied:'Borang diisi telah disalin. Tampal sendiri dalam WhatsApp.',memory:'Maklumat hanya kekal dalam tab ini sehingga halaman dimuat semula. Copy borang diisi, kemudian tampal sendiri di WhatsApp.',reset:'Kosongkan Isian',resetConfirm:'Kosongkan semua isian untuk borang ini?',addWork:'Tambah Pengalaman Kerja',preview:'Pratonton Borang Diisi',locked:'Terma & Syarat (rujukan sahaja)',unavailable:'Isian dalam talian belum tersedia untuk templat ini.'},
-        en:{empty:'Blank Form',fill:'Fill In Form',copy:'Copy Completed Form',copied:'Completed form copied. Paste it yourself in WhatsApp.',memory:'Your entries remain only in this tab until the page is refreshed. Copy the completed form, then paste it yourself into WhatsApp.',reset:'Clear Entries',resetConfirm:'Clear all entries for this form?',addWork:'Add Work Experience',preview:'Completed Form Preview',locked:'Terms & Conditions (read only)',unavailable:'Fill-in is not available for this template.'}
+        bm:{empty:'Borang Kosong',fill:'Isi Borang',copy:'Salin Borang Diisi',copied:'Borang diisi telah disalin. Tampal sendiri dalam WhatsApp.',memory:'Maklumat anda disimpan dalam telefon ini selama 3 hari supaya tidak hilang. Tekan Kosongkan Isian untuk padam.',reset:'Kosongkan Isian',resetConfirm:'Kosongkan semua isian untuk borang ini?',addWork:'Tambah Pengalaman Kerja',preview:'Pratonton Borang Diisi',locked:'Terma & Syarat (rujukan sahaja)',unavailable:'Isian dalam talian belum tersedia untuk templat ini.'},
+        en:{empty:'Blank Form',fill:'Fill In Form',copy:'Copy Completed Form',copied:'Completed form copied. Paste it yourself in WhatsApp.',memory:'Your entries are kept on this device for 3 days so they are not lost. Tap Clear Entries to delete them.',reset:'Clear Entries',resetConfirm:'Clear all entries for this form?',addWork:'Add Work Experience',preview:'Completed Form Preview',locked:'Terms & Conditions (read only)',unavailable:'Fill-in is not available for this template.'}
     };
+    const LEVELS={bm:['Asas','Baik','Sangat Baik','Fasih'],en:['Basic','Good','Very Good','Fluent']};
+    const CERTS={bm:['PMR / PT3','SPM','STPM','STAM','O-Level','A-Level','SKM','Sijil','Asasi / Matrikulasi','Diploma','Ijazah Sarjana Muda','Ijazah Sarjana','Ijazah Doktor Falsafah','Sijil Profesional','Lain-lain'],en:['PMR / PT3','SPM','STPM','STAM','O-Level','A-Level','SKM','Certificate','Foundation / Matriculation','Diploma','Bachelor’s Degree','Master’s Degree','PhD','Professional Certificate','Other']};
+    const DRAFT_STORE='ipa-borang-drafts-v1',DRAFT_DAYS=3;
+    function saveDrafts(){
+        try{localStorage.setItem(DRAFT_STORE,JSON.stringify({saved:Date.now(),drafts:formDrafts}));}catch{}
+    }
+    let saveTimer=0;
+    function saveDraftsSoon(){clearTimeout(saveTimer);saveTimer=setTimeout(saveDrafts,300);}
+    function loadDrafts(){
+        try{
+            const raw=JSON.parse(localStorage.getItem(DRAFT_STORE)||'null');
+            if(!raw||!raw.drafts)return;
+            if(Date.now()-Number(raw.saved||0)>DRAFT_DAYS*864e5){localStorage.removeItem(DRAFT_STORE);return;}
+            for(const [key,d] of Object.entries(raw.drafts)){
+                const base={values:Object.create(null),extraWork:0,extraEducation:0,eduCount:1,workCount:1,languageCount:0,removedEdu:[],removedWork:[],phoneExtras:Object.create(null)};
+                formDrafts[key]=Object.assign(base,d,{values:Object.assign(Object.create(null),d.values||{}),phoneExtras:Object.assign(Object.create(null),d.phoneExtras||{})});
+                formDrafts[key].flowReview=false;formDrafts[key].flowIndex=0;
+            }
+        }catch{}
+    }
+    function translateChoice(value,from,to){
+        for(const list of [LEVELS,CERTS]){const i=list[from].indexOf(value);if(i>=0)return list[to][i];}
+        const old={'Tiada':'','None':'','Fluent':'Fasih','Fasih':'Fluent'}; // older saved answers
+        return value in old?(old[value]||value):value;
+    }
+    function hasEntries(d){return !!d&&(Object.values(d.values).some(Boolean)||Object.values(d.phoneExtras||{}).some(v=>v.some(Boolean)));}
+    // Copy answers to the other language's form, field by field, so switching BM/EN keeps them.
+    function carryDraft(page,from,to){
+        if(page==='landing'||!templates[page])return;
+        const a=draftFor(page,from),b=draftFor(page,to);
+        if(!hasEntries(a))return;
+        for(const k of ['extraWork','extraEducation','eduCount','workCount','languageCount'])b[k]=a[k];
+        b.removedEdu=[...(a.removedEdu||[])];b.removedWork=[...(a.removedWork||[])];
+        const ma=buildFillModel(page,from,a),mb=buildFillModel(page,to,b);
+        const values=Object.create(null),phones=Object.create(null);
+        const n=Math.min(ma.fields.length,mb.fields.length);
+        for(let i=0;i<n;i++){
+            const fa=ma.fields[i],fb=mb.fields[i];
+            if(fa.mode!==fb.mode)break;
+            const v=a.values[fa.key];
+            if(v)values[fb.key]=(fa.mode==='score'||fa.mode==='certificate')?translateChoice(v,from,to):v;
+            if(a.phoneExtras[fa.key])phones[fb.key]=[...a.phoneExtras[fa.key]];
+        }
+        if(a.values['letter-language'])values['letter-language']=a.values['letter-language'];
+        b.values=values;b.phoneExtras=phones;
+    }
     function draftFor(page,lang){
         const key=page+'-'+lang;
         if(!formDrafts[key])formDrafts[key]={values:Object.create(null),extraWork:0,extraEducation:0,eduCount:1,workCount:1,languageCount:0,removedEdu:[],removedWork:[],phoneExtras:Object.create(null)};
@@ -2151,6 +2217,7 @@ Malay or English letter?
         }
         if(!groups.length&&model.fields.length)groups.push({title:en?'DETAILS':'MAKLUMAT',items:model.items});
         const all=[];
+        if(isResume){const chosen=String(values['letter-language']||'').trim();all.push(headingLine(en?'RESUME LANGUAGE':'BAHASA RESUME'),chosen?literal(chosen):none);}
         for(const group of groups){if(!group.title)continue;
             const personal=/^(?:MAKLUMAT DIRI|MAKLUMAT ANDA|PERSONAL INFORMATION|RUJUKAN|REFERENCES)$/.test(group.title);
             const lines=itemLines(group.items,personal);
@@ -2209,7 +2276,7 @@ Malay or English letter?
         let out=records.slice(0,active).map((record,n)=>({record,n})).filter(x=>!removed.includes(x.n)).map(({record,n},displayIndex)=>{
             const heading=record[0];
             const certificate=isEdu&&heading.fields.find(f=>f.mode==='certificate');
-            const cert=certificate?'<label class="ipa-fill-field"><span>'+safeText(certificate.label)+'</span><select autocomplete="off" data-fill-key="'+certificate.key+'"><option value="">'+(currentLang==='bm'?'Pilih Jenis Sijil':'Choose Certificate Type')+'</option>'+(currentLang==='bm'?['SPM','PMR / PT3','STPM','STAM','O-Level','A-Level','SKM','Sijil','Asasi / Matrikulasi','Diploma','Ijazah Sarjana Muda','Ijazah Sarjana','Ijazah Doktor Falsafah','Sijil Profesional','Lain-lain']:['SPM','PMR / PT3','STPM','STAM','O-Level','A-Level','SKM','Certificate','Foundation / Matriculation','Diploma','Bachelor’s Degree','Master’s Degree','PhD','Professional Certificate','Other']).map(v=>'<option value="'+safeText(v)+'">'+safeText(v)+'</option>').join('')+'</select></label>':'';
+            const cert=certificate?'<label class="ipa-fill-field"><span>'+safeText(certificate.label)+'</span><select autocomplete="off" data-fill-key="'+certificate.key+'"><option value="">'+(currentLang==='bm'?'Pilih Jenis Sijil':'Choose Certificate Type')+'</option>'+(currentLang==='bm'?CERTS.bm:CERTS.en).map(v=>'<option value="'+safeText(v)+'">'+safeText(v)+'</option>').join('')+'</select></label>':'';
             const sub='';
             return '<div class="ipa-repeat-record" data-repeat="'+kind+'" data-record="'+n+'"><div class="ipa-record-head"><span>'+safeText(name+' '+(displayIndex+1))+'</span>'+removeButton('removeRecord(\''+kind+'\','+n+')',remove+' '+name+' '+(displayIndex+1))+'</div>'+sub+'<div class="ipa-record-grid">'+cert+renderCompactItems(record.slice(1))+'</div></div>';
         }).join('');
@@ -2266,7 +2333,7 @@ Malay or English letter?
  const en=currentLang==='en',v=label.toLowerCase();
  if(/mula.*bulan|start.*month/.test(v))return en?'E.g. Jan 2020':'Cth: Jan 2020';
  if(/tamat.*bulan|end.*month/.test(v))return en?'E.g. Dec 2022':'Cth: Dis 2022';
- const pairs=[[/nama atau jawatan penerima|recipient name or job title/,'Pengurus HR','HR Manager'],[/id pekerja|employee id/,'EMP123','EMP123'],[/nama penuh|full name/,'Nama penuh anda','Your full name'],[/telefon|phone/,'0123456789','0123456789'],[/e-mel|emel|email/,'ali@email.com','ali@email.com'],[/bandar|lokasi|location|city/,'Shah Alam, Selangor','Shah Alam, Selangor'],[/alamat|address/,'Alamat surat-menyurat','Mailing address'],[/sekolah|school|institusi|institution|universiti|university/,'SMK Seri Maju','SMK Seri Maju'],[/program|bidang|field of study/,'Perakaunan','Accounting'],[/tahun|year/,'2023','2023'],[/gred|grade|cgpa|keputusan|result/,'CGPA 3.50','CGPA 3.50'],[/jawatan|position/,'Pembantu Tadbir','Admin Assistant'],[/syarikat|company/,'ABC Sdn. Bhd.','ABC Sdn. Bhd.'],[/mula|start/,'Jan 2020','Jan 2020'],[/tamat|end|last working/,'Dis 2022','Dec 2022'],[/tarikh|date/,'15/01/2027','15/01/2027'],[/notis|notice/,'1 bulan','1 month'],[/sebab|reason/,'Urusan peribadi','Personal reasons'],[/kelas|class/,'5 Amanah','5 Amanah'],[/nama|name/,'Ahmad Ali','Ahmad Ali'],[/hubungan|relationship/,'Ibu','Mother'],[/bahasa|language/,'Bahasa Arab','Arabic'],[/tujuan|purpose/,'Permohonan','Application'],[/projek|project/,'Projek jualan','Sales project'],[/bm\/bi|malay or english/,'Bahasa Melayu','English']];
+ const pairs=[[/nama atau jawatan penerima|recipient name or job title/,'Pengurus HR','HR Manager'],[/id pekerja|employee id/,'EMP123','EMP123'],[/nama penuh|full name/,'Nama penuh anda','Your full name'],[/telefon|phone/,'0123456789','0123456789'],[/e-mel|emel|email/,'ali@email.com','ali@email.com'],[/bandar|lokasi|location|city/,'Shah Alam, Selangor','Shah Alam, Selangor'],[/alamat|address/,'Alamat surat-menyurat','Mailing address'],[/universiti|university/,'Universiti Malaya','Universiti Malaya'],[/kolej|college|pusat latihan|training/,'Kolej Komuniti Shah Alam','Kolej Komuniti Shah Alam'],[/sekolah|school|institusi|institution/,'SMK Seri Maju','SMK Seri Maju'],[/program|bidang|field of study/,'Perakaunan','Accounting'],[/tahun|year/,'2023','2023'],[/gred|grade|cgpa|keputusan|result/,'CGPA 3.50','CGPA 3.50'],[/jawatan|position/,'Pembantu Tadbir','Admin Assistant'],[/syarikat|company/,'ABC Sdn. Bhd.','ABC Sdn. Bhd.'],[/mula|start/,'Jan 2020','Jan 2020'],[/tamat|end|last working/,'Dis 2022','Dec 2022'],[/tarikh|date/,'15/01/2027','15/01/2027'],[/notis|notice/,'1 bulan','1 month'],[/sebab|reason/,'Urusan peribadi','Personal reasons'],[/kelas|class/,'5 Amanah','5 Amanah'],[/nama|name/,'Ahmad Ali','Ahmad Ali'],[/hubungan|relationship/,'Ibu','Mother'],[/bahasa|language/,'Bahasa Arab','Arabic'],[/tujuan|purpose/,'Permohonan','Application'],[/projek|project/,'Projek jualan','Sales project'],[/bm\/bi|malay or english/,'Bahasa Melayu','English']];
  const match=pairs.find(p=>p[0].test(v));return match?(en?'E.g. ':'Cth: ')+match[en?2:1]:(en?'Enter relevant information':'Isikan maklumat berkaitan');
 }
 function cleanBulletLine(line){return String(line).replace(/^\s*(?:(?:[-•*–—]|\d+[.)])\s*)+/,'').trim();}
@@ -2364,7 +2431,7 @@ function fieldMarkup(f){
         const noticeHelper=currentPage==='resign'&&/^(?:Tempoh notis|Notice Period)\b/i.test(label);
         placeholder=placeholder||placeholderFor(label);const attrs=' id="'+id+'" data-fill-key="'+f.key+'" autocomplete="off"'+(noticeHelper?' aria-describedby="'+id+'-hint"':'')+(placeholder?' placeholder="'+safeText(placeholder)+'"':'');
         const mode=f.kind==='text'&&/(?:Tahun|Year)\s*(?:Tamat|Bermula|Dijangka Tamat|of Completion|of Entry|Expected)/i.test(label)?'numeric':f.kind;
-        const control=f.mode==='score'?'<select'+attrs+'><option value="">'+(currentLang==='bm'?'Pilih tahap':'Choose level')+'</option>'+(currentLang==='bm'?['Tiada','Asas','Baik','Fasih']:['None','Basic','Good','Fluent']).map(v=>'<option value="'+safeText(v)+'">'+safeText(v)+'</option>').join('')+'</select>':f.kind==='long' ? '<textarea'+attrs+' rows="2"></textarea>' : '<input'+attrs+' type="text" '+(mode!=='text'?'inputmode="'+mode+'"':'')+'>';
+        const control=f.mode==='score'?'<select'+attrs+'><option value="">'+(currentLang==='bm'?'Pilih tahap':'Choose level')+'</option>'+(currentLang==='bm'?LEVELS.bm:LEVELS.en).map(v=>'<option value="'+safeText(v)+'">'+safeText(v)+'</option>').join('')+'</select>':f.kind==='long' ? '<textarea'+attrs+' rows="2"></textarea>' : '<input'+attrs+' type="text" '+(mode!=='text'?'inputmode="'+mode+'"':'')+'>';
         const full=f.kind==='long'||/^(?:Nama Penuh|Full Name|Nombor Telefon|Phone Number)$/i.test(label);
         const markup='<label class="ipa-fill-field'+(full?' ipa-fill-field-wide':'')+(f.mode==='score'?' ipa-language-score':'')+'" for="'+id+'"><span>'+safeText(label)+(optional?' <span class="ipa-optional-badge" title="'+safeText(optional[0].trim())+'">'+(currentLang==='bm'?'PILIHAN':'OPTIONAL')+'</span>':'')+'</span>'+control+(noticeHelper?'<small class="ipa-notice-helper" id="'+id+'-hint">'+(currentLang==='bm'?'Sahkan tempoh notis dengan majikan sebelum mengisi.':'Confirm the notice period with your employer before completing this field.')+'</small>':'')+'</label>';
         return /^(?:Nombor Telefon|Phone Number)$/i.test(label)?'<div class="ipa-phone-fields">'+markup+phoneExtraMarkup(f.key)+'</div>':markup;
@@ -2451,7 +2518,7 @@ function fieldMarkup(f){
         panel.querySelectorAll('[data-fill-key]').forEach(control=>{
             control.value=draft.values[control.dataset.fillKey]||'';
             control.addEventListener('input',()=>{
-                draft.values[control.dataset.fillKey]=control.value;
+                draft.values[control.dataset.fillKey]=control.value;saveDraftsSoon();
                 if(control.tagName==='TEXTAREA')resizeListInput(control);
                 formatCompletedPreview(model,draft);
                 updateFillProgress(panel,model,draft);
@@ -2463,7 +2530,7 @@ function fieldMarkup(f){
         panel.querySelectorAll('[data-phone-key]').forEach(control=>{
             const key=control.dataset.phoneKey,index=Number(control.dataset.phoneIndex);
             control.value=draft.phoneExtras[key]?.[index]||'';
-            control.addEventListener('input',()=>{draft.phoneExtras[key][index]=control.value;formatCompletedPreview(model,draft);});
+            control.addEventListener('input',()=>{draft.phoneExtras[key][index]=control.value;saveDraftsSoon();formatCompletedPreview(model,draft);});
         });
         panel.querySelectorAll('input[inputmode="tel"]').forEach(control=>{
             control.addEventListener('paste',event=>{
@@ -2528,9 +2595,10 @@ function fieldMarkup(f){
         const draft=draftFor(currentPage,currentLang),hasValues=Object.values(draft.values).some(Boolean)||Object.values(draft.phoneExtras||{}).some(v=>v.some(Boolean));
         if(!hasValues&&draft.eduCount===1&&draft.workCount===1&&!draft.languageCount&&!draft.removedEdu.length&&!draft.removedWork.length&&!Object.values(draft.phoneExtras||{}).some(v=>v.length))return;
         const reset=()=>{
-            if(['general','resign','leave'].includes(currentPage)){delete draftFor(currentPage,'bm').values['letter-language'];delete draftFor(currentPage,'en').values['letter-language'];}
+            if(['general','resign','leave','resume','internship'].includes(currentPage)){delete draftFor(currentPage,'bm').values['letter-language'];delete draftFor(currentPage,'en').values['letter-language'];}
             draft.values=Object.create(null);draft.phoneExtras=Object.create(null);
             draft.extraWork=0;draft.extraEducation=0;draft.eduCount=1;draft.workCount=1;draft.languageCount=0;draft.removedEdu=[];draft.removedWork=[];draft.flowIndex=0;draft.flowReview=false;
+            delete formDrafts[currentPage+'-'+(currentLang==='bm'?'en':'bm')];saveDrafts();
             render();window.scrollTo({top:0,behavior:'auto'});
         };
         if(hasValues)openConfirmDialog(currentLang==='en'?'Clear entries?':'Kosongkan isian?',currentLang==='en'?'All entries in this form will be cleared.':'Semua isian borang ini akan dikosongkan.',currentLang==='en'?'Clear':'Kosongkan',reset);
@@ -2579,13 +2647,14 @@ function fieldMarkup(f){
         if(status){status.hidden=false;status.textContent=en?'Copying form…':'Menyalin borang…';}
         copyForWhatsApp(link.message,ok=>{
             if(status&&status.isConnected){
-                status.textContent=ok?(link.tooLong?(en?'Form copied. Open WhatsApp and paste it.':'Borang disalin. Buka WhatsApp dan tampal.'):(en?'Form copied. If the composer does not open, paste it in WhatsApp.':'Borang disalin. Jika WhatsApp tidak dibuka dengan teks, tampal sendiri.')):(en?'Clipboard access failed. WhatsApp will still open. If needed, copy manually from the preview.':'Salinan gagal. WhatsApp masih akan dibuka. Jika perlu, salin secara manual daripada pratonton.');
+                status.textContent=ok?(link.tooLong?(en?'Form copied. In WhatsApp, press and hold the message box, then tap Paste.':'Borang disalin. Dalam WhatsApp, tekan lama pada ruang mesej, kemudian tekan Tampal.'):(en?'Form copied. If the composer does not open, paste it in WhatsApp.':'Borang disalin. Jika WhatsApp tidak dibuka dengan teks, tampal sendiri.')):(en?'Clipboard access failed. WhatsApp will still open. If needed, copy manually from the preview.':'Salinan gagal. WhatsApp masih akan dibuka. Jika perlu, salin secara manual daripada pratonton.');
             }
             if(link.tooLong&&fallback){fallback.hidden=false;}
         });
         if(link.tooLong){
-            event.preventDefault();
-            if(fallback){fallback.hidden=false;fallback.scrollIntoView({block:'nearest'});}
+            // Too long to pre-fill: the form is copied, so open an empty chat for the customer to paste into.
+            if(fallback){fallback.hidden=false;}
+            event.currentTarget.href=WHATSAPP_URL;
             return;
         }
         if(fallback)fallback.hidden=true;
@@ -2616,29 +2685,37 @@ function fieldMarkup(f){
         document.addEventListener('focusin',updateBackToTop);
         document.addEventListener('focusout',()=>requestAnimationFrame(updateBackToTop));
 
-        function showToast(title, msg) {
+        let toastTimer=0;
+        function showToast(title, msg, ok = true) {
             const toast = document.getElementById('toast');
+            toast.classList.toggle('ipa-toast-error', !ok);
+            clearTimeout(toastTimer);
             document.getElementById('toast-title').innerText = title;
             document.getElementById('toast-msg').innerText = msg;
             toast.classList.remove('opacity-0', 'pointer-events-none', 'translate-y-[-20px]');
             toast.classList.add('opacity-100', 'translate-y-0');
-            setTimeout(() => {
+            toastTimer = setTimeout(() => {
                 toast.classList.add('opacity-0', 'pointer-events-none', 'translate-y-[-20px]');
                 toast.classList.remove('opacity-100', 'translate-y-0');
-            }, 4000);
+            }, ok ? 4000 : 8000);
         }
 
         function copyText(text, message = content[currentLang].copiedMsg) {
-            const el = document.createElement('textarea');
-            el.value = text;
-            document.body.appendChild(el);
-            el.select();
-            document.execCommand('copy');
-            document.body.removeChild(el);
-            showToast(content[currentLang].toastTitle, message);
+            copyForWhatsApp(text, ok => {
+                if(ok) showToast(content[currentLang].toastTitle, message, true);
+                else showToast(currentLang==='bm'?'Belum disalin':'Not copied', currentLang==='bm'?'Telefon anda tidak benarkan salinan. Tekan lama pada teks borang, pilih Salin, dan tampal dalam WhatsApp.':'Your phone blocked the copy. Press and hold the form text, choose Copy, then paste it in WhatsApp.', false);
+            });
         }
 
-        function navigateTo(page) {
+        function navigateTo(page, fromHistory = false) {
+            if (!fromHistory) {
+                if (page === 'landing') {
+                    if (history.state && history.state.ipaForm) { history.back(); return; }
+                    if (location.hash) history.replaceState(null, '', location.pathname + location.search);
+                } else if (location.hash !== '#' + page) {
+                    history.pushState({ ipaForm: page }, '', '#' + page);
+                }
+            }
             currentPage = page;
             formMode = 'preview';
             const backBtn = document.getElementById('floating-back');
@@ -2654,12 +2731,15 @@ function fieldMarkup(f){
         }
 
         function toggleLang() {
+            const fromLang=currentLang;
             currentLang = currentLang === 'bm' ? 'en' : 'bm';
+            carryDraft(currentPage,fromLang,currentLang);saveDraftsSoon();
             if(currentPage !== 'landing' && formMode==='fill' && !buildFillModel(currentPage,currentLang,draftFor(currentPage,currentLang)).fields.length)formMode='preview';
             render();
         }
 
         function render() {
+            saveDraftsSoon();
             const root = document.getElementById('app-root');
             document.getElementById('lang-label').innerText = currentLang === 'bm' ? 'EN' : 'BM';
             document.getElementById('ipa-landing-lang').setAttribute('aria-label',currentLang==='bm'?'Tukar ke English':'Switch to Bahasa Melayu');
@@ -2727,6 +2807,11 @@ function fieldMarkup(f){
                             `).join('')}
                         </div>
 
+                        <a href="${WHATSAPP_URL}" target="_blank" rel="noopener" class="ipa-home-wa mt-6 sm:mt-8 w-full flex items-center justify-center gap-3 p-4 sm:p-5 rounded-[1.5rem] bg-emerald-500 hover:bg-emerald-600 active:scale-[.99] text-white font-bold text-base sm:text-lg shadow-lg shadow-emerald-100 transition-all">
+                            <svg width="22" height="22" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2Zm0 18.2a8.2 8.2 0 0 1-4.2-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2Zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8s-.4-.1-.6.1-.7.8-.8 1-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.3-.4.2-.4.6-1.3.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5a1 1 0 0 0-.7.3 3 3 0 0 0-.9 2.2 5.2 5.2 0 0 0 1.1 2.7 11.8 11.8 0 0 0 4.5 4c1.7.7 2.3.8 3.2.6a2.7 2.7 0 0 0 1.8-1.2 2.2 2.2 0 0 0 .1-1.3c0-.1-.2-.2-.4-.3Z"/></svg>
+                            ${currentLang === 'bm' ? 'Ada soalan? Tanya kami di WhatsApp' : 'Have a question? Ask us on WhatsApp'}
+                        </a>
+
                         <footer class="mt-20 sm:mt-32 text-center w-full px-4 border-t border-slate-100 pt-10">
                             <p class="text-slate-400 text-xs sm:text-sm font-bold tracking-widest mb-8 uppercase">${content[currentLang].footer}</p>
                             <div class="flex gap-4 sm:gap-8 justify-center">
@@ -2771,7 +2856,12 @@ function fieldMarkup(f){
             return icons[id] || '';
         }
 
-        render();
+        loadDrafts();
+        window.addEventListener('popstate', () => {
+            const page = location.hash.slice(1);
+            navigateTo(templates[page] ? page : 'landing', true);
+        });
+        { const page = location.hash.slice(1); if (templates[page]) { navigateTo(page, true); } else render(); }
         setInterval(refreshTimeExamples,15000);
         document.addEventListener('visibilitychange',()=>{if(!document.hidden)refreshTimeExamples();});
     </script>
