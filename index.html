@@ -887,6 +887,14 @@
  .ipa-flow-actions .ipa-whatsapp svg,.ipa-home-wa svg { background:linear-gradient(135deg,#3dcc72,#1f9d55); box-shadow:0 6px 14px -6px rgba(31,157,85,.6); }
  .ipa-home-wa { display:inline-flex; align-items:center; margin-top:20px; padding:8px 16px 8px 9px; min-height:54px; font-size:14px; line-height:1.3; }
  .ipa-home-wa svg { width:36px; height:36px; padding:9px; }
+ /* Fill mode end: WhatsApp button first, then the form preview under it. */
+ .ipa-flow-shell .ipa-fill-end .ipa-combined-action { order:1; }
+ .ipa-flow-shell .ipa-fill-end .ipa-review-message { order:2; }
+ .ipa-flow-shell .ipa-fill-end .ipa-wa-copy-status { order:3; }
+ .ipa-flow-shell .ipa-fill-end .ipa-wa-fallback { order:4; }
+ .ipa-flow-shell .ipa-fill-end .ipa-review-details { order:5; }
+ .ipa-flow-shell .ipa-fill-end .ipa-guidance { order:6; }
+ .ipa-flow-shell .ipa-fill-end .ipa-flow-reset { order:7; }
     </style>
 </head>
 <body class="text-slate-900 min-h-[100dvh] flex flex-col items-center">
