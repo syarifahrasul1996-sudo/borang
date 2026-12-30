@@ -114,8 +114,10 @@
                 font-size: 13px;
             }
             #app-root .ipa-landing {
-                padding: calc(68px + env(safe-area-inset-top, 0px)) 12px calc(24px + env(safe-area-inset-bottom, 0px));
+                padding: calc(12px + env(safe-area-inset-top, 0px)) 12px calc(24px + env(safe-area-inset-bottom, 0px));
             }
+            #floating-ui::before { content: none; }
+            #ipa-landing-lang { position: absolute; }
             #app-root .ipa-landing header {
                 flex-direction: row;
                 align-items: center;
@@ -130,6 +132,13 @@
             }
             #app-root .ipa-landing header > div:last-child {
                 min-width: 0;
+                display: block;
+            }
+            #app-root .ipa-landing header > div:last-child::before {
+                content: "";
+                float: right;
+                width: 66px;
+                height: 42px;
             }
             #app-root .ipa-landing h1 {
                 font-size: clamp(21px, 5.5vw, 26px);
@@ -849,6 +858,7 @@
  .ipa-language-pill,#floating-ui > .ipa-language-pill:first-child,.ipa-flow-header .ipa-language-pill { display:flex; align-items:center; justify-content:center; gap:4px; width:58px; min-width:58px; height:44px; min-height:44px; padding:4px; border:1px solid #e9e8ed; border-radius:12px; background:#fff; color:#465064; font:700 11px/1 Poppins,sans-serif; box-shadow:0 3px 10px #f1dce644; }
  .ipa-language-globe { display:grid; place-items:center; width:22px; height:22px; color:#ec4899; background:#fdf2f8; border-radius:7px; flex:none; }
  .ipa-language-pill:hover { border-color:#e9a1bd; background:#fff8fb; }
+ .ipa-fill-guide strong { font-weight:700; color:#1f2937; }
  .ipa-language-pill:focus-visible { outline:2px solid #a13a58; outline-offset:2px; }
  .ipa-flow-header { grid-template-columns:58px minmax(0,1fr) 58px; }
  .ipa-flow-header .ipa-flow-back { justify-self:start; }
@@ -1058,8 +1068,6 @@ Perubahan/Penambahan selepas resume siap akan dikenakan Caj Tambahan
 
 *BORANG RESUME*
 
-Resume BM/BI?
-
 🔹 *1. MAKLUMAT DIRI*
 
 • Nama Penuh:
@@ -1188,8 +1196,6 @@ Changes/Additions after the resume is ready will incur Additional Charges
 
 
 *RESUME FORM*
-
-Malay or English resume?
 
 🔹 *1. PERSONAL INFORMATION*
 
@@ -1322,8 +1328,6 @@ Perubahan/Penambahan selepas resume siap akan dikenakan Caj Tambahan
 
 
 *BORANG RESUME INTERNSHIP*
-
-Resume BM/BI?
 
 🔹 *1. MAKLUMAT ANDA*
 
@@ -1510,8 +1514,6 @@ Changes/Additions after the resume is ready will incur Additional Charges
 
 
 *INTERNSHIP RESUME FORM*
-
-Malay or English resume?
 
 🔹 *1. YOUR INFORMATION*
 
@@ -2218,7 +2220,6 @@ Malay or English letter?`
         }
         if(!groups.length&&model.fields.length)groups.push({title:en?'DETAILS':'MAKLUMAT',items:model.items});
         const all=[];
-        if(isResume){const chosen=String(values['letter-language']||'').trim();all.push(headingLine(en?'RESUME LANGUAGE':'BAHASA RESUME'),chosen?literal(chosen):none);}
         for(const group of groups){if(!group.title)continue;
             const personal=/^(?:MAKLUMAT DIRI|MAKLUMAT ANDA|PERSONAL INFORMATION|RUJUKAN|REFERENCES)$/.test(group.title);
             const lines=itemLines(group.items,personal);
@@ -2250,8 +2251,8 @@ Malay or English letter?`
             // Fill-in mode: the guide only asks to double check and warns about the extra charge.
             const en=currentLang==='en';
             groups[0].items=[
-                {type:'guide',line:en?'✅ Double check all your details before you send.':'✅ Semak semula semua maklumat sebelum hantar.',fields:[]},
-                {type:'guide',line:en?'🚨 Make sure everything is complete and correct. Changes or additions after the resume is done will be charged extra.':'🚨 Pastikan semua maklumat lengkap dan tepat. Perubahan atau penambahan selepas resume siap akan dikenakan caj tambahan.',fields:[]},
+                {type:'guide',line:en?'✅ **Double check** all your details before you send.':'✅ **Semak semula** semua maklumat sebelum hantar.',fields:[]},
+                {type:'guide',line:en?'🚨 Make sure everything is **complete and correct**. Changes or additions after the resume is done will be **charged extra**.':'🚨 Pastikan semua maklumat **lengkap dan tepat**. Perubahan atau penambahan selepas resume siap akan dikenakan **caj tambahan**.',fields:[]},
                 ...groups[0].items.filter(it=>it.fields&&it.fields.length)
             ];
         }
@@ -2455,6 +2456,7 @@ function fieldMarkup(f){
             return text+item.fields.map(fieldMarkup).join('');
         }
         if(item.type==='heading')return '<h3 class="ipa-fill-heading">'+safeText(fillLabel(item.line))+'</h3>';
+        if(item.type==='guide')return '<p class="ipa-fill-note ipa-fill-guide">'+safeText(item.line).replace(/\*\*(.+?)\*\*/g,'<strong>$1</strong>')+'</p>';
         return '<p class="ipa-fill-note">'+safeText(item.line)+'</p>';
     }
     function renderFillPanel(model){
