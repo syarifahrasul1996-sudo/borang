@@ -289,7 +289,581 @@
             body { scroll-behavior: auto; }
             #app-root .fade-in-content { animation: none; }
         }
-    </style>
+        /* Fill-in is entirely local to the current browser tab. */
+        .ipa-preview-text, #app-root .ipa-form-paper pre {
+            font-family: 'Poppins', sans-serif;
+            font-size: 14px;
+            line-height: 1.7;
+            white-space: pre-wrap;
+            overflow-wrap: anywhere;
+        }
+        .ipa-form-mode {
+            display: flex;
+            gap: 6px;
+            flex-wrap: wrap;
+            align-items: stretch;
+            margin-top: 10px;
+        }
+        .ipa-form-mode button {
+            border: 1px solid #d8dee8;
+            background: #fff;
+            color: #475569;
+            border-radius: 10px;
+            min-height: 44px;
+            padding: 9px 12px;
+            font-size: 13px;
+            font-weight: 700;
+            line-height: 1.3;
+        }
+        .ipa-form-mode button[aria-pressed="true"] {
+            border-color: #be185d;
+            color: #9d174d;
+            background: #fdf2f8;
+        }
+        .ipa-form-mode button:disabled {
+            opacity: .5;
+            cursor: not-allowed;
+        }
+        .ipa-fill-panel {
+            width: 100%;
+            min-width: 0;
+            display: flex;
+            flex-direction: column;
+            gap: 14px;
+        }
+        .ipa-fill-privacy {
+            background: #f8fafc;
+            color: #475569;
+            border: 1px solid #e2e8f0;
+            border-radius: 12px;
+            padding: 12px 14px;
+            font-size: 13px;
+            line-height: 1.5;
+        }
+        .ipa-fill-fields {
+            display: flex;
+            flex-direction: column;
+            gap: 12px;
+        }
+        .ipa-fill-heading {
+            color: #9d174d;
+            border-bottom: 1px solid #fce7f3;
+            font-size: 16px;
+            line-height: 1.4;
+            padding-bottom: 8px;
+            margin-top: 14px;
+            font-weight: 700;
+            overflow-wrap: anywhere;
+        }
+        .ipa-fill-note {
+            color: #475569;
+            font-size: 13px;
+            line-height: 1.55;
+            white-space: pre-wrap;
+            overflow-wrap: anywhere;
+        }
+        .ipa-fill-field {
+            display: flex;
+            flex-direction: column;
+            gap: 6px;
+            color: #334155;
+            font-size: 14px;
+            font-weight: 600;
+            line-height: 1.45;
+            min-width: 0;
+        }
+        .ipa-fill-field input, .ipa-fill-field textarea {
+            width: 100%;
+            min-width: 0;
+            border: 1px solid #cbd5e1;
+            padding: 12px;
+            border-radius: 10px;
+            min-height: 48px;
+            font: 400 16px/1.5 'Poppins', sans-serif;
+            color: #0f172a;
+            background: #fff;
+            overflow-wrap: anywhere;
+            scroll-margin-top: 96px;
+            scroll-margin-bottom: 28px;
+        }
+        .ipa-fill-field textarea { resize: vertical; }
+        .ipa-fill-field input:focus, .ipa-fill-field textarea:focus {
+            outline: 2px solid #be185d;
+            outline-offset: 1px;
+            border-color: #be185d;
+        }
+        .ipa-fill-details {
+            border: 1px solid #d8dee8;
+            padding: 12px;
+            border-radius: 12px;
+            font-size: 14px;
+        }
+        .ipa-fill-details summary {
+            cursor: pointer;
+            font-weight: 700;
+            color: #334155;
+            min-height: 44px;
+            padding: 10px 0;
+        }
+        .ipa-fill-details pre {
+            margin-top: 8px;
+            overflow-wrap: anywhere;
+            white-space: pre-wrap;
+            color: #334155;
+        }
+        .ipa-fill-extra {
+            display: flex;
+            flex-direction: column;
+            gap: 12px;
+            min-width: 0;
+            scroll-margin-top: 80px;
+        }
+        .ipa-fill-add, .ipa-fill-copy, .ipa-fill-reset {
+            border-radius: 12px;
+            padding: 12px;
+            min-height: 48px;
+            font-size: 14px;
+            font-weight: 700;
+            line-height: 1.4;
+        }
+        .ipa-fill-add {
+            color: #9d174d;
+            background: #fdf2f8;
+            border: 1px solid #f9a8d4;
+        }
+        .ipa-fill-copy { background: #0f172a; color: #fff; }
+        .ipa-fill-reset {
+            background: #fff;
+            color: #475569;
+            border: 1px solid #cbd5e1;
+        }
+        .ipa-fill-footer-actions { display: flex; gap: 8px; flex-wrap: wrap; }
+        .ipa-fill-footer-actions > * { flex: 1 1 150px; }
+        #app-root .ipa-fill-active .ipa-form-toolbar { position: relative; top: auto; }
+        @media (max-width: 639px) {
+            #app-root .ipa-form-mode { display: grid; grid-template-columns: repeat(2, minmax(0,1fr)); gap: 7px; }
+            #app-root .ipa-form-mode button { padding: 8px; min-height: 44px; }
+            #app-root .ipa-form-paper pre, .ipa-preview-text { font-family: 'Poppins', sans-serif; font-size: 14px; line-height: 1.65; }
+            #app-root .ipa-fill-active .ipa-form-body { padding: 8px; }
+            #app-root .ipa-fill-active .ipa-form-paper { padding: 12px; }
+            #app-root .ipa-fill-active .ipa-form-toolbar { position: relative; top: auto; }
+            #app-root .ipa-fill-active .ipa-form-toolbar h2 { font-size: 19px; }
+            #app-root .ipa-fill-active .ipa-form-actions { grid-template-columns: minmax(0, 1fr) minmax(0, 1.15fr); }
+            #app-root .ipa-fill-active .ipa-form-actions > * { align-items: center; min-height: 48px; }
+            #app-root .ipa-fill-field input, #app-root .ipa-fill-field textarea { font-size: 16px; }
+            #app-root .ipa-fill-footer-actions { flex-direction: column; }
+            #app-root .ipa-fill-footer-actions > * { flex: initial; width: 100%; }
+        }
+    
+        .ipa-preview-text strong { font-weight: 750; color: #1e293b; }
+        .ipa-preview-text em { font-style: italic; }
+        .ipa-preview-heading { font-size: 1.08em; color:#9d174d; }
+        .ipa-fill-section { min-width:0; border:1px solid #d8dee8; border-radius:14px; padding:0 12px; background:#fff; scroll-margin-top:20px; }
+        .ipa-fill-section summary { min-height:48px; padding:12px 0; display:flex; align-items:center; justify-content:space-between; gap:8px; cursor:pointer; color:#334155; font-size:14px; font-weight:700; list-style:none; }
+        .ipa-fill-section summary::-webkit-details-marker { display:none; }
+        .ipa-fill-section summary::after { content:'+'; font-size:19px; line-height:1; color:#9d174d; }
+        .ipa-fill-section[open] summary::after { content:'−'; }
+        .ipa-fill-section summary span:first-child { flex:1; min-width:0; overflow-wrap:anywhere; }
+        .ipa-group-count { color:#64748b; font-size:12px; font-weight:600; white-space:nowrap; }
+        .ipa-fill-section-body { display:flex; flex-direction:column; gap:12px; padding:8px 0 16px; border-top:1px solid #e2e8f0; min-width:0; }
+        .ipa-fill-progress { display:grid; gap:5px; color:#475569; font-size:13px; font-weight:600; }
+        .ipa-fill-progress progress { width:100%; height:7px; accent-color:#be185d; }
+        .ipa-fill-section[open] { border-color:#f9a8d4; }
+    
+        /* Editable form cards, inspired by the supplied Borang Resume Pro reference */
+        #app-root .ipa-fill-active .ipa-form-body { background:#fff7f9; }
+        #app-root .ipa-fill-active .ipa-form-paper { background:transparent; border:0; box-shadow:none; padding:0; }
+        #app-root .ipa-fill-active .ipa-form-paper > .absolute { display:none; }
+        .ipa-fill-panel { gap:16px; }
+        .ipa-fill-fields { gap:14px; }
+        .ipa-fill-section { background:#fff; border:1px solid #e7d8de; border-radius:20px; padding:0 20px; }
+        .ipa-fill-section[open] { border-color:#f08ba5; }
+        .ipa-fill-section summary { min-height:64px; gap:10px; padding:10px 0; color:#202026; }
+        .ipa-fill-section summary span:first-child { flex:initial; }
+        .ipa-fill-section summary .ipa-section-title { flex:1; font-size:18px; font-weight:750; line-height:1.35; min-width:0; overflow-wrap:anywhere; }
+        .ipa-section-badge { display:grid; place-items:center; width:40px; height:40px; min-width:40px; border-radius:15px; background:#a13a58; color:white; font-size:18px; font-weight:700; }
+        .ipa-fill-section summary::after { content:''; min-width:36px; width:36px; height:36px; border-radius:50%; background:#f9e8ef; flex-shrink:0; background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%239b3655' stroke-width='1.7' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m8 10 4 4 4-4'/%3E%3C/svg%3E"); background-repeat:no-repeat; background-position:center; background-size:24px; }
+        .ipa-fill-section[open] summary::after { content:''; transform:rotate(180deg); }
+        .ipa-fill-section-body { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:18px 16px; padding:16px 0 20px; border-top:1px solid #f0e9ec; }
+        .ipa-fill-section-body > :not(.ipa-fill-field), .ipa-fill-section-body > .ipa-fill-field-wide { grid-column:1/-1; }
+        .ipa-fill-field { gap:6px; color:#202026; font-size:15px; font-weight:500; }
+        .ipa-fill-field input, .ipa-fill-field textarea { border:1px solid #e7e3e5; border-radius:12px; padding:12px 14px; background:white; }
+        .ipa-fill-field input::placeholder,.ipa-fill-field textarea::placeholder { color:#9d7482; opacity:1; }
+        .ipa-fill-field input:focus,.ipa-fill-field textarea:focus { outline:2px solid #ad4865; border-color:#ad4865; }
+        .ipa-optional-badge { display:inline-block; border-radius:999px; background:#f7f4f6; border:1px solid #e9dfe4; color:#79495b; padding:1px 7px; font-size:10px; font-weight:700; vertical-align:middle; white-space:nowrap; }
+        .ipa-fill-extra { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:16px; }
+        .ipa-fill-extra > :not(.ipa-fill-field),.ipa-fill-extra > .ipa-fill-field-wide { grid-column:1/-1; }
+        .ipa-fill-progress progress { accent-color:#a13a58; }
+        @media(max-width:639px) {
+            #app-root .ipa-fill-active .ipa-form-paper { padding:0; }
+            .ipa-fill-section { padding:0 12px; border-radius:16px; }
+            .ipa-fill-section summary { min-height:58px; gap:8px; }
+            .ipa-fill-section summary .ipa-section-title { font-size:15px; }
+            .ipa-section-badge { min-width:32px; width:32px; height:32px; border-radius:11px; font-size:15px; }
+            .ipa-fill-section summary::after { min-width:32px; width:32px; height:32px; }
+            .ipa-fill-section-body,.ipa-fill-extra { grid-template-columns:minmax(0,1fr); gap:15px; }
+            .ipa-fill-section-body { padding:13px 0 16px; }
+            .ipa-group-count { font-size:11px; }
+        }
+
+        .ipa-repeat-record { grid-column:1/-1; min-width:0; padding:0 0 16px; border-bottom:1px solid #eee5e9; scroll-margin-top:24px; }
+        .ipa-record-head { display:flex; align-items:center; justify-content:space-between; gap:10px; font-weight:700; font-size:17px; color:#202026; margin-bottom:8px; }
+        .ipa-record-type { font-size:13px; color:#795263; margin-bottom:12px; }
+        .ipa-record-grid { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:16px; }
+        .ipa-record-grid > :not(.ipa-fill-field),.ipa-record-grid > .ipa-fill-field-wide { grid-column:1/-1; }
+        .ipa-remove-record { min-height:44px; color:#a13a58; font-size:13px; font-weight:600; padding:6px 12px; border:1px solid #efc9d6; border-radius:10px; }
+        .ipa-add-record { min-height:48px; display:flex; align-items:center; gap:6px; color:#a13a58; font-weight:600; text-align:left; padding:8px 10px; }
+        .ipa-add-record span { font-size:22px; }
+        @media(max-width:639px){.ipa-record-grid { grid-template-columns:minmax(0,1fr); gap:14px; }.ipa-record-head { font-size:16px; }}
+.ipa-review-shortcut { align-self:flex-end; min-height:44px; padding:7px 12px; color:#a13a58; border:1px solid #efc9d6; border-radius:10px; font-weight:600; font-size:13px; background:white; }
+
+        .ipa-mobile-jump,.ipa-mobile-section-nav,.ipa-mobile-privacy,.ipa-mobile-whatsapp { display:none; }
+        .ipa-fill-progress-row { display:contents; }
+        @media(max-width:639px){
+            /* Prioritize entering the form; copy/send stays at review. */
+            #app-root .ipa-fill-active .ipa-form-toolbar { padding:12px; gap:6px; }
+            #app-root .ipa-fill-active .ipa-form-toolbar h2 { font-size:19px; margin:0; line-height:1.35; }
+            #app-root .ipa-fill-active .ipa-form-actions { display:none; }
+            #app-root .ipa-fill-active .ipa-form-mode { margin-top:8px; }
+            #app-root .ipa-fill-active .ipa-form-body { padding:8px; }
+            #app-root .ipa-fill-active .ipa-form-paper { padding:0; }
+            .ipa-fill-panel { gap:9px; }
+            .ipa-desktop-privacy { display:none; }
+            .ipa-fill-progress-row { display:flex; gap:8px; align-items:center; min-width:0; padding:2px 3px; }
+            .ipa-fill-progress { flex:1; min-width:0; gap:4px; font-size:12px; }
+            .ipa-fill-progress progress { height:6px; border-radius:4px; }
+            .ipa-review-shortcut { align-self:center; flex-shrink:0; padding:6px 10px; font-size:12px; }
+            .ipa-mobile-jump { display:flex; align-items:center; gap:8px; padding:0 3px; }
+            .ipa-mobile-jump label { flex-shrink:0; font-size:12px; color:#5c4550; font-weight:600; }
+            .ipa-mobile-jump select { flex:1; min-width:0; width:100%; min-height:44px; padding:5px 8px; border:1px solid #dfcbd3; background:white; color:#334155; border-radius:10px; font-size:16px; }
+            .ipa-fill-fields { gap:8px; }
+            .ipa-fill-fields>.ipa-fill-section:not(:has([data-fill-key])) { order:99; }
+            .ipa-fill-section { padding:0 12px; scroll-margin-top:8px; }
+            .ipa-fill-section summary { min-height:52px; padding:8px 0; }
+            .ipa-fill-section-body { gap:11px; padding:10px 0 12px; }
+            .ipa-fill-field { gap:4px; font-size:14px; }
+            .ipa-fill-field input,.ipa-fill-field textarea { min-height:48px; padding:9px 12px; }
+            .ipa-mobile-section-nav { display:grid; grid-template-columns:1fr 1fr; gap:8px; grid-column:1/-1; margin-top:3px; }
+            .ipa-mobile-section-nav button { min-height:44px; padding:8px; border:1px solid #ead4dc; color:#91324f; font-size:13px; border-radius:10px; font-weight:700; }
+            .ipa-mobile-section-nav button:last-child { background:#a13a58; color:white; border-color:#a13a58; }
+            .ipa-mobile-section-nav button:disabled { opacity:.45; }
+            .ipa-mobile-privacy { display:block; padding:5px 12px; }
+            .ipa-mobile-privacy summary { min-height:44px; }
+            .ipa-mobile-whatsapp { display:flex; align-items:center; justify-content:center; min-height:48px; padding:10px; border-radius:12px; background:#15803d; color:white; font-weight:700; font-size:14px; }
+            .ipa-fill-footer-actions .ipa-fill-copy { background:#a13a58; }
+            .ipa-fill-reset { order:3; }
+        }
+
+ .ipa-fill-field select { width:100%; min-width:0; min-height:44px; background:white; border:1px solid #e7e3e5; border-radius:11px; padding:9px 12px; font:400 16px/1.4 Poppins,sans-serif; color:#202026; }
+ .ipa-bullet-hint { font-size:12px; color:#795263; font-weight:400; }
+ .ipa-fill-field textarea[data-bullet-keys] { min-height:68px; }
+ .ipa-extra-language { grid-column:1/-1; display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:10px; padding:8px 0; border-top:1px solid #f0e9ec;}
+ .ipa-fill-progress-row { display:flex; justify-content:flex-end; }
+ .ipa-fill-section summary .ipa-section-title { font-size:17px; }
+ @media(max-width:639px){
+  .ipa-fill-progress-row { min-height:44px; padding:0; }
+  .ipa-fill-panel { gap:7px; }
+  .ipa-fill-field input,.ipa-fill-field select { min-height:44px; padding:8px 10px; font-size:16px; }
+  .ipa-fill-field textarea { min-height:54px; padding:8px 10px; font-size:16px; }
+  .ipa-fill-field textarea[data-bullet-keys] { min-height:72px; }
+  .ipa-fill-section summary { min-height:48px; }
+  .ipa-fill-section summary .ipa-section-title { font-size:15px; }
+  .ipa-fill-section-body,.ipa-record-grid { gap:10px; }
+  .ipa-fill-section-body { padding:8px 0 10px; }
+  .ipa-record-head { font-size:15px; margin-bottom:5px; }
+  .ipa-record-type { font-size:12px; margin-bottom:8px; }
+  .ipa-extra-language { grid-template-columns:minmax(0,1fr); gap:8px; }
+  .ipa-fill-add,.ipa-add-record { min-height:44px; }
+  .ipa-fill-note { font-size:12px; }
+ }
+
+ .ipa-language-score { grid-column:1/-1; display:grid; grid-template-columns:minmax(0,1fr) minmax(110px,175px); align-items:center; gap:8px; border-bottom:1px solid #f1edf0; padding:3px 0; }
+ .ipa-extra-language .ipa-language-score { grid-column:1/-1; }
+ @media(max-width:639px){.ipa-language-score{grid-template-columns:minmax(0,1fr) minmax(100px,135px);}}
+
+ body.ipa-dedicated-flow #floating-ui { display:none; }
+ body.ipa-dedicated-flow { background:#faf9f9; font-family:system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif; }
+ .ipa-flow-shell { width:100%; max-width:760px; min-width:0; }
+ .ipa-flow-header { position:sticky; top:0; z-index:30; display:grid; grid-template-columns:44px minmax(0,1fr) 44px; align-items:center; gap:7px; min-height:56px; padding:6px 12px; background:#fff; border-bottom:1px solid #eee7e9; }
+ .ipa-flow-header h1 { font-size:16px; line-height:1.3; font-weight:650; text-align:center; margin:0; color:#27232a; overflow-wrap:anywhere; }
+ .ipa-flow-back,.ipa-flow-lang { width:44px; height:44px; color:#a13a58; display:grid; place-items:center; font-size:13px; font-weight:650; border-radius:10px; }
+ .ipa-flow-back:hover,.ipa-flow-lang:hover { background:#f9e8ef; }
+ .ipa-flow-content { padding:10px 12px 24px; max-width:100%; min-width:0; }
+ .ipa-flow-choice { max-width:540px; margin:16px auto 0; }
+ .ipa-flow-choice h2,.ipa-review-screen h2 { font-size:18px; color:#252329; font-weight:650; margin:7px 0 14px; line-height:1.4; }
+ .ipa-choice-option { width:100%; min-height:70px; padding:12px; margin-bottom:10px; display:grid; align-items:center; grid-template-columns:38px minmax(0,1fr) 20px; gap:10px; text-align:left; border:1px solid #e5d9de; border-radius:13px; background:white; color:#24202a; }
+ .ipa-choice-option:first-of-type { border-color:#d892aa; }
+ .ipa-choice-option:disabled { opacity:.5; }
+ .ipa-choice-option strong { display:block; font-size:16px; font-weight:650; }
+ .ipa-choice-option small { display:block; font-size:13px; color:#6b6266; margin-top:3px; line-height:1.35; }
+ .ipa-choice-symbol { display:grid; place-items:center; width:38px; height:38px; background:#f8e9ef; color:#a13a58; font-size:23px; border-radius:11px; }
+ .ipa-choice-arrow { color:#a13a58; font-size:24px; }
+ .ipa-flow-actions { display:grid; grid-template-columns:minmax(0,1.25fr) minmax(0,1fr); gap:8px; margin:0 0 12px; }
+ .ipa-flow-primary,.ipa-flow-secondary { min-height:44px; display:flex; justify-content:center; align-items:center; text-align:center; padding:9px 10px; border-radius:10px; font-size:14px; font-weight:650; line-height:1.3; }
+ .ipa-flow-primary { background:#9e3957; color:#fff; }
+ .ipa-flow-secondary { border:1px solid #d4ded7; background:white; color:#24623e; }
+ .ipa-flow-preview { font:400 14px/1.5 system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif; white-space:pre-wrap; overflow-wrap:anywhere; margin:0; padding:14px; border:1px solid #e8e1e4; background:white; border-radius:12px; color:#3d3840; }
+ .ipa-flow-preview strong { font-weight:650; color:#2d2930; }
+ .ipa-flow-preview .ipa-preview-heading { font-size:1em; color:#78354a; }
+ .ipa-review-message { font-size:13px; color:#69636b; line-height:1.5; margin:8px 0 12px; }
+ .ipa-flow-reset { min-height:44px; color:#9e3957; border:1px solid #e5d9de; padding:8px 14px; border-radius:10px; background:white; margin-top:12px; font-size:13px; font-weight:600; }
+ .ipa-flow-shell [hidden] { display:none!important; }
+ .ipa-flow-shell .ipa-fill-panel,.ipa-flow-shell .ipa-fill-fields { gap:8px; }
+ .ipa-flow-shell .ipa-fill-section { border:1px solid #e5d9de; border-radius:13px; padding:0 14px; box-shadow:none; }
+ .ipa-flow-shell .ipa-fill-section[open] { border-color:#e5d9de; }
+ .ipa-flow-shell .ipa-fill-section summary { min-height:50px; padding:7px 0; gap:8px; }
+ .ipa-flow-shell .ipa-fill-section:not(.ipa-guide-section) summary { cursor:default; }
+ .ipa-flow-shell .ipa-fill-section:not(.ipa-guide-section) summary::after { display:none; }
+ .ipa-flow-shell .ipa-section-badge { width:30px; min-width:30px; height:30px; border-radius:9px; font-size:14px; }
+ .ipa-flow-shell .ipa-section-title { font:650 16px/1.3 system-ui,-apple-system,sans-serif; color:#252329; }
+ .ipa-flow-shell .ipa-fill-section-body,.ipa-flow-shell .ipa-record-grid { gap:11px 12px; }
+ .ipa-flow-shell .ipa-fill-section-body { padding:10px 0 12px; }
+ .ipa-flow-shell .ipa-fill-field { font:500 14px/1.4 system-ui,-apple-system,sans-serif; gap:4px; }
+ .ipa-flow-shell .ipa-fill-field input:not([type=hidden]),.ipa-flow-shell .ipa-fill-field textarea,.ipa-flow-shell .ipa-fill-field select { font:400 16px/1.4 system-ui,-apple-system,sans-serif; min-height:44px; padding:9px 11px; border-radius:9px; }
+ .ipa-flow-shell .ipa-fill-field textarea { min-height:55px; }
+ .ipa-flow-shell .ipa-fill-field textarea[data-bullet-keys] { min-height:72px; }
+ .ipa-flow-shell .ipa-fill-field input::placeholder,.ipa-flow-shell .ipa-fill-field textarea::placeholder { color:#92717c; }
+ .ipa-flow-shell .ipa-record-head { font-size:15px; font-weight:650; margin-bottom:5px; }
+ .ipa-flow-shell .ipa-record-type,.ipa-flow-shell .ipa-fill-note { font-size:12px; line-height:1.45; }
+ .ipa-flow-shell .ipa-mobile-section-nav { display:grid; grid-template-columns:minmax(0,1fr) minmax(0,1.6fr); gap:8px; grid-column:1/-1; margin-top:2px; }
+ .ipa-flow-shell .ipa-mobile-section-nav button { min-height:44px; border:0; border-radius:9px; color:#923650; background:transparent; font-size:14px; font-weight:650; }
+ .ipa-flow-shell .ipa-mobile-section-nav button:last-child { background:#9e3957; color:white; }
+ .ipa-flow-shell .ipa-mobile-section-nav button:first-child[hidden]+button { grid-column:1/-1; }
+ .ipa-flow-shell .ipa-guidance-footer { display:flex; flex-direction:column; gap:6px; }
+ .ipa-flow-shell .ipa-guidance-footer .ipa-fill-details,.ipa-flow-shell .ipa-guide-section { border:1px solid #e8e1e4; border-radius:10px; background:white; padding:4px 9px; }
+ .ipa-flow-shell .ipa-guidance-footer summary { min-height:44px; font-size:13px; color:#635762; font-weight:550; padding:7px 0; }
+ .ipa-flow-shell .ipa-guidance-footer .ipa-section-title { font-size:13px; font-weight:550; color:#635762; }
+ .ipa-flow-shell .ipa-guidance-footer .ipa-fill-details pre { font:400 13px/1.45 system-ui,sans-serif; }
+ .ipa-flow-shell .ipa-language-score { padding:3px 0; }
+ @media(max-width:639px){
+  .ipa-flow-content { padding:8px 10px 24px; }
+  .ipa-flow-header { min-height:52px; padding:4px 8px; gap:4px; }
+  .ipa-flow-header h1 { font-size:15px; }
+  .ipa-flow-shell .ipa-fill-section { padding:0 11px; }
+  .ipa-flow-shell .ipa-fill-section-body,.ipa-flow-shell .ipa-record-grid { gap:9px; }
+  .ipa-flow-shell .ipa-fill-field label { font-size:13px; }
+  .ipa-flow-shell .ipa-fill-field input:not([type=hidden]),.ipa-flow-shell .ipa-fill-field textarea,.ipa-flow-shell .ipa-fill-field select { min-height:44px; padding:8px 10px; }
+  .ipa-flow-shell .ipa-flow-preview { padding:11px; font-size:13px; line-height:1.45; }
+ }
+
+ .ipa-flow-shell .ipa-guidance { border:0; background:transparent; padding:0 4px; }
+ .ipa-flow-shell .ipa-guidance summary { list-style:none; min-height:44px; display:flex; align-items:center; gap:7px; color:#746770; font-size:13px; font-weight:500; cursor:pointer; }
+ .ipa-flow-shell .ipa-guidance summary::before { content:'＋'; font-size:15px; color:#9e3957; }
+ .ipa-flow-shell .ipa-guidance[open] summary::before { content:'−'; }
+ .ipa-flow-shell .ipa-guidance-body { background:white; border:1px solid #e8e1e4; border-radius:10px; padding:10px; }
+ .ipa-flow-shell .ipa-guidance-body h3 { font-size:14px; font-weight:600; margin:7px 0; }
+ .ipa-flow-shell .ipa-guidance-body .ipa-fill-section-body { border:0; display:flex; flex-direction:column; }
+ .ipa-flow-shell .ipa-guidance-body .ipa-preview-text { font:400 13px/1.45 system-ui,sans-serif; }
+ .ipa-flow-shell .ipa-flow-reset { border:0; background:transparent; text-decoration:underline; padding:8px 0; font-weight:500; font-size:13px; }
+
+ body.ipa-dedicated-flow { font-family:'Poppins',system-ui,sans-serif; background:#f8fafc; }
+ .ipa-flow-header h1 { font-family:'Poppins',system-ui,sans-serif; font-weight:700; font-size:16px; }
+ .ipa-flow-header { background:white; border-bottom:1px solid #edf0f3; }
+ .ipa-inline-mode { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:7px; margin-bottom:10px; background:#fff; border:1px solid #e6e9ee; padding:4px; border-radius:12px; }
+ .ipa-inline-mode button { min-height:44px; border-radius:9px; font-size:13px; font-weight:650; color:#475569; }
+ .ipa-inline-mode button[aria-pressed=true] { color:#9e3957; background:#f9e8ef; }
+ .ipa-inline-mode button:disabled { opacity:.45; }
+ .ipa-flow-shell .ipa-fill-section { border-color:#e7dce1; border-radius:12px; }
+ .ipa-flow-shell .ipa-fill-section[open] { border-color:#e7dce1; }
+ .ipa-flow-shell .ipa-fill-section:not(.ipa-guide-section) summary { cursor:pointer; }
+ .ipa-flow-shell .ipa-fill-section:not(.ipa-guide-section) summary::after { display:block; width:28px; min-width:28px; height:28px; background-size:20px; }
+ .ipa-flow-shell .ipa-section-title { font-family:'Poppins',system-ui,sans-serif; font-size:14px; font-weight:650; }
+ .ipa-flow-shell .ipa-fill-field { font-family:'Poppins',system-ui,sans-serif; font-size:13px; font-weight:500; }
+ .ipa-flow-shell .ipa-fill-field input:not([type=hidden]),.ipa-flow-shell .ipa-fill-field textarea,.ipa-flow-shell .ipa-fill-field select { font-family:'Poppins',system-ui,sans-serif; font-size:16px; }
+ .ipa-flow-shell .ipa-flow-preview { font-family:'Poppins',system-ui,sans-serif; font-size:13px; line-height:1.5; }
+ .ipa-flow-shell .ipa-flow-preview strong { font-weight:600; }
+ .ipa-flow-shell .ipa-fill-end { padding:4px 1px 0; }
+ .ipa-flow-shell .ipa-review-details { margin-top:6px; }
+ .ipa-flow-shell .ipa-review-details summary { min-height:44px; padding:10px 0; color:#79495b; font-size:13px; font-weight:550; cursor:pointer; }
+ .ipa-flow-shell .ipa-review-details .ipa-flow-preview { margin-bottom:8px; }
+ .ipa-flow-shell .ipa-fill-reset,.ipa-flow-shell .ipa-flow-reset { font-family:'Poppins',system-ui,sans-serif; }
+ .ipa-flow-shell .ipa-record-type { color:#79636b; font-size:12px; margin-bottom:5px; }
+ .ipa-flow-shell .ipa-fill-note { color:#6c6169; font:400 12px/1.45 'Poppins',system-ui,sans-serif; }
+ @media(max-width:639px){ .ipa-flow-header h1 { font-size:14px; }.ipa-inline-mode { margin-bottom:8px; }.ipa-flow-shell .ipa-fill-fields { gap:9px; }.ipa-flow-shell .ipa-fill-section-body { gap:9px; }.ipa-flow-shell .ipa-flow-preview {font-size:13px;} }
+
+ .ipa-flow-actions button,.ipa-flow-actions a { gap:7px; min-height:44px; padding:8px 10px; font-size:13px; font-weight:650; }
+ .ipa-flow-actions svg { flex:none; }
+ .ipa-flow-actions .ipa-whatsapp { color:#fff; background:#238346; border:1px solid #238346; }
+ .ipa-flow-actions .ipa-whatsapp:hover { background:#1d6c39; }
+ .ipa-flow-shell .ipa-add-record { width:max-content; max-width:100%; align-self:start; min-height:44px; padding:6px 3px; font-size:13px; font-weight:550; gap:6px; line-height:1.3; }
+ .ipa-flow-shell .ipa-add-record span { font-size:17px; line-height:1; }
+
+ .ipa-flow-shell .ipa-remove-record { width:44px; height:44px; min-height:44px; padding:0; border:0; background:#f7edf0; color:#9e3957; border-radius:9px; display:grid; place-items:center; flex:none; }
+ .ipa-flow-shell .ipa-remove-record:hover { background:#f5d9e2; }
+ .ipa-extra-language-head { grid-column:1/-1; display:flex; justify-content:space-between; align-items:center; gap:8px; color:#51414a; font-size:13px; font-weight:600; }
+
+ .ipa-sr-only { position:absolute!important; width:1px!important; height:1px!important; margin:-1px!important; padding:0!important; overflow:hidden!important; clip:rect(0,0,0,0)!important; white-space:nowrap!important; border:0!important; }
+
+ .ipa-flow-shell .ipa-review-details summary { display:flex; align-items:center; gap:8px; list-style:none; min-height:44px; font-weight:650; font-size:13px; padding:9px 12px; border:1px solid #e5c9d2; border-radius:10px; color:#91324f; background:#fff; cursor:pointer; }
+ .ipa-flow-shell .ipa-review-details summary::-webkit-details-marker { display:none; }
+ .ipa-flow-shell .ipa-review-details summary span { flex:1; }
+ .ipa-flow-shell .ipa-review-details[open] .ipa-preview-chevron { transform:rotate(180deg); }
+ .ipa-flow-shell .ipa-review-details[open] .ipa-flow-preview { margin-top:8px; }
+
+ @media(max-width:639px){
+   .ipa-flow-shell .ipa-fill-field { gap:3px; font-size:12.5px; }
+   .ipa-flow-shell .ipa-fill-section-body,.ipa-flow-shell .ipa-record-grid { gap:7px; }
+   .ipa-flow-shell .ipa-fill-field input:not([type=hidden]),.ipa-flow-shell .ipa-fill-field textarea,.ipa-flow-shell .ipa-fill-field select { font-size:16px; line-height:1.3; padding:7px 9px; min-height:44px; }
+   .ipa-flow-shell .ipa-fill-field textarea[data-bullet-keys] { min-height:68px; }
+   .ipa-flow-shell .ipa-fill-section-body { padding:8px 0 10px; }
+   .ipa-flow-shell .ipa-record-head { margin-bottom:3px; }
+   .ipa-flow-shell .ipa-repeat-record { padding-bottom:10px; }
+ }
+
+ .ipa-mode-explained button { display:flex; flex-direction:column; gap:2px; align-items:center; justify-content:center; padding:7px 5px; min-height:65px; line-height:1.3; }
+ .ipa-mode-explained button strong { font-size:13px; font-weight:650; }
+ .ipa-mode-explained button small { display:block; font-size:11px; font-weight:400; line-height:1.35; color:#67717e; }
+ .ipa-mode-explained button[aria-pressed=true] small { color:#79495b; }
+ .ipa-mode-explained button:last-child:not([disabled]):not([aria-pressed=true]) { box-shadow:inset 0 0 0 1px #e7c7d2; color:#91324f; }
+ @media(max-width:359px){.ipa-mode-explained button strong {font-size:12px;}.ipa-mode-explained button small {font-size:10.5px;}}
+
+ @media(max-width:639px){
+  .ipa-flow-shell .ipa-language-score { grid-template-columns:minmax(0,1fr) minmax(150px,49%); }
+  .ipa-flow-shell .ipa-language-score select { min-width:0; padding-right:8px; }
+ }
+ @media(max-width:359px){
+  .ipa-flow-shell .ipa-language-score { grid-template-columns:minmax(0,1fr); gap:4px; }
+ }
+
+ .ipa-confirm-dialog { width:min(380px,calc(100% - 32px)); max-width:100%; padding:0; border:1px solid #eadce2; border-radius:17px; box-shadow:0 16px 48px #28161f35; color:#27232a; font-family:'Poppins',system-ui,sans-serif; }
+ .ipa-confirm-dialog::backdrop { background:rgba(32,23,30,.42); }
+ .ipa-confirm-inner { padding:19px; }
+ .ipa-confirm-symbol { width:40px; height:40px; display:grid; place-items:center; background:#fbe7ef; border-radius:12px; color:#a13a58; margin-bottom:10px; }
+ .ipa-confirm-dialog h2 { font-size:17px; font-weight:650; margin:0 0 6px; }
+ .ipa-confirm-dialog p { font-size:13px; line-height:1.5; color:#665b63; margin:0 0 16px; }
+ .ipa-confirm-actions { display:grid; grid-template-columns:minmax(0,1fr) minmax(0,1fr); gap:8px; }
+ .ipa-confirm-actions button { min-height:44px; padding:8px 10px; border-radius:9px; font-size:13px; font-weight:650; }
+ .ipa-confirm-cancel { color:#514954; background:#fff; border:1px solid #d9dce2; }
+ .ipa-confirm-delete { color:white; background:#9e3957; border:1px solid #9e3957; }
+ .ipa-confirm-actions button:focus-visible { outline:2px solid #a13a58; outline-offset:2px; }
+ @media(max-width:639px){.ipa-confirm-dialog { width:calc(100% - 24px); margin:auto auto max(12px,env(safe-area-inset-bottom)); }.ipa-confirm-inner { padding:16px; }}
+
+ body.ipa-dedicated-flow { -webkit-text-size-adjust:100%; text-size-adjust:100%; }
+ @media(max-width:639px){
+  .ipa-flow-shell .ipa-fill-field { gap:2px; }
+  .ipa-flow-shell .ipa-fill-section-body,.ipa-flow-shell .ipa-record-grid { gap:6px; }
+  .ipa-flow-shell .ipa-fill-field input:not([type=hidden]),.ipa-flow-shell .ipa-fill-field textarea,.ipa-flow-shell .ipa-fill-field select { font-size:16px; font-weight:400; line-height:1.25; padding:5px 7px; min-height:44px; }
+  .ipa-flow-shell .ipa-fill-field input::placeholder,.ipa-flow-shell .ipa-fill-field textarea::placeholder { font-size:15px; font-weight:400; line-height:1.25; }
+  .ipa-flow-shell .ipa-fill-field textarea { min-height:48px; }
+  .ipa-flow-shell .ipa-fill-field textarea[data-bullet-keys] { min-height:68px; }
+  .ipa-flow-shell .ipa-fill-section-body { padding:7px 0 9px; }
+  .ipa-flow-shell .ipa-language-score { gap:5px; }
+ }
+
+ .ipa-flow-shell .ipa-fill-panel textarea { overflow-y:hidden; resize:none; box-sizing:border-box; }
+ .ipa-flow-shell textarea[data-bullet-keys] { min-height:68px; }
+@media(max-width:639px){.ipa-flow-shell .ipa-fill-field select { font-size:15px; }.ipa-flow-shell .ipa-fill-field select:focus { font-size:16px; }}
+
+ .ipa-phone-fields { grid-column:1/-1; display:flex; flex-direction:column; gap:5px; min-width:0; }
+ .ipa-phone-extra { display:grid; grid-template-columns:minmax(0,1fr) 44px; gap:6px; align-items:end; min-width:0; }
+ .ipa-phone-extra .ipa-fill-field { min-width:0; }
+ .ipa-flow-shell .ipa-add-phone { min-height:44px; font-size:13px; padding:4px 2px; margin:0; color:#a13a58; }
+
+ .ipa-wa-fallback { background:#fff6f8; border:1px solid #e9d3dc; border-radius:10px; padding:10px; margin:8px 0; font-size:12px; line-height:1.45; color:#6b4755; }
+ .ipa-wa-fallback p { margin:0 0 8px; }
+ .ipa-wa-fallback .ipa-flow-actions { margin:0; }
+
+ body.ipa-dedicated-flow #floating-ui { display:contents; }
+ body.ipa-dedicated-flow #floating-ui > button:not(#to-top) { display:none!important; }
+ #to-top[hidden] { display:none!important; }
+ body.ipa-dedicated-flow #to-top:not([hidden]) { width:44px; height:44px; padding:0; display:grid; place-items:center; color:#49152a; background:rgba(158,57,87,.42); border:1px solid rgba(158,57,87,.30); border-radius:50%; box-shadow:0 3px 12px #28161f18; right:max(12px,env(safe-area-inset-right)); bottom:calc(12px + env(safe-area-inset-bottom)); }
+ body.ipa-dedicated-flow #to-top:not([hidden]):hover,body.ipa-dedicated-flow #to-top:not([hidden]):focus-visible { background:#9e3957; color:white; outline:2px solid #e5b4c5; outline-offset:2px; }
+ body.ipa-dedicated-flow #to-top svg { width:19px; height:19px; }
+
+ .ipa-wa-copy-status { color:#74495a; background:#fff4f7; border-radius:8px; padding:7px 10px; font-size:12px; line-height:1.4; margin:5px 0; }
+
+ /* V12: keep the selected form title in view and enhance native controls progressively. */
+ html.ipa-form-open { overflow-x:clip!important; }
+ body.ipa-dedicated-flow { overflow-x:clip; }
+ .ipa-flow-header { position:sticky; top:0; z-index:35; padding-top:max(6px,env(safe-area-inset-top)); }
+ .ipa-flow-header h1 { color:#27232a; white-space:normal; overflow:visible; display:block; visibility:visible; font-size:16px; line-height:1.3; }
+ .ipa-flow-shell :is(details,.ipa-repeat-record,.ipa-review-details) { scroll-margin-top:76px; }
+ .ipa-flow-shell .ipa-fill-field select[hidden] { display:none!important; }
+ .ipa-combined-action { grid-template-columns:minmax(0,1fr); }
+ .ipa-combined-action .ipa-whatsapp { width:100%; min-height:44px; }
+ .ipa-select-trigger { display:flex; align-items:center; justify-content:space-between; gap:8px; min-height:44px; width:100%; min-width:0; text-align:left; font:400 15px/1.3 Poppins,system-ui,sans-serif; color:#202026; background:white; border:1px solid #e7e3e5; border-radius:9px; padding:5px 8px; }
+ .ipa-select-trigger span { flex:1; min-width:0; white-space:normal; overflow-wrap:anywhere; }
+ .ipa-select-trigger[data-empty=true] { color:#79636b; }
+ .ipa-select-trigger svg { flex:none; color:#9e3957; }
+ .ipa-select-trigger:focus-visible,.ipa-select-option:focus-visible,.ipa-select-cancel:focus-visible { outline:2px solid #a13a58; outline-offset:2px; }
+ .ipa-select-dialog { width:min(440px,calc(100% - 24px)); max-height:min(78dvh,660px); padding:0; border:1px solid #e8dce1; border-radius:16px; background:#fff; color:#27232a; box-shadow:0 18px 65px #35213238; overflow:hidden; font-family:Poppins,system-ui,sans-serif; }
+ .ipa-select-dialog[open] { display:flex; flex-direction:column; }
+ .ipa-select-dialog::backdrop { background:#221c2166; }
+ .ipa-select-head { flex:none; display:flex; justify-content:space-between; align-items:center; gap:10px; padding:10px 12px; border-bottom:1px solid #efe6eb; }
+ .ipa-select-head h2 { font-size:16px; font-weight:650; line-height:1.35; margin:0; }
+ .ipa-select-cancel { min-height:44px; padding:5px 8px; border-radius:8px; color:#9e3957; font-size:13px; font-weight:600; flex:none; }
+ .ipa-select-options { min-height:0; overflow:auto; overscroll-behavior:contain; padding:5px 12px 10px; }
+ .ipa-select-option { display:flex; justify-content:space-between; align-items:center; gap:10px; width:100%; min-height:44px; padding:8px 9px; text-align:left; border-bottom:1px solid #f1e9ed; color:#373039; font-size:15px; line-height:1.35; }
+ .ipa-select-option:last-child { border-bottom:0; }
+ .ipa-select-option[aria-pressed=true] { color:#963650; background:#fbecf2; border-radius:8px; font-weight:600; }
+ .ipa-select-option svg { flex:none; }
+ .ipa-select-option:hover { background:#fbf2f5; }
+ @media(max-width:639px) {
+   .ipa-flow-header h1 { font-size:15px; }
+   .ipa-select-dialog { margin:auto 0 0; width:100%; max-width:none; max-height:78dvh; border-radius:18px 18px 0 0; padding-bottom:env(safe-area-inset-bottom); }
+   .ipa-select-options { padding:3px 12px 12px; }
+ }
+ .ipa-preview-divider { display:block; width:100%; height:0; border:0; border-top:1px solid #d8ced3; margin:7px 0; }
+ .ipa-preview-bullet { display:inline-block; width:100%; padding-left:1em; text-indent:-1em; white-space:pre-wrap; overflow-wrap:anywhere; }
+ .ipa-blank-screen .ipa-preview-note { color:#63626b; font-size:12px; font-weight:400; line-height:1.45; }
+ .ipa-blank-screen .ipa-preview-note strong { font-weight:500; }
+ @media(min-width:640px){.ipa-blank-screen .ipa-preview-note {font-size:13px;}}
+
+ html.ipa-form-open { scroll-behavior:auto!important; overflow-anchor:none; }
+ .ipa-flow-content { padding-top:12px; }
+ .ipa-flow-shell .ipa-fill-section summary .ipa-section-title { font-weight:600; line-height:1.3; }
+ .ipa-section-optional { display:inline-block; font-size:11px; line-height:1.35; font-weight:400; color:#63646d; margin-left:4px; white-space:nowrap; vertical-align:baseline; }
+ .ipa-flow-shell .ipa-fill-field input::placeholder,.ipa-flow-shell .ipa-fill-field textarea::placeholder { color:#626873; opacity:1; }
+ .ipa-flow-shell .ipa-select-trigger[data-empty=true] { color:#626873; }
+ .ipa-flow-shell .ipa-fill-end { display:flex; flex-direction:column; gap:7px; padding:5px 1px 0; }
+ .ipa-flow-shell .ipa-fill-end .ipa-review-details { margin:0; }
+ .ipa-flow-shell .ipa-fill-end .ipa-guidance { padding:0 2px; margin:0; }
+ .ipa-flow-shell .ipa-fill-end .ipa-guidance summary { color:#575d67; }
+ .ipa-flow-shell .ipa-fill-end .ipa-combined-action { margin:0; }
+ .ipa-flow-shell .ipa-fill-end .ipa-review-message { font-size:12px; line-height:1.4; margin:0 1px; }
+ .ipa-flow-shell .ipa-fill-end .ipa-flow-reset { align-self:flex-start; min-height:44px; margin:0; font-size:12px; font-weight:400; color:#80616c; }
+ @media(max-width:639px) {
+   .ipa-flow-content { padding-top:12px; }
+   .ipa-flow-shell .ipa-fill-section summary .ipa-section-title { font-size:14px; font-weight:600; }
+   .ipa-flow-shell .ipa-fill-field input:not([type=hidden]) { min-height:40px; height:40px; padding:3px 7px; line-height:1.2; font-size:16px; }
+   .ipa-flow-shell .ipa-fill-field input::placeholder,.ipa-flow-shell .ipa-fill-field textarea::placeholder { font-size:14px; line-height:1.2; }
+   .ipa-flow-shell .ipa-fill-field textarea { padding:4px 7px; line-height:1.25; min-height:48px; font-size:16px; }
+   .ipa-flow-shell .ipa-fill-field textarea[data-bullet-keys] { min-height:56px; }
+ }
+ .ipa-letter-language { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:6px; }
+ .ipa-letter-language button { min-height:44px; border:1px solid #e7dbe0; background:#fff; border-radius:9px; color:#56515a; font:500 13px/1.3 Poppins,sans-serif; padding:5px 7px; }
+ .ipa-letter-language button[aria-pressed=true] { background:#f9e7ee; color:#923650; border-color:#d9a4b7; font-weight:600; }
+ .ipa-letter-language button:focus-visible { outline:2px solid #a13a58; outline-offset:2px; }
+ .ipa-signature-note { font-size:12px; line-height:1.4; color:#626873; margin:4px 0 0; }
+ .ipa-flow-header h1 { font-size:15px; font-weight:600; line-height:1.35; letter-spacing:0; }
+ @media(max-width:639px) { .ipa-flow-header h1 { font-size:14px; font-weight:500; } }
+ .ipa-notice-helper { display:block; font-size:12px; line-height:1.4; color:#626873; font-weight:400; margin-top:2px; }
+ .ipa-flow-header { min-height:48px; padding:2px 8px; padding-top:max(2px,env(safe-area-inset-top)); gap:5px; }
+ .ipa-flow-brand { display:flex; align-items:center; justify-content:center; gap:6px; min-width:0; }
+ .ipa-flow-logo { width:23px; height:23px; object-fit:contain; border-radius:5px; flex:none; }
+ .ipa-flow-header h1 { min-width:0; font-size:15px; font-weight:700; line-height:1.24; text-align:center; margin:0; }
+ @media(max-width:639px){ .ipa-flow-header h1 {font-size:14px;font-weight:700;} .ipa-flow-logo {width:21px;height:21px;} .ipa-flow-brand {gap:5px;} }
+ .ipa-language-pill,#floating-ui > .ipa-language-pill:first-child,.ipa-flow-header .ipa-language-pill { display:flex; align-items:center; justify-content:center; gap:4px; width:58px; min-width:58px; height:44px; min-height:44px; padding:4px; border:1px solid #e9e8ed; border-radius:12px; background:#fff; color:#465064; font:700 11px/1 Poppins,sans-serif; box-shadow:0 3px 10px #f1dce644; }
+ .ipa-language-globe { display:grid; place-items:center; width:22px; height:22px; color:#ec4899; background:#fdf2f8; border-radius:7px; flex:none; }
+ .ipa-language-pill:hover { border-color:#e9a1bd; background:#fff8fb; }
+ .ipa-language-pill:focus-visible { outline:2px solid #a13a58; outline-offset:2px; }
+ .ipa-flow-header { grid-template-columns:58px minmax(0,1fr) 58px; }
+ .ipa-flow-header .ipa-flow-back { justify-self:start; }
+ .ipa-language-pill,#floating-ui > .ipa-language-pill:first-child,.ipa-flow-header .ipa-language-pill { border-radius:14px; }
+ .ipa-flow-header .ipa-flow-back { display:grid; place-items:center; width:44px; height:44px; padding:4px; border:1px solid #e9e8ed; border-radius:14px; background:#fff; color:#9e3957; box-shadow:0 3px 10px #f1dce644; }
+ .ipa-nav-back-icon { display:grid; place-items:center; width:22px; height:22px; border-radius:7px; background:#fdf2f8; color:#9e3957; }
+ .ipa-flow-header .ipa-flow-back:hover { border-color:#e9a1bd; background:#fff8fb; }
+ .ipa-flow-header .ipa-flow-back:focus-visible { outline:2px solid #a13a58; outline-offset:2px; }
+ .ipa-flow-header .ipa-flow-back,.ipa-flow-header .ipa-language-pill { border:0; box-shadow:none; }
+ .ipa-flow-header .ipa-flow-back:hover,.ipa-flow-header .ipa-language-pill:hover { border:0; background:#fff8fb; }
+ .ipa-flow-header .ipa-flow-back:focus-visible,.ipa-flow-header .ipa-language-pill:focus-visible { outline:2px solid #a13a58; outline-offset:1px; }
+ /* Landing's fixed 64px language-control backdrop must never overlay the inner form. */
+ body.ipa-dedicated-flow #floating-ui::before { content:none!important; display:none!important; }
+ .ipa-flow-shell,.ipa-flow-content,.ipa-inline-mode { overflow:visible; }
+ .ipa-flow-header { position:sticky; top:0; }
+ .ipa-flow-content { padding-top:12px; }
+ .ipa-inline-mode { scroll-margin-top:72px; }
+</style>
 </head>
 <body class="text-slate-900 min-h-[100dvh] flex flex-col items-center">
 
@@ -309,12 +883,7 @@
     <!-- Lapisan UI Terapung -->
     <div id="floating-ui">
         <!-- Tukar Bahasa -->
-        <button onclick="toggleLang()" class="fixed top-4 right-4 sm:top-6 sm:right-6 z-40 bg-white/90 backdrop-blur-xl border border-slate-100 shadow-2xl shadow-pink-100/50 px-4 py-2 sm:px-5 sm:py-3 rounded-2xl flex items-center gap-2 sm:gap-3 hover:border-pink-300 hover:shadow-pink-200 transition-all active:scale-90 group">
-            <div class="p-1 bg-pink-50 rounded-lg group-hover:bg-pink-100 transition-colors">
-                <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="text-pink-500 group-hover:rotate-45 transition-transform duration-500"><circle cx="12" cy="12" r="10"/><path d="M12 2a14.5 14.5 0 0 0 0 20"/><path d="M2 12h20"/><path d="M12 2a14.5 14.5 0 0 1 0 20"/></svg>
-            </div>
-            <span id="lang-label" class="text-[10px] sm:text-xs font-black text-slate-700 uppercase tracking-widest">English</span>
-        </button>
+        <button id="ipa-landing-lang" onclick="toggleLang()" class="ipa-language-pill fixed top-4 right-4 sm:top-6 sm:right-6 z-40" aria-label="Tukar ke English"><span class="ipa-language-globe"><svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M12 2a14.5 14.5 0 0 0 0 20"/><path d="M2 12h20"/><path d="M12 2a14.5 14.5 0 0 1 0 20"/></svg></span><span id="lang-label">EN</span></button>
 
         <!-- Butang Kembali Terapung -->
         <button id="floating-back" onclick="navigateTo('landing')" class="fixed top-4 left-4 sm:top-6 sm:left-6 z-40 bg-white/90 backdrop-blur-xl border border-slate-100 shadow-2xl shadow-pink-100/50 p-3 sm:p-4 rounded-2xl items-center justify-center hover:border-pink-300 hover:text-pink-600 transition-all active:scale-90 hidden">
@@ -322,7 +891,7 @@
         </button>
 
         <!-- Butang Kembali Ke Atas -->
-        <button id="to-top" onclick="window.scrollTo({top: 0, behavior: 'smooth'})" class="fixed bottom-6 right-6 z-40 bg-slate-900 text-white p-4 rounded-2xl shadow-2xl opacity-0 translate-y-10 pointer-events-none transition-all duration-500 hover:bg-pink-600 active:scale-90">
+        <button id="to-top" aria-label="Kembali ke atas" title="Kembali ke atas" hidden onclick="window.scrollTo({top:0,behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth'})" class="fixed bottom-6 right-6 z-40 bg-slate-900 text-white p-4 rounded-2xl shadow-2xl opacity-0 translate-y-10 pointer-events-none transition-all duration-500 hover:bg-pink-600 active:scale-90">
             <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" class="rotate-90"><path d="m15 18-6-6 6-6"/></svg>
         </button>
     </div>
@@ -919,7 +1488,192 @@ Contoh pengiraan masa siap:
 🔒 *5. Privasi & Layanan*
 • Maklumat anda adalah sulit
 • Kami berhak batalkan tempahan jika pelanggan guna bahasa kasar / ugutan / tidak profesional`,
-                    en: `... existing code ...`
+                    en: `✅ *DOUBLE CHECK INFORMATION BEFORE SENDING*
+
+🚨*Ensure all information is COMPLETE & ACCURATE*
+Changes/Additions after the resume is ready will incur Additional Charges
+
+📌 *Terms & conditions are listed below. Please read before making payment*
+
+
+*INTERNSHIP RESUME FORM*
+
+🔹 *1. YOUR INFORMATION*
+
+• Full Name:
+• Phone Number:
+• Email:
+• Current City & State:
+• Field of Study:
+> 💡 *Example: Computer Science*
+
+
+🎓 *2. EDUCATIONAL BACKGROUND*
+
+*Degree Obtained*
+Program Name / Field:
+• University / Institution Name:
+• Year Started:
+• Expected Year of Completion:
+• CGPA _(only if 3.00 or above)_:
+
+*Previous Diploma / Certificate*
+Program Name / Field:
+• Institution Name:
+• Year Started:
+• Year of Completion:
+• Result _(only if 3.00 or above)_:
+
+
+💼 *3. WORK EXPERIENCE* _(if any)_
+
+*Work Experience 1*
+• Company Name:
+• Location:
+• Position:
+• Start (Month & Year):
+• End (Month & Year):
+• Daily Tasks *(Mandatory – Minimum 3 tasks)*:
+  -
+  -
+> 💡 *Example tasks:*
+  - Organize files & update data
+  - Prepare daily reports
+  - Assist with office administration
+
+*Work Experience 2*
+• Company Name:
+• Location:
+• Position:
+• Start (Month & Year):
+• End (Month & Year):
+• Daily Tasks:
+  -
+  -
+> 💡 *Example tasks:*
+  - Serve customers
+  - Record sales
+  - Count stock
+
+_(Continue with work 3 and onwards if any)_
+
+
+🧪 *4. ACADEMIC PROJECTS*
+
+*Project 1*
+Project Title:
+Role, Description & Project Outcomes:
+  -
+> 💡 *Example:*
+  - Social Media Campaign Project – “KopiKita” Café
+  - Role: Team Lead (plan content strategy)
+  - Tasks: IG & TikTok content (Canva & Photoshop)
+  - Results: Followers increased by 40%, 25% engagement (1 month)
+
+
+🛠️ *5. SKILLS*
+• *Technical Skills:*
+  -
+  -
+> 💡 *Example:*
+  - Microsoft Office, AutoCAD, Python, SQL
+
+• *Soft Skills:*
+  -
+  -
+> 💡 *Example:*
+  - Communication, Leadership
+
+• *Language Skills*
+_Rate from 1 (weak) to 10 (expert)_
+
+Malay:
+  - Speaking: /10
+  - Writing: /10
+
+English:
+  - Speaking: /10
+  - Writing: /10
+
+Other Language ______:
+  - Speaking: /10
+  - Writing: /10
+
+
+🏅 *6. ACHIEVEMENTS / AWARDS* _(if any)_
+  -
+  -
+> 💡 *Example:*
+  - Dean's List Award (2022)
+
+📚 *7. CERTIFICATES / RELATED COURSES* _(if any)_
+  -
+  -
+> 💡 *Example:*
+  - UBS Accounting Course (2020)
+  - Google Data Analytics Certificate (2023)
+
+
+🌍 *8. EXTERNAL / CO-CURRICULAR INVOLVEMENT & ACHIEVEMENTS*
+  -
+  -
+> 💡 *Example:*
+  - Robotics Club President (2022)
+  - Flood Relief Program Volunteer (2023)
+
+
+📞 *9. REFERENCES* _(Optional)_
+_Individuals who can verify your work experience / projects_
+
+• Name:
+• Position:
+• Company / Institution:
+• Phone No.:
+• Email:
+
+
+______            ______            ______            ______
+
+
+⚠️ *TERMS & CONDITIONS (MUST READ)*
+
+⏳ *1. Resume Completion Time*
+The resume will be prepared according to the package you choose. Completion time is calculated *after complete information & full payment are received.*
+
+Examples of completion time:
+
+* 🐢 Non Urgent - 3 Days
+  Order *Monday, 10 AM* → Ready *Thursday, 10 AM*
+
+* 🐇 Semi Urgent - 2 Days
+  Order *Monday, 10 AM* → Ready *Wednesday, 10 AM*
+
+* 🚗 Urgent - 24 Hours
+  Order *Monday, 10 AM* → Ready *Tuesday, 10 AM*
+
+* 🚀 Super Urgent - 2 Hours
+  Order *Monday, 10 AM* → Ready *12 noon (same day)*
+
+📌 _Orders after 9 PM are calculated from the next morning_
+📌 _Changing a package = the new completion time follows the payment time of the new package_
+
+✅ *2. Accurate Information*
+• We only use information in this form
+• Please check carefully before sending
+
+✏️ *3. Revisions*
+• 1 minor revision = Free
+• Major revisions / adding new information = Additional charges
+• Changing the template after completion = RM10 charge
+
+💰 *4. Payment & Refund*
+• All payments are final
+• No refunds unless the request cannot be fulfilled at all
+• Payment for an order means the customer agrees to and understands all the terms
+
+🔒 *5. Privacy & Conduct*
+• Your information is confidential
+• We reserve the right to cancel orders if customers use abusive language / threats / unprofessional conduct`
                 }
             },
             general: {
@@ -927,7 +1681,7 @@ Contoh pengiraan masa siap:
                 text: {
                     bm: `Maklumat Penghantar (anda):
 * Nama penuh:
-* Alamat surat-menyurat:
+* Alamat penuh:
 
 Maklumat Penerima:
 * Nama penerima:
@@ -948,7 +1702,7 @@ Isi / Butiran penting yang perlu dimasukkan:
 Surat BM/BI?`,
                     en: `Sender Information (You):
 * Full Name:
-* Mailing Address:
+* Full address:
 
 Recipient Information:
 * Recipient Name:
@@ -975,11 +1729,13 @@ Malay or English letter?`
 *Maklumat Pekerja*
 * Nama penuh:
 * Jawatan semasa:
-* Alamat surat-menyurat:
+* ID Pekerja (pilihan/tak wajib):
+* Alamat penuh:
 
 *Maklumat Syarikat*
 * Nama syarikat:
 * Alamat syarikat:
+* Nama atau jawatan penerima (pilihan/tak wajib):
 
 *Notis Pemberhentian*
 * Tarikh surat:
@@ -988,19 +1744,21 @@ Malay or English letter?`
 
 *Sebab Pemberhentian (pilihan/tak wajib):*
 
-(Send gambar sign sekali kalau nak letak sign terus)
+Surat BM/BI?
 
-Surat BM/BI?`,
+(Send gambar sign sekali kalau nak letak sign terus)`,
                     en: `⚠️ *Please check the notice period in your contract/refer to your supervisor or PIC*
 
 *Employee Information*
 * Full Name:
 * Current Position:
-* Mailing Address:
+* Employee ID (optional):
+* Full address:
 
 *Company Information*
 * Company Name:
 * Company Address:
+* Recipient name or job title (optional):
 
 *Termination Notice*
 * Letter Date:
@@ -1009,9 +1767,9 @@ Surat BM/BI?`,
 
 *Reason for Resignation (optional):*
 
-(Send a signature image if you want it included directly)
+Malay or English letter?
 
-Malay or English letter?`
+(Send a signature image if you want it included directly)`
                 }
             },
             leave: {
@@ -1019,7 +1777,7 @@ Malay or English letter?`
                 text: {
                     bm: `*Maklumat Waris (Penghantar Surat)*
 * Nama penuh:
-* Alamat surat-menyurat:
+* Alamat penuh:
 * Hubungan dengan pelajar (contoh: ibu/bapa/penjaga):
 
 *Maklumat Penerima*
@@ -1037,7 +1795,7 @@ Malay or English letter?`
 * Tarikh surat:`,
                     en: `*Guardian Information (Letter Sender)*
 * Full Name:
-* Mailing Address:
+* Full address:
 * Relationship with student (e.g., mother/father/guardian):
 
 *Recipient Information*
@@ -1057,16 +1815,806 @@ Malay or English letter?`
             }
         };
 
-        window.addEventListener('scroll', () => {
-            const toTopBtn = document.getElementById('to-top');
-            if (window.scrollY > 400) {
-                toTopBtn.classList.remove('opacity-0', 'translate-y-10', 'pointer-events-none');
-                toTopBtn.classList.add('opacity-100', 'translate-y-0', 'pointer-events-auto');
-            } else {
-                toTopBtn.classList.add('opacity-0', 'translate-y-10', 'pointer-events-none');
-                toTopBtn.classList.remove('opacity-100', 'translate-y-0', 'pointer-events-auto');
+
+
+    function fillLabel(line) {
+        return line.trim().replace(/^[•*-]\s+/, '').replace(/[*_]/g, '').replace(/:\s*$/, '').trim();
+    }
+    function modelField(key,label,mode='append',kind='text') {
+        return {key,label,mode,kind};
+    }
+    function formInputKind(label) {
+        if (/(?:telefon|phone|phone no\.)/i.test(label)) return 'tel';
+        if (/(?:e-mel|emel|email)/i.test(label)) return 'email';
+        if (/(?:alamat|address|tugasan|daily tasks|peranan|role|sebab|reason|butiran|details|purpose|tujuan|projek|description|content)/i.test(label)) return 'long';
+        return 'text';
+    }
+    // Examples use the business timezone, regardless of the customer's device timezone.
+    function exampleOrderTime(now=new Date()){
+        const hour=3600000,offset=8*hour;
+        let wall=new Date(Math.ceil((now.getTime()+offset)/hour)*hour);
+        const h=wall.getUTCHours();
+        if(h<8)wall.setUTCHours(8,0,0,0);
+        else if(h>21){wall.setUTCDate(wall.getUTCDate()+1);wall.setUTCHours(8,0,0,0);}
+        return wall;
+    }
+    function formatExampleTime(wall,lang){
+        const en=lang==='en',h=wall.getUTCHours();
+        const days=en?['Sunday','Monday','Tuesday','Wednesday','Thursday','Friday','Saturday']:['Ahad','Isnin','Selasa','Rabu','Khamis','Jumaat','Sabtu'];
+        const months=en?['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec']:['Jan','Feb','Mac','Apr','Mei','Jun','Jul','Ogos','Sep','Okt','Nov','Dis'];
+        const time=en?(h%12||12)+' '+(h<12?'AM':'PM'):h===0?'12 tengah malam':h===12?'12 tengah hari':(h%12||12)+' '+(h<12?'pagi':h<19?'petang':'malam');
+        return days[wall.getUTCDay()]+', '+wall.getUTCDate()+' '+months[wall.getUTCMonth()]+' '+wall.getUTCFullYear()+', '+time;
+    }
+    function currentManualTemplate(page,lang,now=new Date()){
+        const original=templates[page].text[lang];
+        if(page!=='resume'&&page!=='internship')return original;
+        const en=lang==='en',start=exampleOrderTime(now);
+        const packageRows=[
+            ['💰',en?'Budget Resume - 7 Days':'Resume Bajet - 7 Hari',168],
+            ['🐢',en?(page==='internship'?'Non Urgent - 3 Days':'Not Urgent - 3 Days'):'Tak Urgent - 3 Hari',72],
+            ['🐇',en?'Semi Urgent - 2 Days':'Semi Urgent - 2 Hari',48],
+            ['🚗',en?'Urgent - 24 Hours':'Urgent - 24 Jam',24],
+            ['🚀',en?'Super Urgent - 2 Hours':'Super Urgent - 2 Jam',2]
+        ];
+        const example=packageRows.map(([icon,label,hours])=>'* '+icon+' '+label+'\n'+(page==='internship'?'  ':'')+'Order *'+formatExampleTime(start,lang)+'* → '+(en?'Ready':'Siap')+' *'+formatExampleTime(new Date(start.getTime()+hours*3600000),lang)+'*').join('\n\n');
+        return original.replace(/((?:Contoh pengiraan masa siap|Completion time calculation examples|Examples of completion time):\n\n)[\s\S]*?(?=\n\n📌)/,(_,heading)=>heading+example);
+    }
+    function refreshTimeExamples(){
+        if(currentPage!=='resume'&&currentPage!=='internship')return;
+        const raw=currentManualTemplate(currentPage,currentLang);
+        if(formMode==='preview'){
+            const pre=document.querySelector('.ipa-blank-screen .ipa-flow-preview');
+            if(pre&&pre.dataset.timeExample!==raw){formattedPreview(pre,raw.replace(/\n{3,}/g,'\n\n'));pre.dataset.timeExample=raw;}
+        }else if(formMode==='fill'){
+            const pre=document.querySelector('.ipa-guidance-body .ipa-preview-text');
+            if(pre){const model=buildFillModel(currentPage,currentLang,draftFor(currentPage,currentLang));const locked=model.items.filter(item=>item.type==='locked').map(item=>item.line).join('\n');if(pre.dataset.timeExample!==locked){formattedPreview(pre,locked);pre.dataset.timeExample=locked;}}
+        }
+    }
+    function buildFillModel(page, lang, draft={values:{},extraWork:0}) {
+        const blank=currentManualTemplate(page,lang), lines=blank.split('\n');
+        const items=[];
+        let example=false, locked=false, bulletLabel='', bulletNo=0, workNumber=0, workStart=-1, workEnd=-1;
+        let workTemplate=[], workInsert=-1;
+        const isResume=page==='resume'||page==='internship';
+        const ordinal=lang==='bm'?'Butiran':'Item';
+        for (let i=0;i<lines.length;i++) {
+            const line=lines[i], trimmed=line.trim(), key='l'+i, fields=[];
+            let type='text', heading=false;
+            if (/^_{3,}\s+_{3,}/.test(trimmed)||/^⚠️\s*\*(TERMA & SYARAT|TERMS & CONDITIONS)/i.test(trimmed)) locked=true;
+            if(locked){items.push({type:'locked',line,fields});continue;}
+            if(!trimmed){
+                example=false; bulletLabel=''; bulletNo=0;
+                if(workStart>=0&&workEnd<0)workEnd=i;
+                items.push({type:'space',line,fields});continue;
             }
+            if(page==='resign'&&/^(?:\(Send gambar sign sekali kalau nak letak sign terus\)|\(Send a signature image if you want it included directly\))$/.test(trimmed)){items.push({type:'note',line,fields});continue;}
+            if(/^>/.test(trimmed)){example=true; if(workStart>=0&&workEnd<0)workEnd=i; items.push({type:'note',line,fields});continue;}
+            if(example){items.push({type:'note',line,fields});continue;}
+            const work=trimmed.match(/^\*(?:Pengalaman Kerja|Work Experience) (\d+)\*/);
+            if(work){
+                workNumber=Number(work[1]);workStart=i;workEnd=-1;
+                heading=true;bulletLabel='';bulletNo=0;
+            }else if(/^_\((?:Sambung kerja|Continue with work)/i.test(trimmed)){
+                workInsert=i;
+                if(workStart>=0&&workEnd>workStart)workTemplate=items.slice(workStart,workEnd);
+                type='work-add';
+            }else if(/^_\((?:Jika ada pendidikan lebih tinggi|If you have higher education)/i.test(trimmed)){
+                type='field';
+                fields.push(modelField(key+'-extra', fillLabel(trimmed),'after','long'));
+            }else if(/______\s*\/10$/.test(trimmed)){
+                type='field';
+                fields.push(modelField(key+'-lang',fillLabel(trimmed.split(':')[0]),'underscore'));
+                fields.push(modelField(key+'-score',(lang==='bm'?'Nilai':'Rating')+' /10','score','numeric'));
+            }else if(/^(?:Bahasa|Other Language) ______:$/.test(trimmed)){
+                type='field';
+                fields.push(modelField(key+'-lang',lang==='bm'?'Bahasa Lain':'Other Language','underscore'));
+            }else if(/\/10$/.test(trimmed)){
+                type='field';
+                fields.push(modelField(key,fillLabel(trimmed.replace(/\/10$/,''))+' /10','score','numeric'));
+            }else if(/^\s*-\s*$/.test(line)){
+                type='field';
+                bulletNo++;
+                fields.push(modelField(key,(bulletLabel||ordinal)+' '+bulletNo,'bullet','long'));
+            }else if(/^(?:Surat BM\/BI\?|Malay or English letter\?)$/.test(trimmed)){
+                type='field';fields.push(modelField('letter-language',lang==='bm'?'Bahasa surat':'Letter language','letter-language','text'));
+            }else if((page==='resign' && /^\*(?:Sebab Pemberhentian|Reason for Resignation).+:\*$/.test(trimmed))||
+                     /^(?:•\s+|[*]\s+).+:$/.test(trimmed)||
+                     (/^[^*•>_⚠️].+:$/.test(trimmed)
+                         && !/^(?:Maklumat Penghantar \(anda\)|Maklumat Penerima|Sender Information \(You\)|Recipient Information|Bahasa Melayu|Bahasa Inggeris|Malay|English):$/.test(trimmed))) {
+                type='field';
+                const label=fillLabel(trimmed);
+                if(isResume&&/^(?:Tugasan Harian|Daily Tasks|Peranan, Penerangan & Hasil Projek|Role, Description & Project Outcomes)/i.test(label)){
+                    bulletLabel=label;bulletNo=1;
+                    fields.push(modelField(key,label+' 1','append','long'));
+                }else{
+                    fields.push(modelField(key,label,'append',formInputKind(label)));
+                }
+            } else if(/^(?:•\s+)?\*[^*]+\*/.test(trimmed)||/^(?:Maklumat Penghantar \(anda\)|Maklumat Penerima|Sender Information \(You\)|Recipient Information|Bahasa Melayu|Bahasa Inggeris|Malay|English):$/.test(trimmed)||
+                /^[^\w<]*\*\d+\./.test(trimmed)){
+                heading=true;bulletLabel=fillLabel(trimmed);bulletNo=0;
+            } else if(/^[^*•>_]+:\s*$/.test(trimmed)){
+                heading=true;bulletLabel=fillLabel(trimmed);bulletNo=0;
+            }
+            if(heading){type='heading';bulletLabel=fillLabel(trimmed);bulletNo=0;}
+            items.push({type,line,fields});
+        }
+        if(isResume){
+            const other=items.findIndex(it=>it.fields.some(f=>f.mode==='underscore'&&/(?:Bahasa Lain|Other Language)/i.test(f.label)));
+            if(other>=0&&draft.languageCount>1){
+                const src=page==='internship'?items.slice(other,other+3):items.slice(other,other+1);
+                const extra=[];
+                for(let n=1;n<draft.languageCount;n++){
+                    const clone=src.map((it,j)=>({...it,fields:it.fields.map((f,k)=>({...f,key:'lang-'+n+'-'+j+'-'+k}))}));
+                    extra.push({type:'extra-language',items:clone,line:'',fields:[]});
+                }
+                items.splice(other+src.length,0,...extra);
+            }
+            const eduStarts=items.map((it,i)=>it.type==='heading'&&/^\*(?:SPM \/|Diploma \/|Ijazah Yang|Degree Obtained|Previous Diploma \/)/i.test(it.line.trim())?i:-1).filter(i=>i>=0);
+            for(const idx of eduStarts){
+                const item=items[idx];
+                item.fields.push(modelField('cert-'+idx,lang==='bm'?'Jenis Sijil':'Certificate Type','certificate'));
+            }
+            if(eduStarts.length>=2&&draft.extraEducation){
+                const last=eduStarts[eduStarts.length-1];
+                let end=last+1;while(end<items.length&&items[end].type!=='space'&&items[end].type!=='locked')end++;
+                const source=items.slice(last,end);
+                const extras=[];
+                for(let n=0;n<draft.extraEducation;n++){
+                    const number=eduStarts.length+n+1;
+                    const clone=source.map((it,j)=>({...it,fields:it.fields.map((f,k)=>({...f,key:'education-'+number+'-'+j+'-'+k}))}));
+                    extras.push({type:'extra-education',items:clone,number,line:'',fields:[]});
+                }
+                items.splice(end,0,...extras);
+            }
+            // Keep original work marker indices valid after education insertion.
+        }
+        if(workInsert>=0&&workTemplate.length){
+            const marker=items.findIndex((item)=>item.type==='work-add');
+            const extras=[];
+            for(let n=0;n<(draft.extraWork||0);n++){
+                const number=workNumber+n+1;
+                const clone=workTemplate.map((item,j)=>{
+                    const line=j===0?item.line.replace(/(\*(?:Pengalaman Kerja|Work Experience) )\d+(\*)/,(_,a,b)=>a+number+b):item.line;
+                    return {...item,line,fields:item.fields.map((f,k)=>({...f,key:'work-'+number+'-'+j+'-'+k}))};
+                });
+                extras.push({type:'extra-work',items:clone,number,line:'',fields:[]});
+            }
+            if(marker>=0)items.splice(marker,0,...extras);
+        }
+        if(page==='leave')items.push({type:'field',line:'',fields:[modelField('letter-language',lang==='bm'?'Bahasa surat':'Letter language','letter-language','text')]});
+        return {blank,items,fields:items.flatMap(item=>['extra-work','extra-education','extra-language'].includes(item.type)?item.items.flatMap(it=>it.fields):item.fields),canAddWork:workInsert>=0&&workTemplate.length>0};
+    }
+    function filledLine(item, values){
+        let line=item.line;
+        for (const f of item.fields) {
+            const value=values[f.key]||'';
+            if(!value)continue;
+            if(f.mode==='certificate')line=line.replace(/\*[^*]+\*/,()=>'*'+value+'*');
+            else if(f.mode==='underscore')line=line.replace('______',()=>value);
+            else if(f.mode==='score')line=line.replace(/\/10$/,()=>value);
+            else if(f.mode==='bullet'){
+                const m=line.match(/^(\s*-)(\s*)$/);
+                line=m?m[1]+' '+value+m[2]:line+' '+value;
+            }
+            else if(f.mode==='after')line+='\n'+value;
+            else line+=' '+value;
+        }
+        return line;
+    }
+    function completedText(model, values){
+        const structuredFilled=Object.values(values).some(Boolean);
+        function lines(items){
+            const output=[];
+            for(let i=0;i<items.length;i++){
+                const item=items[i];
+                if(['extra-work','extra-education','extra-language'].includes(item.type)){
+                    if(item.items.some(it=>it.fields.some(f=>!!values[f.key])))output.push(...lines(item.items),'');
+                }else{
+                    if(structuredFilled&&!item.fields.length&&/^\s*_(?:Nilai dari|Rate from)\s+/i.test(item.line))continue;
+                    const f=item.fields[0],base=f?.label.replace(/\s+\d+$/,'');
+                    if(f&&f.mode==='bullet'&&!values[f.key]&&/\s+\d+$/.test(f.label)){
+                        let a=i,b=i;
+                        while(a>0&&items[a-1].fields[0]?.label.replace(/\s+\d+$/,'')===base)a--;
+                        while(b+1<items.length&&items[b+1].fields[0]?.label.replace(/\s+\d+$/,'')===base)b++;
+                        if(items.slice(a,b+1).some(it=>it.fields.some(f=>!!values[f.key])))continue;
+                    }
+                    let line=filledLine(item,values);
+                    if(structuredFilled&&item.fields.some(f=>f.mode==='score')&&!item.fields.some(f=>f.mode==='score'&&values[f.key]))line=line.replace(/\/10\s*$/,'');
+                    output.push(line);
+                }
+            }
+            return output;
+        }
+        return lines(model.items).join('\n');
+    }
+
+
+    const formDrafts=Object.create(null);
+    let formMode='preview';
+    const fillUI={
+        bm:{empty:'Borang Kosong',fill:'Isi Borang',copy:'Copy Borang Diisi',copied:'Borang diisi telah disalin. Tampal sendiri dalam WhatsApp.',memory:'Maklumat hanya kekal dalam tab ini sehingga halaman dimuat semula. Copy borang diisi, kemudian tampal sendiri di WhatsApp.',reset:'Kosongkan Isian',resetConfirm:'Kosongkan semua isian untuk borang ini?',addWork:'Tambah Pengalaman Kerja',preview:'Pratonton Borang Diisi',locked:'Terma & Syarat (rujukan sahaja)',unavailable:'Isian dalam talian belum tersedia untuk templat ini.'},
+        en:{empty:'Blank Form',fill:'Fill In Form',copy:'Copy Completed Form',copied:'Completed form copied. Paste it yourself in WhatsApp.',memory:'Your entries remain only in this tab until the page is refreshed. Copy the completed form, then paste it yourself into WhatsApp.',reset:'Clear Entries',resetConfirm:'Clear all entries for this form?',addWork:'Add Work Experience',preview:'Completed Form Preview',locked:'Terms & Conditions (read only)',unavailable:'Fill-in is not available for this template.'}
+    };
+    function draftFor(page,lang){
+        const key=page+'-'+lang;
+        if(!formDrafts[key])formDrafts[key]={values:Object.create(null),extraWork:0,extraEducation:0,eduCount:1,workCount:1,languageCount:0,removedEdu:[],removedWork:[],phoneExtras:Object.create(null)};
+        return formDrafts[key];
+    }
+    function safeText(value){
+        return String(value).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;').replace(/'/g,'&#39;');
+    }
+
+    function formattedPreview(target,text,values={}){
+        if(!target)return;
+        target.replaceChildren();
+        function literal(parent,s){
+            const parts=s.split(/(\uE000[\w-]+\uE001)/g);
+            for(const part of parts){
+                const key=part.match(/^\uE000([\w-]+)\uE001$/);
+                parent.append(document.createTextNode(key&&Object.prototype.hasOwnProperty.call(values,key[1])?values[key[1]]:part));
+            }
+        }
+        function inline(parent,s,depth=0){
+            if(depth>5){literal(parent,s);return;}
+            const marker=/([*_])(?=\S)(?![*_])([^\r\n]*?\S)\1(?![\w*_])/g;
+            let start=0,m;
+            while((m=marker.exec(s))){
+                if(m.index>0&&/[\w*_]/.test(s[m.index-1]))continue;
+                if(m[2].includes(m[1]))continue;
+                literal(parent,s.slice(start,m.index));
+                const el=document.createElement(m[1]==='*'?'strong':'em');
+                inline(el,m[2],depth+1);parent.append(el);
+                start=marker.lastIndex;
+            }
+            literal(parent,s.slice(start));
+        }
+        const blankMode=!!target.closest('.ipa-blank-screen');let inQuote=false;
+        text.split('\n').forEach((line,i)=>{
+            if(i)target.append(document.createTextNode('\n'));
+            const quote=blankMode&&/^\s*>\s*/.test(line),continuation=blankMode&&inQuote&&/^\s{2,}[-•]\s+\S/.test(line);
+            if(quote||continuation){
+                const note=document.createElement('span');note.className='ipa-preview-note';
+                inline(note,line.replace(/^\s*>\s*/,'').replace(/^(\s*)\*\s+/,'$1• ').replace(/ {10,}/g,'\n'));target.append(note);inQuote=true;return;
+            }
+            inQuote=false;
+            if(/^\s*[_-]{3,}(?:\s+[_-]{3,})+\s*$/.test(line)){
+                const rule=document.createElement('hr');rule.className='ipa-preview-divider';target.append(rule);
+            }else if(/^\s*\*\s+\S/.test(line)){
+                const bullet=document.createElement('span');bullet.className='ipa-preview-bullet';inline(bullet,line.replace(/^(\s*)\*\s+/,'$1• '));target.append(bullet);
+            }else if(/^[^\w*]*\*\d+\.\s+[^*]+\*/.test(line)){
+                const heading=document.createElement('span');heading.className='ipa-preview-heading';inline(heading,line);target.append(heading);
+            }else inline(target,line);
         });
+    }
+    function cleanReviewProjection(model,values,lang,page){
+        const en=lang==='en', none=en?'None':'Tiada', isResume=['resume','internship'].includes(page);
+        const tokens=Object.create(null);
+        let next=0;
+        function literal(value){const key='review-'+next++;tokens[key]=String(value);return '\uE000'+key+'\uE001';}
+        function heading(line){return fillLabel(line).replace(/^[^\w]*\d+\.\s*/,'').replace(/\s*\((?:Jika ada|Pilihan|If any|Optional)\)\s*$/i,'').replace(/^[^A-Za-zÀ-ÖØ-öø-ÿ]+/,'').replace(/:\s*$/,'').trim().toUpperCase();}
+        function labelOf(f){return f.label.replace(/\s+\d+$/,'').replace(/\s*\/10\s*$/,'').replace(/\s*\((?:Wajib[^)]*|Mandatory[^)]*|Jika ada|If any|jika cemerlang|if excellent|Pilihan[^)]*|Optional[^)]*|jika 3\.00 ke atas sahaja)\)\s*/ig,'').replace(/^[^\w]*\d+\.\s*/,'').trim();}
+        function value(f){return String(values[f.key]||'').trim();}
+        function headingLine(title){return '*'+title+'*';}
+        function dataIn(items){return items.some(it=>it.items?dataIn(it.items):it.fields.some(f=>!!value(f)));}
+        function valueLines(v){return String(v).split(/\r?\n/).map(cleanBulletLine).filter(Boolean);}
+        function itemLines(items,personal=false){
+            let output=[],lastBullet='',pendingHeader=null,eduNo=0,workNo=0;
+            items=items.flatMap(it=>it.items?it.items:it);
+            const addHeader=()=>{if(pendingHeader){if(output.length)output.push('');const title=pendingHeader==='@edu'?(en?'EDUCATION ':'PENDIDIKAN ')+ ++eduNo:pendingHeader==='@work'?(en?'WORK EXPERIENCE ':'PENGALAMAN KERJA ')+ ++workNo:pendingHeader;output.push(headingLine(title));pendingHeader=null;}};
+            for(let i=0;i<items.length;i++){
+                const it=items[i];
+                if(it.type==='locked')break;
+                if(it.items){
+                    if(!dataIn(it.items))continue;
+                    const sub=itemLines(it.items,personal);if(sub.length){if(output.length)output.push('');output.push(...sub);}continue;
+                }
+                if(it.type==='heading'){
+                    lastBullet='';pendingHeader=heading(it.line);
+                    if(/^\*(?:SPM \/|Diploma \/|Ijazah Yang|Degree Obtained|Previous Diploma \/)/i.test(it.line.trim()))pendingHeader='@edu';
+                    else if(/^\*(?:Pengalaman Kerja|Work Experience)\s+\d+/i.test(it.line.trim()))pendingHeader='@work';
+                }
+                if(!it.fields.length)continue;
+                const other=it.fields.find(f=>f.mode==='underscore'),rating=it.fields.find(f=>f.mode==='score');
+                if(other){
+                    const name=value(other),level=rating?value(rating):'';
+                    if(name||level){addHeader();output.push((name?literal(name):labelOf(other))+(level?': '+literal(level):''));}
+                    continue;
+                }
+                for(const f of it.fields){
+                    if(page==='resign'&&f.mode==='letter-language')continue;
+                    const v=value(f);if(!v)continue;
+                    addHeader();
+                    if(f.mode==='certificate'){output.push((en?'Certificate Type':'Jenis Sijil')+': '+literal(v));continue;}
+                    const label=page==='resign'&&/^Notice Period\b/i.test(f.label)?'Notice Period':labelOf(f),bulleted=f.mode==='bullet'||(f.mode==='append'&&/\b(?:Tugasan Harian|Daily Tasks|Peranan, Penerangan|Role)/i.test(f.label));
+                    if(bulleted){
+                        if(lastBullet!==label&&!/^(?:MAKLUMAT LAIN|OTHER INFORMATION|SIJIL, PENCAPAIAN|CERTIFICATES, ACHIEVEMENTS)/i.test(label)){
+                            if(!output.at(-1)?.includes('*'+label.toUpperCase()+'*'))output.push(label+':');
+                        }
+                        lastBullet=label;
+                        output.push(...valueLines(v).map(line=>'• '+literal(line)));continue;
+                    }
+                    lastBullet='';
+                    if(personal&&f.mode!=='score')output.push(literal(v));
+                    else output.push((label||f.label)+': '+literal(v));
+                }
+            }
+            return output;
+        }
+        const groups=[];let group=null;
+        for(const item of model.items){
+            if(item.type==='locked')break;
+            const numbered=item.type==='heading'&&/^[^\w*]*\*\d+\.\s+/.test(item.line);
+            const letterHeading=!isResume&&item.type==='heading';
+            if(numbered||letterHeading){group={title:heading(item.line),items:[]};groups.push(group);}
+            else if(!group&&item.fields.length&&!isResume){group={title:en?'DETAILS':'MAKLUMAT',items:[]};groups.push(group);group.items.push(item);}
+            else if(group)group.items.push(item);
+        }
+        if(!groups.length&&model.fields.length)groups.push({title:en?'DETAILS':'MAKLUMAT',items:model.items});
+        const all=[];
+        for(const group of groups){if(!group.title)continue;
+            const personal=/^(?:MAKLUMAT DIRI|MAKLUMAT ANDA|PERSONAL INFORMATION|RUJUKAN|REFERENCES)$/.test(group.title);
+            const lines=itemLines(group.items,personal);
+            if(all.length)all.push('');
+            all.push(headingLine(group.title),...(lines.length?lines:[none]));
+        }
+        if(page==='resign'){
+            const selected=String(values['letter-language']||'').trim();
+            all.push('',headingLine(en?'LETTER LANGUAGE':'BAHASA SURAT'),selected?literal(selected):none,'',en?'(Send a signature image if you want it included directly)':'(Send gambar sign sekali kalau nak letak sign terus)');
+        }
+        return {text:all.join('\n'),tokens};
+    }
+    function cleanCopyText(model,values,lang,page){
+        const projected=cleanReviewProjection(model,values,lang,page);
+        return projected.text.replace(/\uE000([\w-]+)\uE001/g,(match,key)=>Object.prototype.hasOwnProperty.call(projected.tokens,key)?projected.tokens[key]:match);
+    }
+    function formatCompletedPreview(model,draft){
+        const projected=cleanReviewProjection(model,combinedPhoneValues(draft),currentLang,currentPage);
+        formattedPreview(document.getElementById('ipa-completed-preview'),projected.text,projected.tokens);
+    }
+    function groupedFields(model){
+        const groups=[{title:currentLang==='bm'?'Panduan pengisian':'Filling instructions',items:[]}];
+        for(const item of model.items.filter(item=>item.type!=='locked')){
+            const major=item.type==='heading'&&(/^[^\w*]*\*\d+\.\s+/.test(item.line)||(!['resume','internship'].includes(currentPage)));
+            if(major)groups.push({title:fillLabel(item.line),items:[]});
+            else groups[groups.length-1].items.push(item);
+        }
+        return groups.filter(g=>g.items.some(i=>i.type!=='space')).map((g,i)=>{
+            const fields=g.items.flatMap(it=>['extra-work','extra-education','extra-language'].includes(it.type)?it.items.flatMap(x=>x.fields):it.fields);
+            const count=fields.length;
+            const number=g.title.match(/^[^\w]*?(\d+)\.\s+(.+)$/), name=number?number[2]:g.title;
+            const badge=number?number[1]:(count&&i>0?String(i):'');
+            const secondary=name.match(/\s*\((?:Jika ada|If any|If applicable|Optional|Pilihan)\)\s*$/i);
+            const mainTitle=secondary?name.slice(0,secondary.index).trim():name;
+            const titleMarkup=safeText(mainTitle)+(secondary?' <small class="ipa-section-optional">'+safeText(secondary[0].trim())+'</small>':'');
+            return '<details class="ipa-fill-section" data-group="'+i+'" '+(count&&(!groups.slice(0,groups.indexOf(g)).some(pr=>pr.items.some(it=>it.fields.length)))?'open':'')+'><summary>'+(badge?'<span class="ipa-section-badge">'+safeText(badge)+'</span>':'')+'<span class="ipa-section-title">'+titleMarkup+'</span></summary><div class="ipa-fill-section-body">'+(number&&['resume','internship'].includes(currentPage)&&['2','3'].includes(number[1])?repeatMarkup(g.items,number[1]==='2'?'edu':'work'):renderCompactItems(g.items))+'</div></details>';
+        }).join('');
+    }
+    function repeatMarkup(items,kind){
+        let records=[],record=null,tail=[];
+        const isEdu=kind==='edu';
+        const isHeading=it=>it.type==='heading'&&(isEdu?/^\*(?:SPM \/|Diploma \/|Ijazah Yang|Degree Obtained|Previous Diploma \/)/i.test(it.line.trim()):/^\*(?:Pengalaman Kerja|Work Experience)\s+\d+\*/.test(it.line.trim()));
+        for(const it of items){
+            if(isHeading(it)){record=[it];records.push(record);}
+            else if(it.type===(isEdu?'extra-education':'extra-work')){record=it.items;records.push(record);record=null;}
+            else if(it.type==='work-add'||(isEdu&&it.fields.some(f=>f.mode==='after'))){record=null;}
+            else if(record)record.push(it);
+            else if(it.type!=='space')tail.push(itemMarkup(it));
+        }
+        const draft=draftFor(currentPage,currentLang);
+        const active=(isEdu?draft.eduCount:draft.workCount)||1;
+        const name=currentLang==='bm'?(isEdu?'Pendidikan':'Pengalaman Kerja'):(isEdu?'Education':'Work Experience');
+        const remove=currentLang==='bm'?'Buang':'Remove';
+        const add=currentLang==='bm'?'Tambah '+name:'Add '+name;
+        const removed=(isEdu?draft.removedEdu:draft.removedWork)||[];
+        let out=records.slice(0,active).map((record,n)=>({record,n})).filter(x=>!removed.includes(x.n)).map(({record,n},displayIndex)=>{
+            const heading=record[0];
+            const certificate=isEdu&&heading.fields.find(f=>f.mode==='certificate');
+            const cert=certificate?'<label class="ipa-fill-field"><span>'+safeText(certificate.label)+'</span><select autocomplete="off" data-fill-key="'+certificate.key+'"><option value="">'+(currentLang==='bm'?'Pilih Jenis Sijil':'Choose Certificate Type')+'</option>'+(currentLang==='bm'?['SPM','PMR / PT3','STPM','STAM','O-Level','A-Level','SKM','Sijil','Asasi / Matrikulasi','Diploma','Ijazah Sarjana Muda','Ijazah Sarjana','Ijazah Doktor Falsafah','Sijil Profesional','Lain-lain']:['SPM','PMR / PT3','STPM','STAM','O-Level','A-Level','SKM','Certificate','Foundation / Matriculation','Diploma','Bachelor’s Degree','Master’s Degree','PhD','Professional Certificate','Other']).map(v=>'<option value="'+safeText(v)+'">'+safeText(v)+'</option>').join('')+'</select></label>':'';
+            const sub='';
+            return '<div class="ipa-repeat-record" data-repeat="'+kind+'" data-record="'+n+'"><div class="ipa-record-head"><span>'+safeText(name+' '+(displayIndex+1))+'</span>'+removeButton('removeRecord(\''+kind+'\','+n+')',remove+' '+name+' '+(displayIndex+1))+'</div>'+sub+'<div class="ipa-record-grid">'+cert+renderCompactItems(record.slice(1))+'</div></div>';
+        }).join('');
+        return out+tail.join('')+'<button type="button" class="ipa-add-record" onclick="addRecord(\''+kind+'\')"><span aria-hidden="true">⊕</span> '+add+'</button>';
+    }
+    function addRecord(kind){
+        const draft=draftFor(currentPage,currentLang);
+        if(kind==='edu'){draft.eduCount++;draft.extraEducation=Math.max(0,draft.eduCount-2);}
+        else{draft.workCount++;draft.extraWork=Math.max(0,draft.workCount-(currentPage==='internship'?2:3));}
+        render();openRecord(kind,true);
+    }
+    function openRecord(kind,focus){
+        const records=document.querySelectorAll('[data-repeat="'+kind+'"]'),last=records[records.length-1];
+        if(last){const g=last.closest('details');if(g){g.hidden=false;g.open=true;}last.scrollIntoView({block:'start',behavior:'auto'});}
+    }
+    function openConfirmDialog(question,description,actionLabel,onConfirm){
+        const en=currentLang==='en',previous=document.activeElement,dlg=document.createElement('dialog');
+        dlg.className='ipa-confirm-dialog';dlg.setAttribute('role','dialog');dlg.setAttribute('aria-modal','true');dlg.setAttribute('aria-labelledby','ipa-confirm-title');dlg.setAttribute('aria-describedby','ipa-confirm-description');
+        dlg.innerHTML='<div class="ipa-confirm-inner"><div class="ipa-confirm-symbol" aria-hidden="true"><svg width="23" height="23" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 6h18M8 6V4a1 1 0 0 1 1-1h6a1 1 0 0 1 1 1v2m3 0-1 14a1 1 0 0 1-1 1H7a1 1 0 0 1-1-1L5 6m5 4v7m4-7v7"/></svg></div><h2 id="ipa-confirm-title"></h2><p id="ipa-confirm-description"></p><div class="ipa-confirm-actions"><button type="button" class="ipa-confirm-cancel"></button><button type="button" class="ipa-confirm-delete"></button></div></div>';
+        dlg.querySelector('h2').textContent=question;dlg.querySelector('p').textContent=description;
+        const cancel=dlg.querySelector('.ipa-confirm-cancel'),confirm=dlg.querySelector('.ipa-confirm-delete');
+        cancel.textContent=en?'Cancel':'Batal';confirm.textContent=actionLabel;
+        function finish(yes){
+            if(dlg.open)dlg.close();dlg.remove();
+            if(yes)onConfirm();
+            if(previous?.isConnected)previous.focus({preventScroll:true});
+            else document.querySelector('.ipa-flow-back')?.focus({preventScroll:true});
+        }
+        cancel.addEventListener('click',()=>finish(false));confirm.addEventListener('click',()=>finish(true));
+        dlg.addEventListener('cancel',event=>{event.preventDefault();finish(false);});
+        document.body.append(dlg);dlg.showModal();cancel.focus();
+    }
+    function confirmRecordRemoval(onConfirm,language=false){
+        const en=currentLang==='en';
+        openConfirmDialog(en?(language?'Remove language?':'Remove record?'):(language?'Buang bahasa?':'Buang rekod?'),
+            en?'Only this entry will be removed. Other entries will be kept.':'Hanya rekod ini akan dibuang. Isian lain kekal.',
+            en?'Remove':'Buang',onConfirm);
+    }
+    function removeButton(handler,label){
+        return '<button type="button" class="ipa-remove-record" onclick="'+handler+'" aria-label="'+safeText(label)+'" title="'+safeText(label)+'"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 6h18M8 6V4a1 1 0 0 1 1-1h6a1 1 0 0 1 1 1v2m3 0-1 14a1 1 0 0 1-1 1H7a1 1 0 0 1-1-1L5 6m5 4v7m4-7v7"/></svg></button>';
+    }
+    function removeRecord(kind,index){
+        const draft=draftFor(currentPage,currentLang),record=document.querySelector('[data-repeat="'+kind+'"][data-record="'+index+'"]');
+        if(!record)return;
+        confirmRecordRemoval(()=>{
+            record.querySelectorAll('[data-fill-key]').forEach(el=>delete draft.values[el.dataset.fillKey]);
+            const removed=kind==='edu'?draft.removedEdu:draft.removedWork;removed.push(index);
+            render();openRecord(kind,false);
+        });
+    }
+    function updateFillProgress(){}
+
+    function placeholderFor(label){
+ const en=currentLang==='en',v=label.toLowerCase();
+ if(/mula.*bulan|start.*month/.test(v))return en?'E.g. Jan 2020':'Cth: Jan 2020';
+ if(/tamat.*bulan|end.*month/.test(v))return en?'E.g. Dec 2022':'Cth: Dis 2022';
+ const pairs=[[/nama atau jawatan penerima|recipient name or job title/,'Pengurus HR','HR Manager'],[/id pekerja|employee id/,'EMP123','EMP123'],[/nama penuh|full name/,'Nama penuh anda','Your full name'],[/telefon|phone/,'0123456789','0123456789'],[/e-mel|emel|email/,'ali@email.com','ali@email.com'],[/bandar|lokasi|location|city/,'Shah Alam, Selangor','Shah Alam, Selangor'],[/alamat|address/,'Alamat surat-menyurat','Mailing address'],[/sekolah|school|institusi|institution|universiti|university/,'SMK Seri Maju','SMK Seri Maju'],[/program|bidang|field of study/,'Perakaunan','Accounting'],[/tahun|year/,'2023','2023'],[/gred|grade|cgpa|keputusan|result/,'CGPA 3.50','CGPA 3.50'],[/jawatan|position/,'Pembantu Tadbir','Admin Assistant'],[/syarikat|company/,'ABC Sdn. Bhd.','ABC Sdn. Bhd.'],[/mula|start/,'Jan 2020','Jan 2020'],[/tamat|end|last working/,'Dis 2022','Dec 2022'],[/tarikh|date/,'15/01/2027','15/01/2027'],[/notis|notice/,'1 bulan','1 month'],[/sebab|reason/,'Urusan peribadi','Personal reasons'],[/kelas|class/,'5 Amanah','5 Amanah'],[/nama|name/,'Ahmad Ali','Ahmad Ali'],[/hubungan|relationship/,'Ibu','Mother'],[/bahasa|language/,'Bahasa Arab','Arabic'],[/tujuan|purpose/,'Permohonan','Application'],[/projek|project/,'Projek jualan','Sales project'],[/bm\/bi|malay or english/,'Bahasa Melayu','English']];
+ const match=pairs.find(p=>p[0].test(v));return match?(en?'E.g. ':'Cth: ')+match[en?2:1]:(en?'Enter relevant information':'Isikan maklumat berkaitan');
+}
+function cleanBulletLine(line){return String(line).replace(/^\s*(?:(?:[-•*–—]|\d+[.)])\s*)+/,'').trim();}
+function normalizeBulletEditor(value,caret,inputType=''){
+ const src=String(value).split(/\r?\n/);if(!value)return {value:'',caret:0,lines:[]};
+ let cursorLine=0,pos=0;for(let i=0;i<src.length;i++){if(caret<=pos+src[i].length||i===src.length-1){cursorLine=i;break;}pos+=src[i].length+1;}
+ const cursorCol=Math.max(0,caret-pos),out=[],actual=[];let newCaret=0;
+ for(let i=0;i<src.length;i++){
+  const raw=src[i],prefix=raw.match(/^\s*(?:(?:[-•*–—]|\d+[.)])\s*)+/)?.[0]||'',stripped=raw.slice(prefix.length).trimStart(),text=stripped.trimEnd();
+  const active=i===cursorLine,paste=inputType==='insertFromPaste'||inputType==='insertFromDrop';
+  const erasingMarker=active&&inputType==='deleteContentBackward'&&!text&&/^\s*[•*-]\s*$/.test(raw)&&!raw.endsWith(' ');
+  const keep=!erasingMarker&&(!!text||(active&&!paste&&(src.length>1||prefix.length>0)&&(inputType!=='deleteContentBackward'||raw.length>0)));
+  if(keep){const offset=out.length?out.join('\n').length+1:0;out.push('• '+(active&&!paste?stripped:text));if(text)actual.push(text);if(active)newCaret=offset+2+Math.max(0,Math.min(stripped.length,cursorCol-prefix.length));}
+  else if(active)newCaret=out.join('\n').length;
+ }
+ const normalized=out.join('\n');return {value:normalized,caret:Math.min(normalized.length,newCaret),lines:actual};
+}
+function compactBulletMarkup(fields){
+ const sourceLabel=fields[0].label.replace(/\s+\d+$/,''),kind=sourceLabel.toLowerCase(),en=currentLang==='en',label=sourceLabel.replace(/^[^\w]*\d+\.\s*/,'');let ph=en?'E.g. Volunteer experience':'Cth: Aktiviti sukarelawan';
+ if(/daily tasks|tugasan/.test(kind))ph=en?'Prepare documents\nRespond to enquiries\nUpdate records':'Sediakan dokumen\nJawab pertanyaan pelanggan\nKemas kini rekod';
+ else if(/teknikal|technical/.test(kind))ph=en?'Microsoft Office\nData entry':'Microsoft Office\nKemasukan data';
+ else if(/peribadi|soft skills/.test(kind))ph=en?'Communication\nTeamwork':'Komunikasi\nKerja berpasukan';
+ else if(/sijil|certificates|pencapaian|achieve/.test(kind))ph=en?'Food Handling Course (2023)':'Kursus Pengendalian Makanan (2023)';
+ return '<label class="ipa-fill-field ipa-fill-field-wide"><span'+(/^[^\w]*\d+\.\s*/.test(sourceLabel)?' class="ipa-sr-only"':'')+'>'+safeText(label)+'</span><textarea data-bullet-keys="'+fields.map(f=>f.key).join(',')+'" rows="2" placeholder="'+safeText(ph.split('\n').map(line=>'• '+line).join('\n'))+'"></textarea>'+fields.map(f=>'<input type="hidden" data-fill-key="'+f.key+'">').join('')+'</label>';
+}
+function renderCompactItems(items){
+ let out='',languageAdded=false,languageIndex=0;const draft=draftFor(currentPage,currentLang),en=currentLang==='en';
+ for(let i=0;i<items.length;i++){
+  const it=items[i];
+  if(it.type==='note'||it.type==='work-add'||/^\s*_(?:Nilai dari|Rate from|Sijil, pencapaian|Certificates, achievements)\s*/i.test(it.line))continue;
+  if(it.type==='heading'&&items[i+1]?.fields[0]?.mode==='bullet'&&fillLabel(it.line).replace(/:\s*$/,'').toLowerCase()===items[i+1].fields[0].label.replace(/\s+\d+$/,'').replace(/:\s*$/,'').toLowerCase())continue;
+  if(it.type==='extra-language'){if(draft.languageCount>1)out+=languageBlock(it.items,languageIndex++);continue;}
+  if(it.fields.some(f=>f.mode==='underscore'&&/(?:Bahasa Lain|Other Language)/i.test(f.label))){const n=currentPage==='internship'?3:1;if(draft.languageCount)out+=languageBlock(items.slice(i,i+n),languageIndex++);i+=n-1;languageAdded=true;continue;}
+  const f=it.fields[0],base=f?.label.replace(/\s+\d+$/,'');
+  if(f&&/(?:\s+\d+)$/.test(f.label)&&(f.mode==='bullet'||(f.mode==='append'&&/tugasan|daily tasks|peranan|role/i.test(base)))){
+   let n=i,group=[];while(n<items.length&&items[n].fields.length===1&&items[n].fields[0].label.replace(/\s+\d+$/,'')===base){group.push(items[n].fields[0]);n++;}
+   if(group.length>1){out+=compactBulletMarkup(group);i=n-1;continue;}
+  }out+=itemMarkup(it);
+ }
+ if(languageAdded)out+='<button type="button" class="ipa-add-record" onclick="addLanguage()"><span aria-hidden="true">⊕</span> '+(en?'Add language':'Tambah Bahasa')+'</button>';
+ return out;
+}
+function languageBlock(items,index){
+ const label=currentLang==='bm'?'Buang bahasa '+(index+1):'Remove language '+(index+1);
+ return '<div class="ipa-extra-language" data-language-index="'+index+'"><div class="ipa-extra-language-head"><span>'+(currentLang==='bm'?'Bahasa tambahan ':'Additional language ')+(index+1)+'</span>'+removeButton('removeLanguage('+index+')',label)+'</div>'+items.map(itemMarkup).join('')+'</div>';
+}
+function removeLanguage(index){
+ const draft=draftFor(currentPage,currentLang),records=[...document.querySelectorAll('[data-language-index]')];if(!records[index])return;
+ confirmRecordRemoval(()=>{
+ const keys=rec=>[...rec.querySelectorAll('[data-fill-key]')].map(x=>x.dataset.fillKey);
+ for(let i=index;i<records.length;i++){const target=keys(records[i]),src=records[i+1]?keys(records[i+1]):[],values=src.map(k=>draft.values[k]||'');target.forEach((k,j)=>{if(values[j])draft.values[k]=values[j];else delete draft.values[k];});}
+ draft.languageCount--;render();document.querySelector('.ipa-extra-language')?.scrollIntoView({block:'center'});
+ },true);
+}
+function addLanguage(){const draft=draftFor(currentPage,currentLang);draft.languageCount++;render();const last=[...document.querySelectorAll('.ipa-extra-language')].at(-1);if(last){const g=last.closest('details');if(g){g.open=true;last.scrollIntoView({block:'start'});}}}
+function combinedPhoneValues(draft){
+ const result=Object.assign(Object.create(null),draft.values);
+ for(const [key,extras] of Object.entries(draft.phoneExtras||{})){
+  const numbers=[draft.values[key]||'',...extras].map(v=>String(v).trim()).filter(Boolean);
+  if(numbers.length)result[key]=numbers.join(' / ');else delete result[key];
+ }
+ return result;
+}
+function phoneExtraMarkup(key){
+ const draft=draftFor(currentPage,currentLang),en=currentLang==='en',numbers=draft.phoneExtras[key]||[];
+ return numbers.map((_,i)=>{
+  const label=(en?'Phone number ':'Nombor telefon ')+(i+2);
+  return '<div class="ipa-phone-extra"><label class="ipa-fill-field"><span>'+safeText(label)+'</span><input type="text" inputmode="tel" autocomplete="off" data-phone-key="'+key+'" data-phone-index="'+i+'" placeholder="'+(en?'E.g. +65 00000000':'Cth: +65 00000000')+'"></label>'+removeButton('removePhoneExtra(\''+key+'\','+i+')',(en?'Remove ':'Buang ')+label)+'</div>';
+ }).join('')+'<button type="button" class="ipa-add-record ipa-add-phone" onclick="addPhoneExtra(\''+key+'\')"><span aria-hidden="true">⊕</span> '+(en?'Add phone number':'Tambah nombor telefon')+'</button>';
+}
+function addPhoneExtra(key){
+ const draft=draftFor(currentPage,currentLang),extras=draft.phoneExtras[key]||(draft.phoneExtras[key]=[]);
+ extras.push('');render();
+ const last=[...document.querySelectorAll('[data-phone-key="'+key+'"]')].at(-1);
+ if(last){last.scrollIntoView({block:'nearest',behavior:'auto'});last.focus({preventScroll:true});}
+}
+function removePhoneExtra(key,index){
+ const draft=draftFor(currentPage,currentLang),extras=draft.phoneExtras[key];
+ if(!extras||index<0||index>=extras.length)return;
+ const en=currentLang==='en';
+ openConfirmDialog(en?'Remove phone number?':'Buang nombor telefon?',en?'Only this number will be removed. Other entries will stay.':'Hanya nombor ini akan dibuang. Isian lain kekal.',en?'Remove':'Buang',()=>{extras.splice(index,1);render();});
+}
+function fieldMarkup(f){
+        const id='ipa-fill-'+f.key;
+        if(f.mode==='letter-language')return '<div class="ipa-fill-field ipa-fill-field-wide"><span id="ipa-letter-language-label">'+safeText(f.label)+'</span><div class="ipa-letter-language" role="group" aria-labelledby="ipa-letter-language-label">'+['Bahasa Melayu','English'].map(value=>'<button type="button" data-letter-language="'+value+'" aria-pressed="false">'+value+'</button>').join('')+'</div><input type="hidden" data-fill-key="letter-language">'+(currentPage==='resign'?'<p class="ipa-signature-note">'+(currentLang==='bm'?'(Send gambar sign sekali kalau nak letak sign terus)':'(Send a signature image if you want it included directly)')+'</p>':'')+'</div>';
+        const optional=f.label.match(/\s*\((?:Pilihan\s*-\s*Tak wajib|Optional\s*-\s*Not mandatory|Pilihan\/tak wajib|optional)\)\s*$/i);
+        let label=optional?f.label.slice(0,optional.index):f.label;
+        if(f.mode==='score')label=label.replace(/\s*\/10\s*$/,'').replace(/^(?:Nilai|Rating)$/i,currentLang==='bm'?'Tahap':'Proficiency');
+        let placeholder='';
+        if(/^(Nama Penuh|Full Name)$/i.test(label))placeholder=currentLang==='bm'?'Nama penuh anda':'Your full name';
+        else if(/^(?:Nombor Telefon|Phone Number)$/i.test(label))placeholder=currentLang==='bm'?'Cth: 0123456789':'E.g. 0123456789';
+        else if(/^(?:E-mel|Email)$/i.test(label))placeholder=currentLang==='bm'?'Cth: ali@email.com':'E.g. ali@email.com';
+        else if(/^(?:Bandar & Negeri Semasa|Current City & State)$/i.test(label))placeholder=currentLang==='bm'?'Cth: Shah Alam, Selangor':'E.g. Shah Alam, Selangor';
+        else if(/^(?:Alamat penuh|Full Address|Alamat surat-menyurat|Mailing Address)$/i.test(label))placeholder=currentLang==='bm'?'Cth: No. 12, Jalan Melati, Shah Alam':'E.g. No. 12, Jalan Melati, Shah Alam';
+        const noticeHelper=currentPage==='resign'&&/^(?:Tempoh notis|Notice Period)\b/i.test(label);
+        placeholder=placeholder||placeholderFor(label);const attrs=' id="'+id+'" data-fill-key="'+f.key+'" autocomplete="off"'+(noticeHelper?' aria-describedby="'+id+'-hint"':'')+(placeholder?' placeholder="'+safeText(placeholder)+'"':'');
+        const mode=f.kind==='text'&&/(?:Tahun|Year)\s*(?:Tamat|Bermula|Dijangka Tamat|of Completion|of Entry|Expected)/i.test(label)?'numeric':f.kind;
+        const control=f.mode==='score'?'<select'+attrs+'><option value="">'+(currentLang==='bm'?'Pilih tahap':'Choose level')+'</option>'+(currentLang==='bm'?['Tiada','Asas','Baik','Fasih']:['None','Basic','Good','Fluent']).map(v=>'<option value="'+safeText(v)+'">'+safeText(v)+'</option>').join('')+'</select>':f.kind==='long' ? '<textarea'+attrs+' rows="2"></textarea>' : '<input'+attrs+' type="text" '+(mode!=='text'?'inputmode="'+mode+'"':'')+'>';
+        const full=f.kind==='long'||/^(?:Nama Penuh|Full Name|Nombor Telefon|Phone Number)$/i.test(label);
+        const markup='<label class="ipa-fill-field'+(full?' ipa-fill-field-wide':'')+(f.mode==='score'?' ipa-language-score':'')+'" for="'+id+'"><span>'+safeText(label)+(optional?' <span class="ipa-optional-badge" title="'+safeText(optional[0].trim())+'">'+(currentLang==='bm'?'PILIHAN':'OPTIONAL')+'</span>':'')+'</span>'+control+(noticeHelper?'<small class="ipa-notice-helper" id="'+id+'-hint">'+(currentLang==='bm'?'Sahkan tempoh notis dengan majikan sebelum mengisi.':'Confirm the notice period with your employer before completing this field.')+'</small>':'')+'</label>';
+        return /^(?:Nombor Telefon|Phone Number)$/i.test(label)?'<div class="ipa-phone-fields">'+markup+phoneExtraMarkup(f.key)+'</div>':markup;
+    }
+    function itemMarkup(item){
+        if(item.type==='space')return '';
+        if(item.type==='extra-work')return '<div class="ipa-fill-extra" data-extra-work="'+item.number+'">'+item.items.map(itemMarkup).join('')+'</div>';
+        if(item.type==='work-add')return '<p class="ipa-fill-note">'+safeText(item.line)+'</p><button type="button" class="ipa-fill-add" onclick="addWorkExperience()">'+fillUI[currentLang].addWork+'</button>';
+        if(item.type==='field'){
+            const text=item.fields.some(f=>f.mode==='after')?'<p class="ipa-fill-note">'+safeText(item.line)+'</p>':'';
+            return text+item.fields.map(fieldMarkup).join('');
+        }
+        if(item.type==='heading')return '<h3 class="ipa-fill-heading">'+safeText(fillLabel(item.line))+'</h3>';
+        return '<p class="ipa-fill-note">'+safeText(item.line)+'</p>';
+    }
+    function renderFillPanel(model){
+        const ui=fillUI[currentLang], en=currentLang==='en';
+        const locked=model.items.filter(item=>item.type==='locked').map(item=>item.line).join('\n');
+        return '<div class="ipa-fill-panel"><div class="ipa-fill-fields">'+groupedFields(model)+'</div>'+
+          '<section class="ipa-fill-end"><details class="ipa-review-details"><summary><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 12s4-7 10-7 10 7 10 7-4 7-10 7S2 12 2 12Z"/><circle cx="12" cy="12" r="3"/></svg><span>'+(en?'Preview completed form':'Pratonton Borang Diisi')+'</span><svg class="ipa-preview-chevron" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></summary><pre id="ipa-completed-preview" class="ipa-preview-text ipa-flow-preview"></pre></details><details class="ipa-guidance"><summary>'+(en?'Guide, privacy and terms':'Panduan, privasi & terma')+'</summary><div class="ipa-guidance-body"><h3>'+(en?'Privacy':'Privasi')+'</h3><p class="ipa-fill-privacy">'+safeText(ui.memory)+'</p>'+
+          (locked?'<h3>'+safeText(ui.locked)+'</h3><pre class="ipa-preview-text">'+safeText(locked)+'</pre>':'')+'</div></details><div class="ipa-flow-actions ipa-combined-action"><a class="ipa-flow-secondary ipa-whatsapp" href="'+WHATSAPP_URL+'" target="_blank" rel="noopener noreferrer" onclick="prepareFilledWhatsApp(event)"><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20.6 11.7A8.6 8.6 0 0 1 8 19.3L3.5 20.5l1.2-4.4A8.6 8.6 0 1 1 20.6 11.7Z"/><path d="M8 7.8c.3-.5.7-.5 1-.3l1.2 2.3c.2.3-.1.8-.7 1.3.7 1.4 1.6 2.3 3 3 .5-.6 1-.9 1.3-.7l2.3 1.2c.4.2.1 1.5-.4 1.8-1.1.7-3.6-.4-5.5-2.2C8.2 12.2 7 9.2 8 7.8Z"/></svg>'+(en?'Copy &amp; Open WhatsApp':'Salin &amp; Buka WhatsApp')+'</a></div>'+
+          '<p class="ipa-review-message">'+(en?'Copies your form and opens WhatsApp. Review, then tap Send.':'Salin dan buka borang di WhatsApp. Semak, kemudian tekan Hantar.')+'</p><p class="ipa-wa-copy-status" role="status" aria-live="polite" hidden></p><div class="ipa-wa-fallback" hidden role="status"><p>'+(en?'The form is too long for a reliable WhatsApp link. Copy the form, then open WhatsApp and paste it.':'Borang terlalu panjang untuk pautan WhatsApp yang stabil. Salin borang, kemudian buka WhatsApp dan tampal.')+'</p><div class="ipa-flow-actions"><button type="button" class="ipa-flow-primary" onclick="copyCompletedForm()">'+(en?'Copy Form':'Copy Borang')+'</button><a href="'+WHATSAPP_URL+'" class="ipa-flow-secondary ipa-whatsapp" target="_blank" rel="noopener noreferrer">'+(en?'Open WhatsApp':'Buka WhatsApp')+'</a></div></div><button type="button" class="ipa-flow-reset" onclick="clearFormEntries()">'+ui.reset+'</button></section></div>';
+    }
+    function resizeListInput(control){
+        if(!control||!control.isConnected||control.offsetWidth===0)return;
+        const previous=control.style.height;
+        control.style.height='auto';
+        const borders=control.offsetHeight-control.clientHeight;
+        const min=control.hasAttribute('data-bullet-keys')?(innerWidth<640?56:68):48;
+        const target=Math.max(min,Math.ceil(control.scrollHeight+borders));
+        control.style.height=target+'px';
+    }
+    function resizeVisibleLists(){document.querySelectorAll('.ipa-fill-panel textarea').forEach(resizeListInput);}
+    window.addEventListener('resize',()=>requestAnimationFrame(resizeVisibleLists));
+    function enhanceFillSelect(select){
+        if(typeof HTMLDialogElement==='undefined'||typeof HTMLDialogElement.prototype.showModal!=='function')return;
+        const label=select.closest('label')?.querySelector('span')?.textContent?.trim()||'';
+        const button=document.createElement('button');
+        button.type='button';button.className='ipa-select-trigger';
+        button.setAttribute('aria-haspopup','dialog');button.setAttribute('aria-expanded','false');
+        const display=document.createElement('span');button.append(display);
+        const arrow=document.createElementNS('http://www.w3.org/2000/svg','svg');
+        arrow.setAttribute('width','16');arrow.setAttribute('height','16');arrow.setAttribute('viewBox','0 0 24 24');arrow.setAttribute('fill','none');arrow.setAttribute('stroke','currentColor');arrow.setAttribute('stroke-width','2');arrow.setAttribute('aria-hidden','true');
+        const path=document.createElementNS('http://www.w3.org/2000/svg','path');path.setAttribute('d','m6 9 6 6 6-6');arrow.append(path);button.append(arrow);
+        function sync(){const selected=select.options[select.selectedIndex];display.textContent=selected?.textContent||'';button.dataset.empty=String(!select.value);button.setAttribute('aria-label',label+': '+display.textContent);}
+        sync();select.addEventListener('input',sync);select.addEventListener('change',sync);
+        button.addEventListener('click',event=>{
+            event.preventDefault();event.stopPropagation();
+            const en=currentLang==='en',dlg=document.createElement('dialog');
+            dlg.className='ipa-select-dialog';dlg.setAttribute('aria-modal','true');dlg.setAttribute('aria-labelledby','ipa-select-title');
+            const head=document.createElement('div');head.className='ipa-select-head';
+            const title=document.createElement('h2');title.id='ipa-select-title';title.textContent=label|| (en?'Choose an option':'Pilih pilihan');
+            const cancel=document.createElement('button');cancel.type='button';cancel.className='ipa-select-cancel';cancel.textContent=en?'Cancel':'Batal';
+            head.append(title,cancel);
+            const options=document.createElement('div');options.className='ipa-select-options';
+            const choices=[];
+            function close(){if(dlg.open)dlg.close();dlg.remove();button.setAttribute('aria-expanded','false');if(button.isConnected)button.focus({preventScroll:true});requestAnimationFrame(updateBackToTop);}
+            Array.from(select.options).forEach(option=>{
+                if(option.disabled)return;
+                const choice=document.createElement('button');choice.type='button';choice.className='ipa-select-option';choice.setAttribute('aria-pressed',String(option.selected));
+                const name=document.createElement('span');name.textContent=option.value?option.textContent:(en?'Clear selection':'Kosongkan pilihan');
+                choice.append(name);
+                if(option.selected){const check=document.createElement('span');check.textContent='✓';check.setAttribute('aria-hidden','true');choice.append(check);}
+                choice.addEventListener('click',()=>{select.value=option.value;select.dispatchEvent(new Event('input',{bubbles:true}));select.dispatchEvent(new Event('change',{bubbles:true}));close();});
+                choices.push(choice);options.append(choice);
+            });
+            options.addEventListener('keydown',event=>{const i=choices.indexOf(document.activeElement);if(i<0)return;let next=i;
+                if(event.key==='ArrowDown')next=(i+1)%choices.length;else if(event.key==='ArrowUp')next=(i+choices.length-1)%choices.length;else if(event.key==='Home')next=0;else if(event.key==='End')next=choices.length-1;else return;
+                event.preventDefault();choices[next]?.focus();});
+            cancel.addEventListener('click',close);
+            dlg.addEventListener('cancel',event=>{event.preventDefault();close();});
+            dlg.addEventListener('click',event=>{if(event.target!==dlg)return;const rect=dlg.getBoundingClientRect();if(event.clientX<rect.left||event.clientX>rect.right||event.clientY<rect.top||event.clientY>rect.bottom)close();});
+            dlg.append(head,options);document.body.append(dlg);button.setAttribute('aria-expanded','true');dlg.showModal();
+            (choices.find(choice=>choice.getAttribute('aria-pressed')==='true')||cancel).focus();
+            requestAnimationFrame(updateBackToTop);
+        });
+        select.after(button);select.hidden=true;select.tabIndex=-1;
+    }
+    function populateFillPanel(model){
+        const draft=draftFor(currentPage,currentLang);
+        const panel=document.querySelector('.ipa-fill-panel');
+        if(!panel)return;
+        configureFillNavigation(panel);
+        panel.querySelectorAll('[data-fill-key]').forEach(control=>{
+            control.value=draft.values[control.dataset.fillKey]||'';
+            control.addEventListener('input',()=>{
+                draft.values[control.dataset.fillKey]=control.value;
+                if(control.tagName==='TEXTAREA')resizeListInput(control);
+                formatCompletedPreview(model,draft);
+                updateFillProgress(panel,model,draft);
+            });
+        });
+        panel.querySelectorAll('select[data-fill-key]').forEach(enhanceFillSelect);
+        const letterChoice=panel.querySelector('[data-fill-key="letter-language"]');
+        if(letterChoice){const buttons=[...panel.querySelectorAll('[data-letter-language]')];const syncChoice=()=>buttons.forEach(button=>button.setAttribute('aria-pressed',String(button.dataset.letterLanguage===letterChoice.value)));syncChoice();buttons.forEach(button=>button.addEventListener('click',()=>{const value=letterChoice.value===button.dataset.letterLanguage?'':button.dataset.letterLanguage;letterChoice.value=value;draftFor(currentPage,'bm').values['letter-language']=value;draftFor(currentPage,'en').values['letter-language']=value;letterChoice.dispatchEvent(new Event('input',{bubbles:true}));syncChoice();}));}
+        panel.querySelectorAll('[data-phone-key]').forEach(control=>{
+            const key=control.dataset.phoneKey,index=Number(control.dataset.phoneIndex);
+            control.value=draft.phoneExtras[key]?.[index]||'';
+            control.addEventListener('input',()=>{draft.phoneExtras[key][index]=control.value;formatCompletedPreview(model,draft);});
+        });
+        panel.querySelectorAll('input[inputmode="tel"]').forEach(control=>{
+            control.addEventListener('paste',event=>{
+                const pasted=event.clipboardData?.getData('text/plain')||'';
+                if(!/[\r\n]/.test(pasted))return;
+                event.preventDefault();
+                const normalized=pasted.split(/\r?\n/).map(v=>v.trim()).filter(Boolean).join(' / ');
+                control.setRangeText(normalized,control.selectionStart??control.value.length,control.selectionEnd??control.value.length,'end');
+                control.dispatchEvent(new Event('input',{bubbles:true}));
+            });
+        });
+        panel.querySelectorAll('[data-bullet-keys]').forEach(control=>{
+            const keys=control.dataset.bulletKeys.split(',');
+            control.value=keys.map(k=>draft.values[k]||'').filter(Boolean).join('\n').split('\n').map(cleanBulletLine).filter(Boolean).map(s=>'• '+s).join('\n');
+            function saveBulletEntries(event){
+                if(event?.isComposing)return;
+                const result=normalizeBulletEditor(control.value,control.selectionStart??control.value.length,event?.inputType||'');
+                if(control.value!==result.value){control.value=result.value;control.setSelectionRange(result.caret,result.caret);}
+                keys.forEach((k,i)=>{const v=i===keys.length-1?result.lines.slice(i).join('\n  - '):result.lines[i]||'';draft.values[k]=v;const hidden=panel.querySelector('[data-fill-key="'+k+'"]');if(hidden)hidden.value=v;});
+                formatCompletedPreview(model,draft);
+            }
+            control.addEventListener('input',event=>{saveBulletEntries(event);resizeListInput(control);});
+            control.addEventListener('compositionend',event=>{saveBulletEntries(event);resizeListInput(control);});
+            resizeListInput(control);
+        });
+        panel.querySelectorAll('.ipa-fill-section').forEach(section=>section.addEventListener('toggle',()=>{if(section.open)requestAnimationFrame(resizeVisibleLists);}));
+        requestAnimationFrame(resizeVisibleLists);
+        formatCompletedPreview(model,draft);
+        updateFillProgress(panel,model,draft);
+        panel.querySelectorAll('.ipa-fill-note').forEach(note=>formattedPreview(note,note.textContent.replace(/^>\s*/,'')));
+        const locked=panel.querySelector('.ipa-guidance-body pre');
+        if(locked)formattedPreview(locked,model.items.filter(it=>it.type==='locked').map(it=>it.line).join('\n'));
+    }
+    function resetEntryScroll(){
+        const page=currentPage,mode=formMode;
+        const reset=()=>{if(currentPage!==page||formMode!==mode)return;document.scrollingElement.scrollTop=0;window.scrollTo({top:0,behavior:'instant'});};
+        reset();requestAnimationFrame(()=>{reset();requestAnimationFrame(()=>{if(!document.activeElement?.matches('input,textarea,select,[contenteditable="true"]'))reset();});});
+    }
+    function setFormMode(mode){
+        if(mode==='fill'&&!buildFillModel(currentPage,currentLang,draftFor(currentPage,currentLang)).fields.length)return;
+        formMode=mode;
+        if(mode==='fill'){const draft=draftFor(currentPage,currentLang);draft.flowReview=false;draft.flowIndex=0;}
+        render();
+        resetEntryScroll();
+    }
+    function addWorkExperience(){
+        const draft=draftFor(currentPage,currentLang);
+        const before=buildFillModel(currentPage,currentLang,draft);
+        if(!before.canAddWork)return;
+        draft.extraWork++;
+        render();
+        const blocks=document.querySelectorAll('[data-extra-work]');
+        const last=blocks[blocks.length-1];
+        if(last){
+            const group=last.closest('details');if(group)group.open=true;
+            last.scrollIntoView({block:'start',behavior:'auto'});
+            const input=last.querySelector('input,textarea');
+            if(input)input.focus({preventScroll:true});
+        }
+    }
+    function clearFormEntries(){
+        const draft=draftFor(currentPage,currentLang),hasValues=Object.values(draft.values).some(Boolean)||Object.values(draft.phoneExtras||{}).some(v=>v.some(Boolean));
+        if(!hasValues&&draft.eduCount===1&&draft.workCount===1&&!draft.languageCount&&!draft.removedEdu.length&&!draft.removedWork.length&&!Object.values(draft.phoneExtras||{}).some(v=>v.length))return;
+        const reset=()=>{
+            if(['general','resign','leave'].includes(currentPage)){delete draftFor(currentPage,'bm').values['letter-language'];delete draftFor(currentPage,'en').values['letter-language'];}
+            draft.values=Object.create(null);draft.phoneExtras=Object.create(null);
+            draft.extraWork=0;draft.extraEducation=0;draft.eduCount=1;draft.workCount=1;draft.languageCount=0;draft.removedEdu=[];draft.removedWork=[];draft.flowIndex=0;draft.flowReview=false;
+            render();window.scrollTo({top:0,behavior:'auto'});
+        };
+        if(hasValues)openConfirmDialog(currentLang==='en'?'Clear entries?':'Kosongkan isian?',currentLang==='en'?'All entries in this form will be cleared.':'Semua isian borang ini akan dikosongkan.',currentLang==='en'?'Clear':'Kosongkan',reset);
+        else reset();
+    }
+    function sectionList(){return [...document.querySelectorAll('.ipa-fill-section')].filter(section=>section.querySelector('[data-fill-key],.ipa-add-record'));}
+    function configureFillNavigation(panel){
+        const groups=sectionList();
+        panel.querySelectorAll('.ipa-fill-section').forEach(g=>{
+            if(!groups.includes(g)){const body=panel.querySelector('.ipa-guidance-body'),contents=g.querySelector('.ipa-fill-section-body');if(contents)body.prepend(contents);g.remove();return;}
+            g.hidden=false;g.open=true;
+        });
+    }
+    function flowBack(){navigateTo('landing');}
+    function reviewFilledForm(){const preview=document.querySelector('.ipa-review-details');if(preview){preview.open=true;preview.scrollIntoView({block:'start'});}}
+
+    function filledWhatsAppLink(model,values,lang,page){
+        const message=cleanCopyText(model,values,lang,page);
+        const url=WHATSAPP_URL+'?text='+encodeURIComponent(message);
+        return {message,url,tooLong:url.length>1900};
+    }
+    function copyForWhatsApp(message,onResult){
+        function legacyCopy(){
+            let field=null,previous=document.activeElement;
+            try{
+                field=document.createElement('textarea');field.value=message;
+                field.setAttribute('readonly','');field.style.position='fixed';field.style.opacity='0';field.style.pointerEvents='none';
+                document.body.appendChild(field);field.select();field.setSelectionRange(0,field.value.length);
+                return !!document.execCommand('copy');
+            }catch{return false;}
+            finally{if(field?.isConnected)field.remove();if(previous?.isConnected)previous.focus({preventScroll:true});}
+        }
+        try{
+            if(navigator.clipboard&&typeof navigator.clipboard.writeText==='function'){
+                // Start clipboard permission/write now, not after waiting: the original click must remain active for WhatsApp.
+                navigator.clipboard.writeText(message).then(()=>onResult(true),()=>onResult(legacyCopy()));
+                return;
+            }
+        }catch{}
+        onResult(legacyCopy());
+    }
+    function prepareFilledWhatsApp(event){
+        const draft=draftFor(currentPage,currentLang),model=buildFillModel(currentPage,currentLang,draft);
+        const link=filledWhatsAppLink(model,combinedPhoneValues(draft),currentLang,currentPage);
+        const fallback=document.querySelector('.ipa-wa-fallback'),status=document.querySelector('.ipa-wa-copy-status'),en=currentLang==='en';
+        if(status){status.hidden=false;status.textContent=en?'Copying form…':'Menyalin borang…';}
+        copyForWhatsApp(link.message,ok=>{
+            if(status&&status.isConnected){
+                status.textContent=ok?(link.tooLong?(en?'Form copied. Open WhatsApp and paste it.':'Borang disalin. Buka WhatsApp dan tampal.'):(en?'Form copied. If the composer does not open, paste it in WhatsApp.':'Borang disalin. Jika WhatsApp tidak dibuka dengan teks, tampal sendiri.')):(en?'Clipboard access failed. WhatsApp will still open. If needed, copy manually from the preview.':'Salinan gagal. WhatsApp masih akan dibuka. Jika perlu, salin secara manual daripada pratonton.');
+            }
+            if(link.tooLong&&fallback){fallback.hidden=false;}
+        });
+        if(link.tooLong){
+            event.preventDefault();
+            if(fallback){fallback.hidden=false;fallback.scrollIntoView({block:'nearest'});}
+            return;
+        }
+        if(fallback)fallback.hidden=true;
+        event.currentTarget.href=link.url;
+        // The customer still decides whether to send in WhatsApp.
+        const anchor=event.currentTarget;setTimeout(()=>{if(anchor.isConnected)anchor.href=WHATSAPP_URL;},1000);
+    }
+    function copyCompletedForm(){
+        const draft=draftFor(currentPage,currentLang);
+        const text=cleanCopyText(buildFillModel(currentPage,currentLang,draft),combinedPhoneValues(draft),currentLang,currentPage);
+        copyText(text,fillUI[currentLang].copied);
+    }
+
+        function updateBackToTop(){
+            const btn=document.getElementById('to-top');if(!btn)return;
+            const editing=document.activeElement?.matches('input,textarea,select,[contenteditable="true"]');
+            const modal=!!document.querySelector('dialog[open]');
+            const controls=document.querySelector('.ipa-fill-end .ipa-flow-actions');
+            const rect=controls?.getBoundingClientRect();
+            const actionOverlap=rect&&rect.top<innerHeight-8&&rect.bottom>innerHeight-66;
+            const show=window.scrollY>400&&!editing&&!modal&&!actionOverlap;
+            btn.hidden=!show;btn.disabled=!show;btn.setAttribute('aria-label',currentLang==='bm'?'Kembali ke atas':'Back to top');btn.title=btn.getAttribute('aria-label');
+            btn.classList.toggle('opacity-0',!show);btn.classList.toggle('translate-y-10',!show);btn.classList.toggle('pointer-events-none',!show);
+            btn.classList.toggle('opacity-100',show);btn.classList.toggle('translate-y-0',show);btn.classList.toggle('pointer-events-auto',show);
+        }
+        window.addEventListener('scroll',updateBackToTop,{passive:true});
+        window.addEventListener('resize',updateBackToTop);
+        document.addEventListener('focusin',updateBackToTop);
+        document.addEventListener('focusout',()=>requestAnimationFrame(updateBackToTop));
 
         function showToast(title, msg) {
             const toast = document.getElementById('toast');
@@ -1080,18 +2628,19 @@ Malay or English letter?`
             }, 4000);
         }
 
-        function copyText(text) {
+        function copyText(text, message = content[currentLang].copiedMsg) {
             const el = document.createElement('textarea');
             el.value = text;
             document.body.appendChild(el);
             el.select();
             document.execCommand('copy');
             document.body.removeChild(el);
-            showToast(content[currentLang].toastTitle, content[currentLang].copiedMsg);
+            showToast(content[currentLang].toastTitle, message);
         }
 
         function navigateTo(page) {
             currentPage = page;
+            formMode = 'preview';
             const backBtn = document.getElementById('floating-back');
             if (page === 'landing') {
                 backBtn.classList.add('hidden');
@@ -1101,17 +2650,22 @@ Malay or English letter?`
                 backBtn.classList.add('flex');
             }
             render();
-            window.scrollTo({ top: 0, behavior: 'smooth' });
+            resetEntryScroll();
         }
 
         function toggleLang() {
             currentLang = currentLang === 'bm' ? 'en' : 'bm';
+            if(currentPage !== 'landing' && formMode==='fill' && !buildFillModel(currentPage,currentLang,draftFor(currentPage,currentLang)).fields.length)formMode='preview';
             render();
         }
 
         function render() {
             const root = document.getElementById('app-root');
-            document.getElementById('lang-label').innerText = currentLang === 'bm' ? 'English' : 'B. Melayu';
+            document.getElementById('lang-label').innerText = currentLang === 'bm' ? 'EN' : 'BM';
+            document.getElementById('ipa-landing-lang').setAttribute('aria-label',currentLang==='bm'?'Tukar ke English':'Switch to Bahasa Melayu');
+            document.body.classList.toggle('ipa-dedicated-flow', currentPage !== 'landing');
+            document.documentElement.classList.toggle('ipa-form-open',currentPage !== 'landing');
+            requestAnimationFrame(updateBackToTop);
 
             if (currentPage === 'landing') {
                 root.innerHTML = `
@@ -1156,7 +2710,13 @@ Malay or English letter?`
                                                     general: 'Untuk urusan rasmi dan peribadi',
                                                     resign: 'Untuk berhenti kerja',
                                                     leave: 'Untuk ketidakhadiran ke sekolah'
-                                                })[id] : 'Click to copy template'}
+                                                })[id] : ({
+                                                    resume: 'For job applications',
+                                                    internship: 'For internship applications',
+                                                    general: 'For official and personal matters',
+                                                    resign: 'To resign from work',
+                                                    leave: 'For school absences'
+                                                })[id]}
                                             </span>
                                         </div>
                                     </div>
@@ -1184,45 +2744,19 @@ Malay or English letter?`
                     </div>
                 `;
             } else {
-                const template = templates[currentPage];
-                root.innerHTML = `
-                    <div class="ipa-form-detail fade-in-content w-full max-w-5xl px-4 py-8 sm:py-12 relative overflow-hidden mt-16 sm:mt-20">
-                        <div class="ipa-form-card bg-white rounded-[2rem] sm:rounded-[3rem] border border-slate-100 shadow-2xl shadow-slate-200/50 overflow-hidden flex flex-col">
-                            <div class="ipa-form-toolbar p-6 sm:p-10 border-b border-slate-50 flex flex-col sm:flex-row sm:items-center justify-between gap-6 bg-white/80 backdrop-blur-xl sticky top-0 z-20">
-                                <div class="flex flex-col gap-1 text-left">
-                                    <h2 class="text-xl sm:text-3xl font-black text-slate-800 leading-tight">
-                                        ${template.title[currentLang]}
-                                    </h2>
-                                </div>
-                                <div class="ipa-form-actions flex flex-wrap gap-3">
-                                    <button onclick="copyText(templates['${currentPage}'].text['${currentLang}'])" class="group flex items-center justify-center gap-3 bg-slate-900 text-white px-6 py-4 rounded-2xl hover:bg-pink-600 active:scale-95 transition-all shadow-xl shadow-slate-200">
-                                        <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="group-hover:-rotate-12 transition-transform"><rect width="14" height="14" x="8" y="8" rx="2" ry="2"/><path d="M4 16c-1.1 0-2-.9-2-2V4c0-1.1.9-2 2-2h10c1.1 0 2 .9 2 2"/></svg>
-                                        <span class="font-bold sm:text-lg">${content[currentLang].copyBtn}</span>
-                                    </button>
-                                    <a href="${WHATSAPP_URL}" target="_blank" class="group flex items-center justify-center gap-3 bg-green-500 text-white px-6 py-4 rounded-2xl hover:bg-green-600 active:scale-95 transition-all shadow-xl shadow-green-100">
-                                        <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="group-hover:scale-110 transition-transform"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"/></svg>
-                                        <span class="font-bold sm:text-lg">${content[currentLang].whatsappBtn}</span>
-                                    </a>
-                                </div>
-                            </div>
-                            
-                            <div class="ipa-form-body p-4 sm:p-10 bg-slate-50 flex-grow min-h-[500px]">
-                                <div class="ipa-form-paper bg-white p-6 sm:p-14 rounded-3xl border border-slate-200 shadow-sm relative overflow-hidden">
-                                    <div class="absolute inset-0 opacity-[0.03] pointer-events-none" style="background-image: radial-gradient(#000 0.5px, transparent 0.5px); background-size: 24px 24px;"></div>
-                                    <pre class="relative text-left whitespace-pre-wrap break-words font-mono text-xs sm:text-base text-slate-700 leading-[1.8] sm:leading-[2] overflow-x-auto max-w-full selection:bg-pink-100 selection:text-pink-600">
-${template.text[currentLang]}
-                                    </pre>
-                                </div>
-                            </div>
-                        </div>
-
-                        <div class="ipa-form-hint mt-8 p-6 sm:p-10 bg-slate-900 rounded-[2rem] text-slate-300 text-center shadow-xl shadow-slate-200">
-                            <p class="text-sm sm:text-lg font-medium leading-relaxed">
-                                ${content[currentLang].hint}
-                            </p>
-                        </div>
-                    </div>
-                `;
+                const template=templates[currentPage],draft=draftFor(currentPage,currentLang),model=buildFillModel(currentPage,currentLang,draft),ui=fillUI[currentLang],en=currentLang==='en';
+                const canFill=model.fields.length>0;
+                if(formMode==='fill'&&!canFill)formMode='preview';
+                const header='<header class="ipa-flow-header"><button type="button" onclick="flowBack()" class="ipa-flow-back" aria-label="'+(en?'Back':'Kembali')+'"><span class="ipa-nav-back-icon"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m15 18-6-6 6-6"/></svg></span></button><div class="ipa-flow-brand"><h1 id="ipa-active-form-title">'+safeText(content[currentLang].forms[currentPage])+'</h1></div><button type="button" class="ipa-flow-lang ipa-language-pill" onclick="toggleLang()" aria-label="'+(en?'Switch to Bahasa Melayu':'Tukar ke English')+'"><span class="ipa-language-globe"><svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M12 2a14.5 14.5 0 0 0 0 20"/><path d="M2 12h20"/><path d="M12 2a14.5 14.5 0 0 1 0 20"/></svg></span><span>'+(en?'BM':'EN')+'</span></button></header>';
+                const modes='<div class="ipa-inline-mode ipa-mode-explained" role="group" aria-label="'+(en?'Form mode':'Cara isi borang')+'"><button type="button" aria-pressed="'+(formMode==='preview')+'" onclick="setFormMode(\'preview\')"><strong>'+(en?'Copy blank form':'Salin borang kosong')+'</strong><small>'+(en?'Fill it in WhatsApp or Notes':'Isi sendiri di WhatsApp atau Notes')+'</small></button><button type="button" aria-pressed="'+(formMode==='fill')+'" onclick="setFormMode(\'fill\')" '+(canFill?'':'disabled')+'><strong>'+(en?'Fill in here':'Isi di sini')+'</strong><small>'+(en?'Complete the form on this page':'Isi terus dalam laman ini')+'</small></button></div>';
+                let body='';
+                if(formMode==='preview'){
+                    body='<section class="ipa-blank-screen"><div class="ipa-flow-actions"><button type="button" class="ipa-flow-primary" onclick="copyText(currentManualTemplate(currentPage,currentLang))"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect width="13" height="13" x="8" y="8" rx="2"/><path d="M16 8V5a2 2 0 0 0-2-2H5a2 2 0 0 0-2 2v9a2 2 0 0 0 2 2h3"/></svg>'+safeText(content[currentLang].copyBtn)+'</button><a class="ipa-flow-secondary ipa-whatsapp" href="'+WHATSAPP_URL+'" target="_blank" rel="noopener noreferrer"><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20.6 11.7A8.6 8.6 0 0 1 8 19.3L3.5 20.5l1.2-4.4A8.6 8.6 0 1 1 20.6 11.7Z"/><path d="M8 7.8c.3-.5.7-.5 1-.3l1.2 2.3c.2.3-.1.8-.7 1.3.7 1.4 1.6 2.3 3 3 .5-.6 1-.9 1.3-.7l2.3 1.2c.4.2.1 1.5-.4 1.8-1.1.7-3.6-.4-5.5-2.2C8.2 12.2 7 9.2 8 7.8Z"/></svg>WhatsApp</a></div><pre class="ipa-preview-text ipa-flow-preview"></pre><p class="ipa-review-message">'+safeText(content[currentLang].hint)+'</p></section>';
+                }else body=renderFillPanel(model);
+                root.innerHTML='<div class="ipa-flow-shell">'+header+'<div class="ipa-flow-content">'+modes+(canFill?'':'<p class="ipa-review-message">'+ui.unavailable+'</p>')+body+'</div></div>';
+                if(formMode==='fill')populateFillPanel(model);
+                else if(formMode==='preview')formattedPreview(document.querySelector('.ipa-flow-preview'),currentManualTemplate(currentPage,currentLang).replace(/\n{3,}/g,'\n\n'));
+                refreshTimeExamples();
             }
         }
 
@@ -1238,6 +2772,8 @@ ${template.text[currentLang]}
         }
 
         render();
+        setInterval(refreshTimeExamples,15000);
+        document.addEventListener('visibilitychange',()=>{if(!document.hidden)refreshTimeExamples();});
     </script>
 </body>
 </html>
