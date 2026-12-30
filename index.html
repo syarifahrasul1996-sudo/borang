@@ -837,6 +837,7 @@
  .ipa-signature-note { font-size:12px; line-height:1.4; color:#626873; margin:4px 0 0; }
  .ipa-flow-header h1 { font-size:15px; font-weight:600; line-height:1.35; letter-spacing:0; }
  @media(max-width:639px) { .ipa-flow-header h1 { font-size:14px; font-weight:500; } }
+ .ipa-notice-helper { display:block; font-size:12px; line-height:1.4; color:#626873; font-weight:400; margin-top:2px; }
 </style>
 </head>
 <body class="text-slate-900 min-h-[100dvh] flex flex-col items-center">
@@ -1866,6 +1867,7 @@ Malay or English letter?
                 if(workStart>=0&&workEnd<0)workEnd=i;
                 items.push({type:'space',line,fields});continue;
             }
+            if(page==='resign'&&/^(?:\(Send gambar sign sekali kalau nak letak sign terus\)|\(Send a signature image if you want it included directly\))$/.test(trimmed)){items.push({type:'note',line,fields});continue;}
             if(/^>/.test(trimmed)){example=true; if(workStart>=0&&workEnd<0)workEnd=i; items.push({type:'note',line,fields});continue;}
             if(example){items.push({type:'note',line,fields});continue;}
             const work=trimmed.match(/^\*(?:Pengalaman Kerja|Work Experience) (\d+)\*/);
@@ -2335,11 +2337,12 @@ function fieldMarkup(f){
         else if(/^(?:E-mel|Email)$/i.test(label))placeholder=currentLang==='bm'?'Cth: ali@email.com':'E.g. ali@email.com';
         else if(/^(?:Bandar & Negeri Semasa|Current City & State)$/i.test(label))placeholder=currentLang==='bm'?'Cth: Shah Alam, Selangor':'E.g. Shah Alam, Selangor';
         else if(/^(?:Alamat penuh|Full Address|Alamat surat-menyurat|Mailing Address)$/i.test(label))placeholder=currentLang==='bm'?'Cth: No. 12, Jalan Melati, Shah Alam':'E.g. No. 12, Jalan Melati, Shah Alam';
-        placeholder=placeholder||placeholderFor(label);const attrs=' id="'+id+'" data-fill-key="'+f.key+'" autocomplete="off"'+(placeholder?' placeholder="'+safeText(placeholder)+'"':'');
+        const noticeHelper=currentPage==='resign'&&/^(?:Tempoh notis|Notice Period)\b/i.test(label);
+        placeholder=placeholder||placeholderFor(label);const attrs=' id="'+id+'" data-fill-key="'+f.key+'" autocomplete="off"'+(noticeHelper?' aria-describedby="'+id+'-hint"':'')+(placeholder?' placeholder="'+safeText(placeholder)+'"':'');
         const mode=f.kind==='text'&&/(?:Tahun|Year)\s*(?:Tamat|Bermula|Dijangka Tamat|of Completion|of Entry|Expected)/i.test(label)?'numeric':f.kind;
         const control=f.mode==='score'?'<select'+attrs+'><option value="">'+(currentLang==='bm'?'Pilih tahap':'Choose level')+'</option>'+(currentLang==='bm'?['Tiada','Asas','Baik','Fasih']:['None','Basic','Good','Fluent']).map(v=>'<option value="'+safeText(v)+'">'+safeText(v)+'</option>').join('')+'</select>':f.kind==='long' ? '<textarea'+attrs+' rows="2"></textarea>' : '<input'+attrs+' type="text" '+(mode!=='text'?'inputmode="'+mode+'"':'')+'>';
         const full=f.kind==='long'||/^(?:Nama Penuh|Full Name|Nombor Telefon|Phone Number)$/i.test(label);
-        const markup='<label class="ipa-fill-field'+(full?' ipa-fill-field-wide':'')+(f.mode==='score'?' ipa-language-score':'')+'" for="'+id+'"><span>'+safeText(label)+(optional?' <span class="ipa-optional-badge" title="'+safeText(optional[0].trim())+'">'+(currentLang==='bm'?'PILIHAN':'OPTIONAL')+'</span>':'')+'</span>'+control+'</label>';
+        const markup='<label class="ipa-fill-field'+(full?' ipa-fill-field-wide':'')+(f.mode==='score'?' ipa-language-score':'')+'" for="'+id+'"><span>'+safeText(label)+(optional?' <span class="ipa-optional-badge" title="'+safeText(optional[0].trim())+'">'+(currentLang==='bm'?'PILIHAN':'OPTIONAL')+'</span>':'')+'</span>'+control+(noticeHelper?'<small class="ipa-notice-helper" id="'+id+'-hint">'+(currentLang==='bm'?'Sahkan tempoh notis dengan majikan sebelum mengisi.':'Confirm the notice period with your employer before completing this field.')+'</small>':'')+'</label>';
         return /^(?:Nombor Telefon|Phone Number)$/i.test(label)?'<div class="ipa-phone-fields">'+markup+phoneExtraMarkup(f.key)+'</div>':markup;
     }
     function itemMarkup(item){
