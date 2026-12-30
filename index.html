@@ -547,7 +547,7 @@
             .ipa-mobile-jump label { flex-shrink:0; font-size:12px; color:#5c4550; font-weight:600; }
             .ipa-mobile-jump select { flex:1; min-width:0; width:100%; min-height:44px; padding:5px 8px; border:1px solid #dfcbd3; background:white; color:#334155; border-radius:10px; font-size:16px; }
             .ipa-fill-fields { gap:8px; }
-            .ipa-fill-fields>.ipa-fill-section:not(:has([data-fill-key])) { order:99; }
+            .ipa-fill-fields>.ipa-fill-section:not([data-guide]):not(:has([data-fill-key])) { order:99; }
             .ipa-fill-section { padding:0 12px; scroll-margin-top:8px; }
             .ipa-fill-section summary { min-height:52px; padding:8px 0; }
             .ipa-fill-section-body { gap:11px; padding:10px 0 12px; }
@@ -1761,7 +1761,7 @@ Malay or English letter?`
 * Tarikh akhir kerja:
 * Tempoh notis:
 
-*Sebab Letak Jawatan (pilihan/tak wajib):*
+*Sebab letak jawatan (pilihan/tak wajib):*
 
 Surat BM/BI?
 
@@ -1784,7 +1784,7 @@ Surat BM/BI?
 * Last Working Day:
 * Notice Period (e.g., 1 month / 2 weeks):
 
-*Reason for Resignation (optional):*
+*Reason for resignation (optional):*
 
 Malay or English letter?
 
@@ -1941,7 +1941,7 @@ Malay or English letter?`
             }else if(/^(?:Surat BM\/BI\?|Malay or English letter\?|Resume BM\/BI\?|Malay or English resume\?)$/.test(trimmed)){
                 const isResumeLang=/resume/i.test(trimmed);
                 type='field';fields.push(modelField('letter-language',isResumeLang?(lang==='bm'?'Bahasa resume':'Resume language'):(lang==='bm'?'Bahasa surat':'Letter language'),'letter-language','text'));
-            }else if((page==='resign' && /^\*(?:Sebab Pemberhentian|Sebab Letak Jawatan|Reason for Resignation).+:\*$/.test(trimmed))||
+            }else if((page==='resign' && /^\*(?:Sebab Pemberhentian|Sebab Letak Jawatan|Reason for Resignation).+:\*$/i.test(trimmed))||
                      /^(?:•\s+|[*]\s+).+:$/.test(trimmed)||
                      (/^[^*•>_⚠️].+:$/.test(trimmed)
                          && !/^(?:Maklumat Penghantar \(anda\)|Maklumat Penerima|Sender Information \(You\)|Recipient Information|Bahasa Melayu|Bahasa Inggeris|Malay|English):$/.test(trimmed))) {
@@ -2062,7 +2062,7 @@ Malay or English letter?`
     const CERTS={bm:['PMR / PT3','SPM','STPM','STAM','O-Level','A-Level','SKM','Sijil','Asasi / Matrikulasi','Diploma','Ijazah Sarjana Muda','Ijazah Sarjana','Ijazah Doktor Falsafah','Sijil Profesional','Lain-lain'],en:['PMR / PT3','SPM','STPM','STAM','O-Level','A-Level','SKM','Certificate','Foundation / Matriculation','Diploma','Bachelor’s Degree','Master’s Degree','PhD','Professional Certificate','Other']};
     const DRAFT_STORE='ipa-borang-drafts-v1',DRAFT_DAYS=3;
     function saveDrafts(){
-        try{localStorage.setItem(DRAFT_STORE,JSON.stringify({saved:Date.now(),drafts:formDrafts}));}catch{}
+        try{localStorage.setItem(DRAFT_STORE,JSON.stringify({saved:Date.now(),v:2,drafts:formDrafts}));}catch{}
     }
     let saveTimer=0;
     function saveDraftsSoon(){clearTimeout(saveTimer);saveTimer=setTimeout(saveDrafts,300);}
@@ -2072,6 +2072,8 @@ Malay or English letter?`
             if(!raw||!raw.drafts)return;
             if(Date.now()-Number(raw.saved||0)>DRAFT_DAYS*864e5){localStorage.removeItem(DRAFT_STORE);return;}
             for(const [key,d] of Object.entries(raw.drafts)){
+                // Resume forms lost their language question on Dec 31, so older resume drafts no longer line up.
+                if(raw.v!==2&&/^(?:resume|internship)-/.test(key))continue;
                 const base={values:Object.create(null),extraWork:0,extraEducation:0,eduCount:1,workCount:1,languageCount:0,removedEdu:[],removedWork:[],phoneExtras:Object.create(null)};
                 formDrafts[key]=Object.assign(base,d,{values:Object.assign(Object.create(null),d.values||{}),phoneExtras:Object.assign(Object.create(null),d.phoneExtras||{})});
                 formDrafts[key].flowReview=false;formDrafts[key].flowIndex=0;
@@ -2264,7 +2266,8 @@ Malay or English letter?`
             const secondary=name.match(/\s*\((?:Jika ada|If any|If applicable|Optional|Pilihan)\)\s*$/i);
             const mainTitle=secondary?name.slice(0,secondary.index).trim():name;
             const titleMarkup=safeText(mainTitle)+(secondary?' <small class="ipa-section-optional">'+safeText(secondary[0].trim())+'</small>':'');
-            return '<details class="ipa-fill-section" data-group="'+i+'" '+(count&&(!groups.slice(0,groups.indexOf(g)).some(pr=>pr.items.some(it=>it.fields.length)))?'open':'')+'><summary>'+(badge?'<span class="ipa-section-badge">'+safeText(badge)+'</span>':'')+'<span class="ipa-section-title">'+titleMarkup+'</span></summary><div class="ipa-fill-section-body">'+(number&&['resume','internship'].includes(currentPage)&&['2','3'].includes(number[1])?repeatMarkup(g.items,number[1]==='2'?'edu':'work'):renderCompactItems(g.items))+'</div></details>';
+            const guide=i===0&&g.items.some(it=>it.type==='guide');
+            return '<details class="ipa-fill-section" data-group="'+i+'" '+(guide?'data-guide open':'')+(count&&(!groups.slice(0,groups.indexOf(g)).some(pr=>pr.items.some(it=>it.fields.length)))?'open':'')+'><summary>'+(badge?'<span class="ipa-section-badge">'+safeText(badge)+'</span>':'')+'<span class="ipa-section-title">'+titleMarkup+'</span></summary><div class="ipa-fill-section-body">'+(number&&['resume','internship'].includes(currentPage)&&['2','3'].includes(number[1])?repeatMarkup(g.items,number[1]==='2'?'edu':'work'):renderCompactItems(g.items))+'</div></details>';
         }).join('');
     }
     function repeatMarkup(items,kind){
