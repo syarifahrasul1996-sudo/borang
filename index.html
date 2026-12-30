@@ -680,6 +680,35 @@
  .ipa-flow-shell .ipa-record-type { color:#79636b; font-size:12px; margin-bottom:5px; }
  .ipa-flow-shell .ipa-fill-note { color:#6c6169; font:400 12px/1.45 'Poppins',system-ui,sans-serif; }
  @media(max-width:639px){ .ipa-flow-header h1 { font-size:14px; }.ipa-inline-mode { margin-bottom:8px; }.ipa-flow-shell .ipa-fill-fields { gap:9px; }.ipa-flow-shell .ipa-fill-section-body { gap:9px; }.ipa-flow-shell .ipa-flow-preview {font-size:13px;} }
+
+ .ipa-flow-actions button,.ipa-flow-actions a { gap:7px; min-height:44px; padding:8px 10px; font-size:13px; font-weight:650; }
+ .ipa-flow-actions svg { flex:none; }
+ .ipa-flow-actions .ipa-whatsapp { color:#fff; background:#238346; border:1px solid #238346; }
+ .ipa-flow-actions .ipa-whatsapp:hover { background:#1d6c39; }
+ .ipa-flow-shell .ipa-add-record { width:max-content; max-width:100%; align-self:start; min-height:44px; padding:6px 3px; font-size:13px; font-weight:550; gap:6px; line-height:1.3; }
+ .ipa-flow-shell .ipa-add-record span { font-size:17px; line-height:1; }
+
+ .ipa-flow-shell .ipa-remove-record { width:44px; height:44px; min-height:44px; padding:0; border:0; background:#f7edf0; color:#9e3957; border-radius:9px; display:grid; place-items:center; flex:none; }
+ .ipa-flow-shell .ipa-remove-record:hover { background:#f5d9e2; }
+ .ipa-extra-language-head { grid-column:1/-1; display:flex; justify-content:space-between; align-items:center; gap:8px; color:#51414a; font-size:13px; font-weight:600; }
+
+ .ipa-sr-only { position:absolute!important; width:1px!important; height:1px!important; margin:-1px!important; padding:0!important; overflow:hidden!important; clip:rect(0,0,0,0)!important; white-space:nowrap!important; border:0!important; }
+
+ .ipa-flow-shell .ipa-review-details summary { display:flex; align-items:center; gap:8px; list-style:none; min-height:44px; font-weight:650; font-size:13px; padding:9px 12px; border:1px solid #e5c9d2; border-radius:10px; color:#91324f; background:#fff; cursor:pointer; }
+ .ipa-flow-shell .ipa-review-details summary::-webkit-details-marker { display:none; }
+ .ipa-flow-shell .ipa-review-details summary span { flex:1; }
+ .ipa-flow-shell .ipa-review-details[open] .ipa-preview-chevron { transform:rotate(180deg); }
+ .ipa-flow-shell .ipa-review-details[open] .ipa-flow-preview { margin-top:8px; }
+
+ @media(max-width:639px){
+   .ipa-flow-shell .ipa-fill-field { gap:3px; font-size:12.5px; }
+   .ipa-flow-shell .ipa-fill-section-body,.ipa-flow-shell .ipa-record-grid { gap:7px; }
+   .ipa-flow-shell .ipa-fill-field input:not([type=hidden]),.ipa-flow-shell .ipa-fill-field textarea,.ipa-flow-shell .ipa-fill-field select { font-size:16px; line-height:1.3; padding:7px 9px; min-height:44px; }
+   .ipa-flow-shell .ipa-fill-field textarea[data-bullet-keys] { min-height:68px; }
+   .ipa-flow-shell .ipa-fill-section-body { padding:8px 0 10px; }
+   .ipa-flow-shell .ipa-record-head { margin-bottom:3px; }
+   .ipa-flow-shell .ipa-repeat-record { padding-bottom:10px; }
+ }
 </style>
 </head>
 <body class="text-slate-900 min-h-[100dvh] flex flex-col items-center">
@@ -1581,7 +1610,7 @@ Malay or English letter?`
             if(!value)continue;
             if(f.mode==='certificate')line=line.replace(/\*[^*]+\*/,()=>'*'+value+'*');
             else if(f.mode==='underscore')line=line.replace('______',()=>value);
-            else if(f.mode==='score')line=line.replace(/\/10$/,()=>value+'/10');
+            else if(f.mode==='score')line=line.replace(/\/10$/,()=>value);
             else if(f.mode==='bullet'){
                 const m=line.match(/^(\s*-)(\s*)$/);
                 line=m?m[1]+' '+value+m[2]:line+' '+value;
@@ -1592,6 +1621,7 @@ Malay or English letter?`
         return line;
     }
     function completedText(model, values){
+        const structuredFilled=Object.values(values).some(Boolean);
         function lines(items){
             const output=[];
             for(let i=0;i<items.length;i++){
@@ -1599,6 +1629,7 @@ Malay or English letter?`
                 if(['extra-work','extra-education','extra-language'].includes(item.type)){
                     if(item.items.some(it=>it.fields.some(f=>!!values[f.key])))output.push(...lines(item.items),'');
                 }else{
+                    if(structuredFilled&&!item.fields.length&&/^\s*_(?:Nilai dari|Rate from)\s+/i.test(item.line))continue;
                     const f=item.fields[0],base=f?.label.replace(/\s+\d+$/,'');
                     if(f&&f.mode==='bullet'&&!values[f.key]&&/\s+\d+$/.test(f.label)){
                         let a=i,b=i;
@@ -1606,7 +1637,9 @@ Malay or English letter?`
                         while(b+1<items.length&&items[b+1].fields[0]?.label.replace(/\s+\d+$/,'')===base)b++;
                         if(items.slice(a,b+1).some(it=>it.fields.some(f=>!!values[f.key])))continue;
                     }
-                    output.push(filledLine(item,values));
+                    let line=filledLine(item,values);
+                    if(structuredFilled&&item.fields.some(f=>f.mode==='score')&&!item.fields.some(f=>f.mode==='score'&&values[f.key]))line=line.replace(/\/10\s*$/,'');
+                    output.push(line);
                 }
             }
             return output;
@@ -1623,7 +1656,7 @@ Malay or English letter?`
     };
     function draftFor(page,lang){
         const key=page+'-'+lang;
-        if(!formDrafts[key])formDrafts[key]={values:Object.create(null),extraWork:0,extraEducation:0,eduCount:1,workCount:1,languageCount:0};
+        if(!formDrafts[key])formDrafts[key]={values:Object.create(null),extraWork:0,extraEducation:0,eduCount:1,workCount:1,languageCount:0,removedEdu:[],removedWork:[]};
         return formDrafts[key];
     }
     function safeText(value){
@@ -1699,12 +1732,13 @@ Malay or English letter?`
         const name=currentLang==='bm'?(isEdu?'Pendidikan':'Pengalaman Kerja'):(isEdu?'Education':'Work Experience');
         const remove=currentLang==='bm'?'Buang':'Remove';
         const add=currentLang==='bm'?'Tambah '+name:'Add '+name;
-        let out=records.slice(0,active).map((record,n)=>{
+        const removed=(isEdu?draft.removedEdu:draft.removedWork)||[];
+        let out=records.slice(0,active).map((record,n)=>({record,n})).filter(x=>!removed.includes(x.n)).map(({record,n},displayIndex)=>{
             const heading=record[0];
             const certificate=isEdu&&heading.fields.find(f=>f.mode==='certificate');
             const cert=certificate?'<label class="ipa-fill-field"><span>'+safeText(certificate.label)+'</span><select autocomplete="off" data-fill-key="'+certificate.key+'"><option value="">'+(currentLang==='bm'?'Pilih Jenis Sijil':'Choose Certificate Type')+'</option>'+(currentLang==='bm'?['SPM','PMR / PT3','STPM','STAM','O-Level','A-Level','SKM','Sijil','Asasi / Matrikulasi','Diploma','Ijazah Sarjana Muda','Ijazah Sarjana','Ijazah Doktor Falsafah','Sijil Profesional','Lain-lain']:['SPM','PMR / PT3','STPM','STAM','O-Level','A-Level','SKM','Certificate','Foundation / Matriculation','Diploma','Bachelor’s Degree','Master’s Degree','PhD','Professional Certificate','Other']).map(v=>'<option value="'+safeText(v)+'">'+safeText(v)+'</option>').join('')+'</select></label>':'';
-            const sub=isEdu?'<p class="ipa-record-type">'+safeText(fillLabel(heading.line))+'</p>':'';
-            return '<div class="ipa-repeat-record" data-repeat="'+kind+'" data-record="'+n+'"><div class="ipa-record-head"><span>'+safeText(name+' '+(n+1))+'</span>'+(n>0?'<button type="button" class="ipa-remove-record" onclick="removeRecord(\''+kind+'\','+n+')">'+remove+'</button>':'')+'</div>'+sub+'<div class="ipa-record-grid">'+cert+renderCompactItems(record.slice(1))+'</div></div>';
+            const sub='';
+            return '<div class="ipa-repeat-record" data-repeat="'+kind+'" data-record="'+n+'"><div class="ipa-record-head"><span>'+safeText(name+' '+(displayIndex+1))+'</span>'+removeButton('removeRecord(\''+kind+'\','+n+')',remove+' '+name+' '+(displayIndex+1))+'</div>'+sub+'<div class="ipa-record-grid">'+cert+renderCompactItems(record.slice(1))+'</div></div>';
         }).join('');
         return out+tail.join('')+'<button type="button" class="ipa-add-record" onclick="addRecord(\''+kind+'\')"><span aria-hidden="true">⊕</span> '+add+'</button>';
     }
@@ -1718,20 +1752,15 @@ Malay or English letter?`
         const records=document.querySelectorAll('[data-repeat="'+kind+'"]'),last=records[records.length-1];
         if(last){const g=last.closest('details');if(g){g.hidden=false;g.open=true;}last.scrollIntoView({block:'start',behavior:'auto'});}
     }
+    function removeButton(handler,label){
+        return '<button type="button" class="ipa-remove-record" onclick="'+handler+'" aria-label="'+safeText(label)+'" title="'+safeText(label)+'"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 6h18M8 6V4a1 1 0 0 1 1-1h6a1 1 0 0 1 1 1v2m3 0-1 14a1 1 0 0 1-1 1H7a1 1 0 0 1-1-1L5 6m5 4v7m4-7v7"/></svg></button>';
+    }
     function removeRecord(kind,index){
-        if(index===0)return;
-        const draft=draftFor(currentPage,currentLang);
-        const records=[...document.querySelectorAll('[data-repeat="'+kind+'"]')];
-        const keys=rec=>[...rec.querySelectorAll('[data-fill-key]')].map(el=>el.dataset.fillKey);
-        if(!records[index])return;
-        if(keys(records[index]).some(key=>String(draft.values[key]||'').trim())&&!window.confirm(currentLang==='bm'?'Buang rekod ini dan semua isian di dalamnya?':'Remove this record and its entries?'))return;
-        for(let i=index;i<records.length;i++){
-            const dest=keys(records[i]),src=records[i+1]?keys(records[i+1]):[];
-            const vals=src.map(key=>draft.values[key]||'');
-            dest.forEach((key,j)=>{if(vals[j])draft.values[key]=vals[j];else delete draft.values[key];});
-        }
-        if(kind==='edu'){draft.eduCount--;draft.extraEducation=Math.max(0,draft.eduCount-2);}
-        else{draft.workCount--;draft.extraWork=Math.max(0,draft.workCount-(currentPage==='internship'?2:3));}
+        const draft=draftFor(currentPage,currentLang),record=document.querySelector('[data-repeat="'+kind+'"][data-record="'+index+'"]');
+        if(!record)return;
+        if(!window.confirm(currentLang==='bm'?'Buang rekod ini dan semua isian di dalamnya?':'Remove this record and its entries?'))return;
+        record.querySelectorAll('[data-fill-key]').forEach(el=>delete draft.values[el.dataset.fillKey]);
+        const removed=kind==='edu'?draft.removedEdu:draft.removedWork;removed.push(index);
         render();openRecord(kind,false);
     }
     function updateFillProgress(){}
@@ -1764,16 +1793,16 @@ function compactBulletMarkup(fields){
  else if(/teknikal|technical/.test(kind))ph=en?'Microsoft Office\nData entry':'Microsoft Office\nKemasukan data';
  else if(/peribadi|soft skills/.test(kind))ph=en?'Communication\nTeamwork':'Komunikasi\nKerja berpasukan';
  else if(/sijil|certificates|pencapaian|achieve/.test(kind))ph=en?'Food Handling Course (2023)':'Kursus Pengendalian Makanan (2023)';
- return '<label class="ipa-fill-field ipa-fill-field-wide"><span>'+safeText(label)+'</span><textarea data-bullet-keys="'+fields.map(f=>f.key).join(',')+'" rows="3" placeholder="'+safeText(ph.split('\n').map(line=>'• '+line).join('\n'))+'"></textarea>'+fields.map(f=>'<input type="hidden" data-fill-key="'+f.key+'">').join('')+'</label>';
+ return '<label class="ipa-fill-field ipa-fill-field-wide"><span'+(/^[^\w]*\d+\.\s*/.test(sourceLabel)?' class="ipa-sr-only"':'')+'>'+safeText(label)+'</span><textarea data-bullet-keys="'+fields.map(f=>f.key).join(',')+'" rows="3" placeholder="'+safeText(ph.split('\n').map(line=>'• '+line).join('\n'))+'"></textarea>'+fields.map(f=>'<input type="hidden" data-fill-key="'+f.key+'">').join('')+'</label>';
 }
 function renderCompactItems(items){
- let out='',languageAdded=false;const draft=draftFor(currentPage,currentLang),en=currentLang==='en';
+ let out='',languageAdded=false,languageIndex=0;const draft=draftFor(currentPage,currentLang),en=currentLang==='en';
  for(let i=0;i<items.length;i++){
   const it=items[i];
-  if(it.type==='note'||it.type==='work-add')continue;
+  if(it.type==='note'||it.type==='work-add'||/^\s*_(?:Nilai dari|Rate from|Sijil, pencapaian|Certificates, achievements)\s*/i.test(it.line))continue;
   if(it.type==='heading'&&items[i+1]?.fields[0]?.mode==='bullet'&&fillLabel(it.line).replace(/:\s*$/,'').toLowerCase()===items[i+1].fields[0].label.replace(/\s+\d+$/,'').replace(/:\s*$/,'').toLowerCase())continue;
-  if(it.type==='extra-language'){if(draft.languageCount>1)out+='<div class="ipa-extra-language">'+it.items.map(itemMarkup).join('')+'</div>';continue;}
-  if(it.fields.some(f=>f.mode==='underscore'&&/(?:Bahasa Lain|Other Language)/i.test(f.label))){const n=currentPage==='internship'?3:1;if(draft.languageCount)out+='<div class="ipa-extra-language">'+items.slice(i,i+n).map(itemMarkup).join('')+'</div>';i+=n-1;languageAdded=true;continue;}
+  if(it.type==='extra-language'){if(draft.languageCount>1)out+=languageBlock(it.items,languageIndex++);continue;}
+  if(it.fields.some(f=>f.mode==='underscore'&&/(?:Bahasa Lain|Other Language)/i.test(f.label))){const n=currentPage==='internship'?3:1;if(draft.languageCount)out+=languageBlock(items.slice(i,i+n),languageIndex++);i+=n-1;languageAdded=true;continue;}
   const f=it.fields[0],base=f?.label.replace(/\s+\d+$/,'');
   if(f&&/(?:\s+\d+)$/.test(f.label)&&(f.mode==='bullet'||(f.mode==='append'&&/tugasan|daily tasks|peranan|role/i.test(base)))){
    let n=i,group=[];while(n<items.length&&items[n].fields.length===1&&items[n].fields[0].label.replace(/\s+\d+$/,'')===base){group.push(items[n].fields[0]);n++;}
@@ -1783,11 +1812,23 @@ function renderCompactItems(items){
  if(languageAdded)out+='<button type="button" class="ipa-add-record" onclick="addLanguage()"><span aria-hidden="true">⊕</span> '+(en?'Add language':'Tambah Bahasa')+'</button>';
  return out;
 }
+function languageBlock(items,index){
+ const label=currentLang==='bm'?'Buang bahasa '+(index+1):'Remove language '+(index+1);
+ return '<div class="ipa-extra-language" data-language-index="'+index+'"><div class="ipa-extra-language-head"><span>'+(currentLang==='bm'?'Bahasa tambahan ':'Additional language ')+(index+1)+'</span>'+removeButton('removeLanguage('+index+')',label)+'</div>'+items.map(itemMarkup).join('')+'</div>';
+}
+function removeLanguage(index){
+ const draft=draftFor(currentPage,currentLang),records=[...document.querySelectorAll('[data-language-index]')];if(!records[index])return;
+ if(!window.confirm(currentLang==='bm'?'Buang bahasa ini dan semua isian di dalamnya?':'Remove this language and its entries?'))return;
+ const keys=rec=>[...rec.querySelectorAll('[data-fill-key]')].map(x=>x.dataset.fillKey);
+ for(let i=index;i<records.length;i++){const target=keys(records[i]),src=records[i+1]?keys(records[i+1]):[],values=src.map(k=>draft.values[k]||'');target.forEach((k,j)=>{if(values[j])draft.values[k]=values[j];else delete draft.values[k];});}
+ draft.languageCount--;render();document.querySelector('.ipa-extra-language')?.scrollIntoView({block:'center'});
+}
 function addLanguage(){const draft=draftFor(currentPage,currentLang);draft.languageCount++;render();const last=[...document.querySelectorAll('.ipa-extra-language')].at(-1);if(last){const g=last.closest('details');if(g){g.open=true;last.scrollIntoView({block:'start'});}}}
 function fieldMarkup(f){
         const id='ipa-fill-'+f.key;
         const optional=f.label.match(/\s*\((?:Pilihan\s*-\s*Tak wajib|Optional\s*-\s*Not mandatory|Pilihan\/tak wajib|optional)\)\s*$/i);
-        const label=optional?f.label.slice(0,optional.index):f.label;
+        let label=optional?f.label.slice(0,optional.index):f.label;
+        if(f.mode==='score')label=label.replace(/\s*\/10\s*$/,'').replace(/^(?:Nilai|Rating)$/i,currentLang==='bm'?'Tahap':'Proficiency');
         let placeholder='';
         if(/^(Nama Penuh|Full Name)$/i.test(label))placeholder=currentLang==='bm'?'Nama penuh anda':'Your full name';
         else if(/^(?:Nombor Telefon|Phone Number)$/i.test(label))placeholder=currentLang==='bm'?'Cth: 0123456789':'E.g. 0123456789';
@@ -1796,7 +1837,7 @@ function fieldMarkup(f){
         else if(/^(?:Alamat penuh|Full Address|Alamat surat-menyurat|Mailing Address)$/i.test(label))placeholder=currentLang==='bm'?'Alamat surat-menyurat':'Mailing address';
         placeholder=placeholder||placeholderFor(label);const attrs=' id="'+id+'" data-fill-key="'+f.key+'" autocomplete="off"'+(placeholder?' placeholder="'+safeText(placeholder)+'"':'');
         const mode=f.kind==='text'&&/(?:Tahun|Year)\s*(?:Tamat|Bermula|Dijangka Tamat|of Completion|of Entry|Expected)/i.test(label)?'numeric':f.kind;
-        const control=f.mode==='score'?'<select'+attrs+'><option value="">'+(currentLang==='bm'?'Pilih tahap':'Choose level')+'</option><option value="0">0 - '+(currentLang==='bm'?'Tiada':'None')+'</option>'+Array.from({length:10},(_,n)=>'<option value="'+(n+1)+'">'+(n+1)+' / 10</option>').join('')+'</select>':f.kind==='long' ? '<textarea'+attrs+' rows="2"></textarea>' : '<input'+attrs+' type="text" '+(mode!=='text'?'inputmode="'+mode+'"':'')+'>';
+        const control=f.mode==='score'?'<select'+attrs+'><option value="">'+(currentLang==='bm'?'Pilih tahap':'Choose level')+'</option>'+(currentLang==='bm'?['Tiada','Asas','Baik','Fasih']:['None','Basic','Good','Fluent']).map(v=>'<option value="'+safeText(v)+'">'+safeText(v)+'</option>').join('')+'</select>':f.kind==='long' ? '<textarea'+attrs+' rows="2"></textarea>' : '<input'+attrs+' type="text" '+(mode!=='text'?'inputmode="'+mode+'"':'')+'>';
         const full=f.kind==='long'||/^(?:Nama Penuh|Full Name|Nombor Telefon|Phone Number)$/i.test(label);
         return '<label class="ipa-fill-field'+(full?' ipa-fill-field-wide':'')+(f.mode==='score'?' ipa-language-score':'')+'" for="'+id+'"><span>'+safeText(label)+(optional?' <span class="ipa-optional-badge" title="'+safeText(optional[0].trim())+'">'+(currentLang==='bm'?'PILIHAN':'OPTIONAL')+'</span>':'')+'</span>'+control+'</label>';
     }
@@ -1815,8 +1856,8 @@ function fieldMarkup(f){
         const ui=fillUI[currentLang], en=currentLang==='en';
         const locked=model.items.filter(item=>item.type==='locked').map(item=>item.line).join('\n');
         return '<div class="ipa-fill-panel"><div class="ipa-fill-fields">'+groupedFields(model)+'</div>'+
-          '<section class="ipa-fill-end"><div class="ipa-flow-actions"><button type="button" class="ipa-flow-primary" onclick="copyCompletedForm()">'+(en?'Copy Form':'Copy Borang')+'</button><a class="ipa-flow-secondary ipa-whatsapp" href="'+WHATSAPP_URL+'" target="_blank" rel="noopener noreferrer">WhatsApp</a></div>'+
-          '<p class="ipa-review-message">'+(en?'Copy and paste the completed form into WhatsApp.':'Salin dan tampal borang diisi ke WhatsApp.')+'</p><details class="ipa-review-details"><summary>'+(en?'Preview completed form':'Pratonton borang diisi')+'</summary><pre id="ipa-completed-preview" class="ipa-preview-text ipa-flow-preview"></pre></details><button type="button" class="ipa-flow-reset" onclick="clearFormEntries()">'+ui.reset+'</button></section>'+
+          '<section class="ipa-fill-end"><div class="ipa-flow-actions"><button type="button" class="ipa-flow-primary" onclick="copyCompletedForm()"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect width="13" height="13" x="8" y="8" rx="2"/><path d="M16 8V5a2 2 0 0 0-2-2H5a2 2 0 0 0-2 2v9a2 2 0 0 0 2 2h3"/></svg>'+(en?'Copy Form':'Copy Borang')+'</button><a class="ipa-flow-secondary ipa-whatsapp" href="'+WHATSAPP_URL+'" target="_blank" rel="noopener noreferrer"><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20.6 11.7A8.6 8.6 0 0 1 8 19.3L3.5 20.5l1.2-4.4A8.6 8.6 0 1 1 20.6 11.7Z"/><path d="M8 7.8c.3-.5.7-.5 1-.3l1.2 2.3c.2.3-.1.8-.7 1.3.7 1.4 1.6 2.3 3 3 .5-.6 1-.9 1.3-.7l2.3 1.2c.4.2.1 1.5-.4 1.8-1.1.7-3.6-.4-5.5-2.2C8.2 12.2 7 9.2 8 7.8Z"/></svg>WhatsApp</a></div>'+
+          '<p class="ipa-review-message">'+(en?'Copy and paste the completed form into WhatsApp.':'Salin dan tampal borang diisi ke WhatsApp.')+'</p><details class="ipa-review-details"><summary><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 12s4-7 10-7 10 7 10 7-4 7-10 7S2 12 2 12Z"/><circle cx="12" cy="12" r="3"/></svg><span>'+(en?'Preview completed form':'Pratonton Borang Diisi')+'</span><svg class="ipa-preview-chevron" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></summary><pre id="ipa-completed-preview" class="ipa-preview-text ipa-flow-preview"></pre></details><button type="button" class="ipa-flow-reset" onclick="clearFormEntries()">'+ui.reset+'</button></section>'+
           '<details class="ipa-guidance"><summary>'+(en?'Guide, privacy and terms':'Panduan, privasi & terma')+'</summary><div class="ipa-guidance-body"><h3>'+(en?'Privacy':'Privasi')+'</h3><p class="ipa-fill-privacy">'+safeText(ui.memory)+'</p>'+
           (locked?'<h3>'+safeText(ui.locked)+'</h3><pre class="ipa-preview-text">'+safeText(locked)+'</pre>':'')+'</div></details></div>';
     }
@@ -1876,14 +1917,14 @@ function fieldMarkup(f){
     }
     function clearFormEntries(){
         const draft=draftFor(currentPage,currentLang);
-        if(!Object.values(draft.values).some(Boolean)&&draft.eduCount===1&&draft.workCount===1&&!draft.languageCount)return;
+        if(!Object.values(draft.values).some(Boolean)&&draft.eduCount===1&&draft.workCount===1&&!draft.languageCount&&!draft.removedEdu.length&&!draft.removedWork.length)return;
         if(Object.values(draft.values).some(Boolean)&&!window.confirm(fillUI[currentLang].resetConfirm))return;
         draft.values=Object.create(null);
-        draft.extraWork=0;draft.extraEducation=0;draft.eduCount=1;draft.workCount=1;draft.languageCount=0;draft.flowIndex=0;draft.flowReview=false;
+        draft.extraWork=0;draft.extraEducation=0;draft.eduCount=1;draft.workCount=1;draft.languageCount=0;draft.removedEdu=[];draft.removedWork=[];draft.flowIndex=0;draft.flowReview=false;
         render();
         window.scrollTo({top:0,behavior:'auto'});
     }
-    function sectionList(){return [...document.querySelectorAll('.ipa-fill-section')].filter(section=>section.querySelector('[data-fill-key]'));}
+    function sectionList(){return [...document.querySelectorAll('.ipa-fill-section')].filter(section=>section.querySelector('[data-fill-key],.ipa-add-record'));}
     function configureFillNavigation(panel){
         const groups=sectionList();
         panel.querySelectorAll('.ipa-fill-section').forEach(g=>{
@@ -2037,7 +2078,7 @@ function fieldMarkup(f){
                 const modes='<div class="ipa-inline-mode" role="group" aria-label="'+(en?'Form mode':'Cara isi borang')+'"><button type="button" aria-pressed="'+(formMode==='preview')+'" onclick="setFormMode(\'preview\')">'+ui.empty+'</button><button type="button" aria-pressed="'+(formMode==='fill')+'" onclick="setFormMode(\'fill\')" '+(canFill?'':'disabled')+'>'+ui.fill+'</button></div>';
                 let body='';
                 if(formMode==='preview'){
-                    body='<section class="ipa-blank-screen"><div class="ipa-flow-actions"><button type="button" class="ipa-flow-primary" onclick="copyText(templates[currentPage].text[currentLang])">'+safeText(content[currentLang].copyBtn)+'</button><a class="ipa-flow-secondary ipa-whatsapp" href="'+WHATSAPP_URL+'" target="_blank" rel="noopener noreferrer">WhatsApp</a></div><pre class="ipa-preview-text ipa-flow-preview"></pre><p class="ipa-review-message">'+safeText(content[currentLang].hint)+'</p></section>';
+                    body='<section class="ipa-blank-screen"><div class="ipa-flow-actions"><button type="button" class="ipa-flow-primary" onclick="copyText(templates[currentPage].text[currentLang])"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect width="13" height="13" x="8" y="8" rx="2"/><path d="M16 8V5a2 2 0 0 0-2-2H5a2 2 0 0 0-2 2v9a2 2 0 0 0 2 2h3"/></svg>'+safeText(content[currentLang].copyBtn)+'</button><a class="ipa-flow-secondary ipa-whatsapp" href="'+WHATSAPP_URL+'" target="_blank" rel="noopener noreferrer"><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20.6 11.7A8.6 8.6 0 0 1 8 19.3L3.5 20.5l1.2-4.4A8.6 8.6 0 1 1 20.6 11.7Z"/><path d="M8 7.8c.3-.5.7-.5 1-.3l1.2 2.3c.2.3-.1.8-.7 1.3.7 1.4 1.6 2.3 3 3 .5-.6 1-.9 1.3-.7l2.3 1.2c.4.2.1 1.5-.4 1.8-1.1.7-3.6-.4-5.5-2.2C8.2 12.2 7 9.2 8 7.8Z"/></svg>WhatsApp</a></div><pre class="ipa-preview-text ipa-flow-preview"></pre><p class="ipa-review-message">'+safeText(content[currentLang].hint)+'</p></section>';
                 }else body=renderFillPanel(model);
                 root.innerHTML='<div class="ipa-flow-shell">'+header+'<div class="ipa-flow-content">'+modes+(canFill?'':'<p class="ipa-review-message">'+ui.unavailable+'</p>')+body+'</div></div>';
                 if(formMode==='fill')populateFillPanel(model);
