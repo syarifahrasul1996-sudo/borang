@@ -766,7 +766,7 @@
  body.ipa-dedicated-flow #floating-ui { display:contents; }
  body.ipa-dedicated-flow #floating-ui > button:not(#to-top) { display:none!important; }
  #to-top[hidden] { display:none!important; }
- body.ipa-dedicated-flow #to-top:not([hidden]) { width:44px; height:44px; padding:0; display:grid; place-items:center; color:#49152a; background:rgba(158,57,87,.55); border:1px solid rgba(158,57,87,.35); border-radius:12px; box-shadow:0 3px 12px #28161f18; right:max(12px,env(safe-area-inset-right)); bottom:calc(12px + env(safe-area-inset-bottom)); }
+ body.ipa-dedicated-flow #to-top:not([hidden]) { width:44px; height:44px; padding:0; display:grid; place-items:center; color:#49152a; background:rgba(158,57,87,.42); border:1px solid rgba(158,57,87,.30); border-radius:50%; box-shadow:0 3px 12px #28161f18; right:max(12px,env(safe-area-inset-right)); bottom:calc(12px + env(safe-area-inset-bottom)); }
  body.ipa-dedicated-flow #to-top:not([hidden]):hover,body.ipa-dedicated-flow #to-top:not([hidden]):focus-visible { background:#9e3957; color:white; outline:2px solid #e5b4c5; outline-offset:2px; }
  body.ipa-dedicated-flow #to-top svg { width:19px; height:19px; }
 
@@ -803,6 +803,7 @@
    .ipa-select-dialog { margin:auto 0 0; width:100%; max-width:none; max-height:78dvh; border-radius:18px 18px 0 0; padding-bottom:env(safe-area-inset-bottom); }
    .ipa-select-options { padding:3px 12px 12px; }
  }
+ .ipa-preview-divider { display:block; width:100%; height:0; border:0; border-top:1px solid #d8ced3; margin:7px 0; }
  .ipa-preview-bullet { display:inline-block; width:100%; padding-left:1em; text-indent:-1em; white-space:pre-wrap; overflow-wrap:anywhere; }
  .ipa-blank-screen .ipa-preview-note { color:#63626b; font-size:12px; font-weight:400; line-height:1.45; }
  .ipa-blank-screen .ipa-preview-note strong { font-weight:500; }
@@ -2020,7 +2021,9 @@ Malay or English letter?`
                 inline(note,line.replace(/^\s*>\s*/,'').replace(/^(\s*)\*\s+/,'$1• ').replace(/ {10,}/g,'\n'));target.append(note);inQuote=true;return;
             }
             inQuote=false;
-            if(/^\s*\*\s+\S/.test(line)){
+            if(/^\s*[_-]{3,}(?:\s+[_-]{3,})+\s*$/.test(line)){
+                const rule=document.createElement('hr');rule.className='ipa-preview-divider';target.append(rule);
+            }else if(/^\s*\*\s+\S/.test(line)){
                 const bullet=document.createElement('span');bullet.className='ipa-preview-bullet';inline(bullet,line.replace(/^(\s*)\*\s+/,'$1• '));target.append(bullet);
             }else if(/^[^\w*]*\*\d+\.\s+[^*]+\*/.test(line)){
                 const heading=document.createElement('span');heading.className='ipa-preview-heading';inline(heading,line);target.append(heading);
