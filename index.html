@@ -686,6 +686,8 @@
  .ipa-flow-actions svg { flex:none; }
  .ipa-flow-actions .ipa-whatsapp { color:#fff; background:#238346; border:1px solid #238346; }
  .ipa-flow-actions .ipa-whatsapp:hover { background:#1d6c39; }
+ .ipa-home-wa { display:inline-flex; align-items:center; justify-content:center; gap:7px; min-height:44px; margin-top:20px; padding:8px 16px; border-radius:10px; background:#238346; border:1px solid #238346; color:#fff; font-size:14px; font-weight:650; line-height:1.3; }
+ .ipa-home-wa:hover { background:#1d6c39; }
  .ipa-flow-shell .ipa-add-record { width:max-content; max-width:100%; align-self:start; min-height:44px; padding:6px 3px; font-size:13px; font-weight:550; gap:6px; line-height:1.3; }
  .ipa-flow-shell .ipa-add-record span { font-size:17px; line-height:1; }
 
@@ -2244,6 +2246,15 @@ Malay or English letter?`
             if(major)groups.push({title:fillLabel(item.line),items:[]});
             else groups[groups.length-1].items.push(item);
         }
+        if(['resume','internship'].includes(currentPage)){
+            // Fill-in mode: the guide only asks to double check and warns about the extra charge.
+            const en=currentLang==='en';
+            groups[0].items=[
+                {type:'guide',line:en?'✅ Double check all your details before you send.':'✅ Semak semula semua maklumat sebelum hantar.',fields:[]},
+                {type:'guide',line:en?'🚨 Make sure everything is complete and correct. Changes or additions after the resume is done will be charged extra.':'🚨 Pastikan semua maklumat lengkap dan tepat. Perubahan atau penambahan selepas resume siap akan dikenakan caj tambahan.',fields:[]},
+                ...groups[0].items.filter(it=>it.fields&&it.fields.length)
+            ];
+        }
         return groups.filter(g=>g.items.some(i=>i.type!=='space')).map((g,i)=>{
             const fields=g.items.flatMap(it=>['extra-work','extra-education','extra-language'].includes(it.type)?it.items.flatMap(x=>x.fields):it.fields);
             const count=fields.length;
@@ -2362,7 +2373,7 @@ function renderCompactItems(items){
  let out='',languageAdded=false,languageIndex=0;const draft=draftFor(currentPage,currentLang),en=currentLang==='en';
  for(let i=0;i<items.length;i++){
   const it=items[i];
-  if(it.type==='note'||it.type==='work-add'||/^\s*_(?:Nilai dari|Rate from|Sijil, pencapaian|Certificates, achievements)\s*/i.test(it.line))continue;
+  if(it.type==='note'||it.type==='work-add'||/^\s*_(?:Nilai dari|Rate from|Tulis tahap|Write your level|Sijil, pencapaian|Certificates, achievements)\s*/i.test(it.line))continue;
   if(it.type==='heading'&&items[i+1]?.fields[0]?.mode==='bullet'&&fillLabel(it.line).replace(/:\s*$/,'').toLowerCase()===items[i+1].fields[0].label.replace(/\s+\d+$/,'').replace(/:\s*$/,'').toLowerCase())continue;
   if(it.type==='extra-language'){if(draft.languageCount>1)out+=languageBlock(it.items,languageIndex++);continue;}
   if(it.fields.some(f=>f.mode==='underscore'&&/(?:Bahasa Lain|Other Language)/i.test(f.label))){const n=currentPage==='internship'?3:1;if(draft.languageCount)out+=languageBlock(items.slice(i,i+n),languageIndex++);i+=n-1;languageAdded=true;continue;}
@@ -2806,8 +2817,8 @@ function fieldMarkup(f){
                             `).join('')}
                         </div>
 
-                        <a href="${WHATSAPP_URL}" target="_blank" rel="noopener" class="ipa-home-wa mt-6 sm:mt-8 w-full flex items-center justify-center gap-3 p-4 sm:p-5 rounded-[1.5rem] bg-emerald-500 hover:bg-emerald-600 active:scale-[.99] text-white font-bold text-base sm:text-lg shadow-lg shadow-emerald-100 transition-all">
-                            <svg width="22" height="22" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2Zm0 18.2a8.2 8.2 0 0 1-4.2-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2Zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8s-.4-.1-.6.1-.7.8-.8 1-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.3-.4.2-.4.6-1.3.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5a1 1 0 0 0-.7.3 3 3 0 0 0-.9 2.2 5.2 5.2 0 0 0 1.1 2.7 11.8 11.8 0 0 0 4.5 4c1.7.7 2.3.8 3.2.6a2.7 2.7 0 0 0 1.8-1.2 2.2 2.2 0 0 0 .1-1.3c0-.1-.2-.2-.4-.3Z"/></svg>
+                        <a href="${WHATSAPP_URL}" target="_blank" rel="noopener" class="ipa-home-wa">
+                            <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2Zm0 18.2a8.2 8.2 0 0 1-4.2-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2Zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8s-.4-.1-.6.1-.7.8-.8 1-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.3-.4.2-.4.6-1.3.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5a1 1 0 0 0-.7.3 3 3 0 0 0-.9 2.2 5.2 5.2 0 0 0 1.1 2.7 11.8 11.8 0 0 0 4.5 4c1.7.7 2.3.8 3.2.6a2.7 2.7 0 0 0 1.8-1.2 2.2 2.2 0 0 0 .1-1.3c0-.1-.2-.2-.4-.3Z"/></svg>
                             ${currentLang === 'bm' ? 'Ada soalan? Tanya kami di WhatsApp' : 'Have a question? Ask us on WhatsApp'}
                         </a>
 
