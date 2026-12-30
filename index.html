@@ -655,6 +655,31 @@
  .ipa-flow-shell .ipa-guidance-body .ipa-fill-section-body { border:0; display:flex; flex-direction:column; }
  .ipa-flow-shell .ipa-guidance-body .ipa-preview-text { font:400 13px/1.45 system-ui,sans-serif; }
  .ipa-flow-shell .ipa-flow-reset { border:0; background:transparent; text-decoration:underline; padding:8px 0; font-weight:500; font-size:13px; }
+
+ body.ipa-dedicated-flow { font-family:'Poppins',system-ui,sans-serif; background:#f8fafc; }
+ .ipa-flow-header h1 { font-family:'Poppins',system-ui,sans-serif; font-weight:700; font-size:16px; }
+ .ipa-flow-header { background:white; border-bottom:1px solid #edf0f3; }
+ .ipa-inline-mode { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:7px; margin-bottom:10px; background:#fff; border:1px solid #e6e9ee; padding:4px; border-radius:12px; }
+ .ipa-inline-mode button { min-height:44px; border-radius:9px; font-size:13px; font-weight:650; color:#475569; }
+ .ipa-inline-mode button[aria-pressed=true] { color:#9e3957; background:#f9e8ef; }
+ .ipa-inline-mode button:disabled { opacity:.45; }
+ .ipa-flow-shell .ipa-fill-section { border-color:#e7dce1; border-radius:12px; }
+ .ipa-flow-shell .ipa-fill-section[open] { border-color:#e7dce1; }
+ .ipa-flow-shell .ipa-fill-section:not(.ipa-guide-section) summary { cursor:pointer; }
+ .ipa-flow-shell .ipa-fill-section:not(.ipa-guide-section) summary::after { display:block; width:28px; min-width:28px; height:28px; background-size:20px; }
+ .ipa-flow-shell .ipa-section-title { font-family:'Poppins',system-ui,sans-serif; font-size:14px; font-weight:650; }
+ .ipa-flow-shell .ipa-fill-field { font-family:'Poppins',system-ui,sans-serif; font-size:13px; font-weight:500; }
+ .ipa-flow-shell .ipa-fill-field input:not([type=hidden]),.ipa-flow-shell .ipa-fill-field textarea,.ipa-flow-shell .ipa-fill-field select { font-family:'Poppins',system-ui,sans-serif; font-size:16px; }
+ .ipa-flow-shell .ipa-flow-preview { font-family:'Poppins',system-ui,sans-serif; font-size:13px; line-height:1.5; }
+ .ipa-flow-shell .ipa-flow-preview strong { font-weight:600; }
+ .ipa-flow-shell .ipa-fill-end { padding:4px 1px 0; }
+ .ipa-flow-shell .ipa-review-details { margin-top:6px; }
+ .ipa-flow-shell .ipa-review-details summary { min-height:44px; padding:10px 0; color:#79495b; font-size:13px; font-weight:550; cursor:pointer; }
+ .ipa-flow-shell .ipa-review-details .ipa-flow-preview { margin-bottom:8px; }
+ .ipa-flow-shell .ipa-fill-reset,.ipa-flow-shell .ipa-flow-reset { font-family:'Poppins',system-ui,sans-serif; }
+ .ipa-flow-shell .ipa-record-type { color:#79636b; font-size:12px; margin-bottom:5px; }
+ .ipa-flow-shell .ipa-fill-note { color:#6c6169; font:400 12px/1.45 'Poppins',system-ui,sans-serif; }
+ @media(max-width:639px){ .ipa-flow-header h1 { font-size:14px; }.ipa-inline-mode { margin-bottom:8px; }.ipa-flow-shell .ipa-fill-fields { gap:9px; }.ipa-flow-shell .ipa-fill-section-body { gap:9px; }.ipa-flow-shell .ipa-flow-preview {font-size:13px;} }
 </style>
 </head>
 <body class="text-slate-900 min-h-[100dvh] flex flex-col items-center">
@@ -1655,7 +1680,7 @@ Malay or English letter?`
             const count=fields.length;
             const number=g.title.match(/^[^\w]*?(\d+)\.\s+(.+)$/), name=number?number[2]:g.title;
             const badge=number?number[1]:(count&&i>0?String(i):'');
-            return '<details class="ipa-fill-section" data-group="'+i+'" '+(count&&(!groups.slice(0,groups.indexOf(g)).some(pr=>pr.items.some(it=>it.fields.length)))?'open':'')+'><summary>'+(badge?'<span class="ipa-section-badge">'+safeText(badge)+'</span>':'')+'<span class="ipa-section-title">'+safeText(name)+'</span></summary><div class="ipa-fill-section-body">'+(number&&['resume','internship'].includes(currentPage)&&['2','3'].includes(number[1])?repeatMarkup(g.items,number[1]==='2'?'edu':'work'):renderCompactItems(g.items))+(count?'<div class="ipa-mobile-section-nav"><button type="button" onclick="moveFillSection('+i+',-1)">'+(currentLang==='bm'?'Sebelum':'Previous')+'</button><button type="button" onclick="moveFillSection('+i+',1)">'+(currentLang==='bm'?'Seterusnya':'Next')+'</button></div>':'')+'</div></details>';
+            return '<details class="ipa-fill-section" data-group="'+i+'" '+(count&&(!groups.slice(0,groups.indexOf(g)).some(pr=>pr.items.some(it=>it.fields.length)))?'open':'')+'><summary>'+(badge?'<span class="ipa-section-badge">'+safeText(badge)+'</span>':'')+'<span class="ipa-section-title">'+safeText(name)+'</span></summary><div class="ipa-fill-section-body">'+(number&&['resume','internship'].includes(currentPage)&&['2','3'].includes(number[1])?repeatMarkup(g.items,number[1]==='2'?'edu':'work'):renderCompactItems(g.items))+'</div></details>';
         }).join('');
     }
     function repeatMarkup(items,kind){
@@ -1665,7 +1690,7 @@ Malay or English letter?`
         for(const it of items){
             if(isHeading(it)){record=[it];records.push(record);}
             else if(it.type===(isEdu?'extra-education':'extra-work')){record=it.items;records.push(record);record=null;}
-            else if(it.type==='work-add'||(isEdu&&it.fields.some(f=>f.mode==='after'))){tail.push('<p class="ipa-fill-note">'+safeText(it.line)+'</p>');record=null;}
+            else if(it.type==='work-add'||(isEdu&&it.fields.some(f=>f.mode==='after'))){record=null;}
             else if(record)record.push(it);
             else if(it.type!=='space')tail.push(itemMarkup(it));
         }
@@ -1713,21 +1738,40 @@ Malay or English letter?`
 
     function placeholderFor(label){
  const en=currentLang==='en',v=label.toLowerCase();
+ if(/mula.*bulan|start.*month/.test(v))return en?'E.g. Jan 2020':'Cth: Jan 2020';
+ if(/tamat.*bulan|end.*month/.test(v))return en?'E.g. Dec 2022':'Cth: Dis 2022';
  const pairs=[[/nama penuh|full name/,'Nama penuh anda','Your full name'],[/telefon|phone/,'0123456789','0123456789'],[/e-mel|emel|email/,'ali@email.com','ali@email.com'],[/bandar|lokasi|location|city/,'Shah Alam, Selangor','Shah Alam, Selangor'],[/alamat|address/,'Alamat surat-menyurat','Mailing address'],[/sekolah|school|institusi|institution|universiti|university/,'SMK Seri Maju','SMK Seri Maju'],[/program|bidang|field of study/,'Perakaunan','Accounting'],[/tahun|year/,'2023','2023'],[/gred|grade|cgpa|keputusan|result/,'CGPA 3.50','CGPA 3.50'],[/jawatan|position/,'Pembantu Tadbir','Admin Assistant'],[/syarikat|company/,'ABC Sdn. Bhd.','ABC Sdn. Bhd.'],[/mula|start/,'Jan 2020','Jan 2020'],[/tamat|end|last working/,'Dis 2022','Dec 2022'],[/tarikh|date/,'15/01/2027','15/01/2027'],[/notis|notice/,'1 bulan','1 month'],[/sebab|reason/,'Urusan peribadi','Personal reasons'],[/kelas|class/,'5 Amanah','5 Amanah'],[/nama|name/,'Ahmad Ali','Ahmad Ali'],[/hubungan|relationship/,'Ibu','Mother'],[/bahasa|language/,'Bahasa Arab','Arabic'],[/tujuan|purpose/,'Permohonan','Application'],[/projek|project/,'Projek jualan','Sales project'],[/bm\/bi|malay or english/,'Bahasa Melayu','English']];
  const match=pairs.find(p=>p[0].test(v));return match?(en?'E.g. ':'Cth: ')+match[en?2:1]:(en?'Enter relevant information':'Isikan maklumat berkaitan');
 }
+function cleanBulletLine(line){return String(line).replace(/^\s*(?:(?:[-•*–—]|\d+[.)])\s*)+/,'').trim();}
+function normalizeBulletEditor(value,caret,inputType=''){
+ const src=String(value).split(/\r?\n/);if(!value)return {value:'',caret:0,lines:[]};
+ let cursorLine=0,pos=0;for(let i=0;i<src.length;i++){if(caret<=pos+src[i].length||i===src.length-1){cursorLine=i;break;}pos+=src[i].length+1;}
+ const cursorCol=Math.max(0,caret-pos),out=[],actual=[];let newCaret=0;
+ for(let i=0;i<src.length;i++){
+  const raw=src[i],prefix=raw.match(/^\s*(?:(?:[-•*–—]|\d+[.)])\s*)+/)?.[0]||'',stripped=raw.slice(prefix.length).trimStart(),text=stripped.trimEnd();
+  const active=i===cursorLine,paste=inputType==='insertFromPaste'||inputType==='insertFromDrop';
+  const erasingMarker=active&&inputType==='deleteContentBackward'&&!text&&/^\s*[•*-]\s*$/.test(raw)&&!raw.endsWith(' ');
+  const keep=!erasingMarker&&(!!text||(active&&!paste&&(src.length>1||prefix.length>0)&&(inputType!=='deleteContentBackward'||raw.length>0)));
+  if(keep){const offset=out.length?out.join('\n').length+1:0;out.push('• '+(active&&!paste?stripped:text));if(text)actual.push(text);if(active)newCaret=offset+2+Math.max(0,Math.min(stripped.length,cursorCol-prefix.length));}
+  else if(active)newCaret=out.join('\n').length;
+ }
+ const normalized=out.join('\n');return {value:normalized,caret:Math.min(normalized.length,newCaret),lines:actual};
+}
 function compactBulletMarkup(fields){
- const label=fields[0].label.replace(/\s+\d+$/,''),kind=label.toLowerCase(),en=currentLang==='en';let ph=en?'One item per line':'Satu butiran setiap baris';
+ const sourceLabel=fields[0].label.replace(/\s+\d+$/,''),kind=sourceLabel.toLowerCase(),en=currentLang==='en',label=sourceLabel.replace(/^[^\w]*\d+\.\s*/,'');let ph=en?'E.g. Volunteer experience':'Cth: Aktiviti sukarelawan';
  if(/daily tasks|tugasan/.test(kind))ph=en?'Prepare documents\nRespond to enquiries\nUpdate records':'Sediakan dokumen\nJawab pertanyaan pelanggan\nKemas kini rekod';
  else if(/teknikal|technical/.test(kind))ph=en?'Microsoft Office\nData entry':'Microsoft Office\nKemasukan data';
  else if(/peribadi|soft skills/.test(kind))ph=en?'Communication\nTeamwork':'Komunikasi\nKerja berpasukan';
  else if(/sijil|certificates|pencapaian|achieve/.test(kind))ph=en?'Food Handling Course (2023)':'Kursus Pengendalian Makanan (2023)';
- return '<label class="ipa-fill-field ipa-fill-field-wide"><span>'+safeText(label)+'</span><textarea data-bullet-keys="'+fields.map(f=>f.key).join(',')+'" rows="3" placeholder="'+safeText(ph)+'"></textarea><small class="ipa-bullet-hint">'+(en?'One item per line':'Satu butiran setiap baris')+'</small>'+fields.map(f=>'<input type="hidden" data-fill-key="'+f.key+'">').join('')+'</label>';
+ return '<label class="ipa-fill-field ipa-fill-field-wide"><span>'+safeText(label)+'</span><textarea data-bullet-keys="'+fields.map(f=>f.key).join(',')+'" rows="3" placeholder="'+safeText(ph.split('\n').map(line=>'• '+line).join('\n'))+'"></textarea>'+fields.map(f=>'<input type="hidden" data-fill-key="'+f.key+'">').join('')+'</label>';
 }
 function renderCompactItems(items){
  let out='',languageAdded=false;const draft=draftFor(currentPage,currentLang),en=currentLang==='en';
  for(let i=0;i<items.length;i++){
   const it=items[i];
+  if(it.type==='note'||it.type==='work-add')continue;
+  if(it.type==='heading'&&items[i+1]?.fields[0]?.mode==='bullet'&&fillLabel(it.line).replace(/:\s*$/,'').toLowerCase()===items[i+1].fields[0].label.replace(/\s+\d+$/,'').replace(/:\s*$/,'').toLowerCase())continue;
   if(it.type==='extra-language'){if(draft.languageCount>1)out+='<div class="ipa-extra-language">'+it.items.map(itemMarkup).join('')+'</div>';continue;}
   if(it.fields.some(f=>f.mode==='underscore'&&/(?:Bahasa Lain|Other Language)/i.test(f.label))){const n=currentPage==='internship'?3:1;if(draft.languageCount)out+='<div class="ipa-extra-language">'+items.slice(i,i+n).map(itemMarkup).join('')+'</div>';i+=n-1;languageAdded=true;continue;}
   const f=it.fields[0],base=f?.label.replace(/\s+\d+$/,'');
@@ -1771,9 +1815,10 @@ function fieldMarkup(f){
         const ui=fillUI[currentLang], en=currentLang==='en';
         const locked=model.items.filter(item=>item.type==='locked').map(item=>item.line).join('\n');
         return '<div class="ipa-fill-panel"><div class="ipa-fill-fields">'+groupedFields(model)+'</div>'+
-            '<section class="ipa-review-screen" hidden><h2>'+(en?'Review completed form':'Semak borang diisi')+'</h2><p class="ipa-review-message">'+(en?'Check your entries, copy and paste into WhatsApp.':'Semak maklumat, salin dan tampal ke WhatsApp.')+'</p><div class="ipa-flow-actions"><button type="button" class="ipa-flow-primary" onclick="copyCompletedForm()">'+(en?'Copy Form':'Copy Borang')+'</button><a class="ipa-flow-secondary ipa-whatsapp" href="'+WHATSAPP_URL+'" target="_blank" rel="noopener noreferrer">WhatsApp</a></div><pre id="ipa-completed-preview" class="ipa-preview-text ipa-flow-preview"></pre><button type="button" class="ipa-flow-reset" onclick="clearFormEntries()">'+ui.reset+'</button></section>'+
-            '<div class="ipa-guidance-footer"><details class="ipa-guidance"><summary>'+(en?'Guide, privacy and terms':'Panduan, privasi & terma')+'</summary><div class="ipa-guidance-body"><h3>'+(en?'Privacy':'Privasi')+'</h3><p class="ipa-fill-privacy">'+safeText(ui.memory)+'</p>'+
-            (locked?'<h3>'+safeText(ui.locked)+'</h3><pre class="ipa-preview-text">'+safeText(locked)+'</pre>':'')+'</div></details></div></div>';
+          '<section class="ipa-fill-end"><div class="ipa-flow-actions"><button type="button" class="ipa-flow-primary" onclick="copyCompletedForm()">'+(en?'Copy Form':'Copy Borang')+'</button><a class="ipa-flow-secondary ipa-whatsapp" href="'+WHATSAPP_URL+'" target="_blank" rel="noopener noreferrer">WhatsApp</a></div>'+
+          '<p class="ipa-review-message">'+(en?'Copy and paste the completed form into WhatsApp.':'Salin dan tampal borang diisi ke WhatsApp.')+'</p><details class="ipa-review-details"><summary>'+(en?'Preview completed form':'Pratonton borang diisi')+'</summary><pre id="ipa-completed-preview" class="ipa-preview-text ipa-flow-preview"></pre></details><button type="button" class="ipa-flow-reset" onclick="clearFormEntries()">'+ui.reset+'</button></section>'+
+          '<details class="ipa-guidance"><summary>'+(en?'Guide, privacy and terms':'Panduan, privasi & terma')+'</summary><div class="ipa-guidance-body"><h3>'+(en?'Privacy':'Privasi')+'</h3><p class="ipa-fill-privacy">'+safeText(ui.memory)+'</p>'+
+          (locked?'<h3>'+safeText(ui.locked)+'</h3><pre class="ipa-preview-text">'+safeText(locked)+'</pre>':'')+'</div></details></div>';
     }
     function populateFillPanel(model){
         const draft=draftFor(currentPage,currentLang);
@@ -1790,15 +1835,20 @@ function fieldMarkup(f){
         });
         panel.querySelectorAll('[data-bullet-keys]').forEach(control=>{
             const keys=control.dataset.bulletKeys.split(',');
-            control.value=keys.map(k=>draft.values[k]||'').filter(Boolean).join('\n').replace(/\n\s*-\s*/g,'\n');
-            control.addEventListener('input',()=>{
-                const lines=control.value.split(/\r?\n/).map(s=>s.trim().replace(/^(?:[-•*]\s*|\d+[.)]\s+)/,'')).filter(Boolean);
-                keys.forEach((k,i)=>{const v=i===keys.length-1?lines.slice(i).join('\n  - '):lines[i]||'';draft.values[k]=v;const hidden=panel.querySelector('[data-fill-key="'+k+'"]');if(hidden)hidden.value=v;});
+            control.value=keys.map(k=>draft.values[k]||'').filter(Boolean).join('\n').split('\n').map(cleanBulletLine).filter(Boolean).map(s=>'• '+s).join('\n');
+            function saveBulletEntries(event){
+                if(event?.isComposing)return;
+                const result=normalizeBulletEditor(control.value,control.selectionStart??control.value.length,event?.inputType||'');
+                if(control.value!==result.value){control.value=result.value;control.setSelectionRange(result.caret,result.caret);}
+                keys.forEach((k,i)=>{const v=i===keys.length-1?result.lines.slice(i).join('\n  - '):result.lines[i]||'';draft.values[k]=v;const hidden=panel.querySelector('[data-fill-key="'+k+'"]');if(hidden)hidden.value=v;});
                 formatCompletedPreview(model,draft);
-            });
+            }
+            control.addEventListener('input',saveBulletEntries);
+            control.addEventListener('compositionend',saveBulletEntries);
         });
         formatCompletedPreview(model,draft);
         updateFillProgress(panel,model,draft);
+        panel.querySelectorAll('.ipa-fill-note').forEach(note=>formattedPreview(note,note.textContent.replace(/^>\s*/,'')));
         const locked=panel.querySelector('.ipa-guidance-body pre');
         if(locked)formattedPreview(locked,model.items.filter(it=>it.type==='locked').map(it=>it.line).join('\n'));
     }
@@ -1835,44 +1885,15 @@ function fieldMarkup(f){
     }
     function sectionList(){return [...document.querySelectorAll('.ipa-fill-section')].filter(section=>section.querySelector('[data-fill-key]'));}
     function configureFillNavigation(panel){
-        const groups=sectionList(),draft=draftFor(currentPage,currentLang);
-        draft.flowIndex=Math.max(0,Math.min(draft.flowIndex||0,Math.max(0,groups.length-1)));
-        const review=!!draft.flowReview;
-        const steps=panel.querySelector('.ipa-fill-fields'),guide=panel.querySelector('.ipa-guidance-footer'),reviewPanel=panel.querySelector('.ipa-review-screen');
-        steps.hidden=review;guide.hidden=false;reviewPanel.hidden=!review;
+        const groups=sectionList();
         panel.querySelectorAll('.ipa-fill-section').forEach(g=>{
-            const idx=groups.indexOf(g);
-            if(idx<0){const body=panel.querySelector('.ipa-guidance-body');const contents=g.querySelector('.ipa-fill-section-body');if(contents)body.prepend(contents);g.remove();return;}
-            g.hidden=idx!==draft.flowIndex;
-            g.open=idx===draft.flowIndex;
-            const nav=g.querySelector('.ipa-mobile-section-nav');
-            if(nav){nav.firstElementChild.hidden=idx===0;nav.lastElementChild.textContent=idx===groups.length-1?(currentLang==='bm'?'Semak Isian':'Review Entries'):(currentLang==='bm'?'Seterusnya':'Next');}
-            const summary=g.querySelector('summary');summary.addEventListener('click',e=>e.preventDefault());
+            if(!groups.includes(g)){const body=panel.querySelector('.ipa-guidance-body'),contents=g.querySelector('.ipa-fill-section-body');if(contents)body.prepend(contents);g.remove();return;}
+            g.hidden=false;g.open=true;
         });
     }
-    function jumpToFillSection(value){
-        const groups=sectionList(),idx=groups.findIndex(g=>g.dataset.group===String(value));if(idx<0)return;
-        const draft=draftFor(currentPage,currentLang);draft.flowIndex=idx;draft.flowReview=false;
-        render();window.scrollTo({top:0,behavior:'auto'});
-    }
-    function moveFillSection(value,step){
-        const groups=sectionList(),index=groups.findIndex(g=>g.dataset.group===String(value));
-        if(index<0)return;
-        if(index+step>=groups.length){reviewFilledForm();return;}
-        if(index+step>=0)jumpToFillSection(groups[index+step].dataset.group);
-    }
-    function reviewFilledForm(){
-        const draft=draftFor(currentPage,currentLang);draft.flowReview=true;render();window.scrollTo({top:0,behavior:'auto'});
-    }
-    function flowBack(){
-        if(formMode==='fill'){
-            const draft=draftFor(currentPage,currentLang);
-            if(draft.flowReview){draft.flowReview=false;render();window.scrollTo({top:0,behavior:'auto'});return;}
-            if((draft.flowIndex||0)>0){draft.flowIndex--;render();window.scrollTo({top:0,behavior:'auto'});return;}
-        }
-        if(formMode==='choose'){navigateTo('landing');return;}
-        formMode='choose';render();window.scrollTo({top:0,behavior:'auto'});
-    }
+    function flowBack(){navigateTo('landing');}
+    function reviewFilledForm(){const preview=document.querySelector('.ipa-review-details');if(preview){preview.open=true;preview.scrollIntoView({block:'start'});}}
+
     function copyCompletedForm(){
         const draft=draftFor(currentPage,currentLang);
         const text=completedText(buildFillModel(currentPage,currentLang,draft),draft.values);
@@ -1914,7 +1935,7 @@ function fieldMarkup(f){
 
         function navigateTo(page) {
             currentPage = page;
-            formMode = 'choose';
+            formMode = 'preview';
             const backBtn = document.getElementById('floating-back');
             if (page === 'landing') {
                 backBtn.classList.add('hidden');
@@ -1929,7 +1950,7 @@ function fieldMarkup(f){
 
         function toggleLang() {
             currentLang = currentLang === 'bm' ? 'en' : 'bm';
-            if(currentPage !== 'landing' && formMode==='fill' && !buildFillModel(currentPage,currentLang,draftFor(currentPage,currentLang)).fields.length)formMode='choose';
+            if(currentPage !== 'landing' && formMode==='fill' && !buildFillModel(currentPage,currentLang,draftFor(currentPage,currentLang)).fields.length)formMode='preview';
             render();
         }
 
@@ -2011,15 +2032,14 @@ function fieldMarkup(f){
             } else {
                 const template=templates[currentPage],draft=draftFor(currentPage,currentLang),model=buildFillModel(currentPage,currentLang,draft),ui=fillUI[currentLang],en=currentLang==='en';
                 const canFill=model.fields.length>0;
-                if(formMode==='fill'&&!canFill)formMode='choose';
+                if(formMode==='fill'&&!canFill)formMode='preview';
                 const header='<header class="ipa-flow-header"><button type="button" onclick="flowBack()" class="ipa-flow-back" aria-label="'+(en?'Back':'Kembali')+'"><svg width="23" height="23" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m15 18-6-6 6-6"/></svg></button><h1>'+safeText(template.title[currentLang])+'</h1><button type="button" class="ipa-flow-lang" onclick="toggleLang()">'+(en?'BM':'EN')+'</button></header>';
+                const modes='<div class="ipa-inline-mode" role="group" aria-label="'+(en?'Form mode':'Cara isi borang')+'"><button type="button" aria-pressed="'+(formMode==='preview')+'" onclick="setFormMode(\'preview\')">'+ui.empty+'</button><button type="button" aria-pressed="'+(formMode==='fill')+'" onclick="setFormMode(\'fill\')" '+(canFill?'':'disabled')+'>'+ui.fill+'</button></div>';
                 let body='';
-                if(formMode==='choose'){
-                    body='<section class="ipa-flow-choice"><h2>'+(en?'How would you like to fill in the form?':'Pilih cara isi borang')+'</h2><button type="button" class="ipa-choice-option" onclick="setFormMode(\'fill\')" '+(canFill?'':'disabled')+'><span class="ipa-choice-symbol">✎</span><span><strong>'+ui.fill+'</strong><small>'+(en?'Fill in the form directly here':'Isi maklumat terus di sini')+'</small></span><span class="ipa-choice-arrow">›</span></button><button type="button" class="ipa-choice-option" onclick="setFormMode(\'preview\')"><span class="ipa-choice-symbol">▤</span><span><strong>'+ui.empty+'</strong><small>'+(en?'Copy template and fill in manually':'Salin teks dan isi sendiri')+'</small></span><span class="ipa-choice-arrow">›</span></button>'+(canFill?'':'<p class="ipa-review-message">'+ui.unavailable+'</p>')+'</section>';
-                }else if(formMode==='preview'){
+                if(formMode==='preview'){
                     body='<section class="ipa-blank-screen"><div class="ipa-flow-actions"><button type="button" class="ipa-flow-primary" onclick="copyText(templates[currentPage].text[currentLang])">'+safeText(content[currentLang].copyBtn)+'</button><a class="ipa-flow-secondary ipa-whatsapp" href="'+WHATSAPP_URL+'" target="_blank" rel="noopener noreferrer">WhatsApp</a></div><pre class="ipa-preview-text ipa-flow-preview"></pre><p class="ipa-review-message">'+safeText(content[currentLang].hint)+'</p></section>';
                 }else body=renderFillPanel(model);
-                root.innerHTML='<div class="ipa-flow-shell">'+header+'<div class="ipa-flow-content">'+body+'</div></div>';
+                root.innerHTML='<div class="ipa-flow-shell">'+header+'<div class="ipa-flow-content">'+modes+(canFill?'':'<p class="ipa-review-message">'+ui.unavailable+'</p>')+body+'</div></div>';
                 if(formMode==='fill')populateFillPanel(model);
                 else if(formMode==='preview')formattedPreview(document.querySelector('.ipa-flow-preview'),template.text[currentLang].replace(/\n{3,}/g,'\n\n'));
             }
