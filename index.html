@@ -878,6 +878,15 @@
  .ipa-inline-mode { scroll-margin-top:72px; }
     #toast.ipa-toast-error > div { border-color: #fecaca; }
         #toast.ipa-toast-error #toast-title { color: #dc2626; }
+
+ /* Action buttons in the style of the home page form cards: white card, soft border and shadow, coloured icon tile. */
+ .ipa-flow-actions .ipa-flow-primary,.ipa-flow-actions .ipa-flow-secondary,.ipa-flow-actions .ipa-whatsapp,.ipa-home-wa { background:#fff; color:#1e293b; border:1px solid #eceef3; border-radius:16px; box-shadow:0 1px 3px rgba(15,23,42,.06); font-weight:700; justify-content:flex-start; text-align:left; gap:10px; min-height:58px; padding:9px 12px; transition:border-color .2s,box-shadow .2s; }
+ .ipa-flow-actions .ipa-flow-primary:hover,.ipa-flow-actions .ipa-flow-secondary:hover,.ipa-flow-actions .ipa-whatsapp:hover,.ipa-home-wa:hover { background:#fff; border-color:#fbcfe8; box-shadow:0 10px 24px -12px rgba(236,72,153,.4); }
+ .ipa-flow-actions .ipa-flow-primary:active,.ipa-flow-actions .ipa-flow-secondary:active,.ipa-flow-actions .ipa-whatsapp:active,.ipa-home-wa:active { background:#f8fafc; }
+ .ipa-flow-actions .ipa-flow-primary svg,.ipa-flow-actions .ipa-flow-secondary svg,.ipa-home-wa svg { width:38px; height:38px; padding:9px; border-radius:12px; color:#fff; background:linear-gradient(135deg,#f472b6,#fb7185); box-shadow:0 6px 14px -6px rgba(244,114,182,.7); flex:none; }
+ .ipa-flow-actions .ipa-whatsapp svg,.ipa-home-wa svg { background:linear-gradient(135deg,#3dcc72,#1f9d55); box-shadow:0 6px 14px -6px rgba(31,157,85,.6); }
+ .ipa-home-wa { display:inline-flex; align-items:center; margin-top:20px; padding:8px 16px 8px 9px; min-height:54px; font-size:14px; line-height:1.3; }
+ .ipa-home-wa svg { width:36px; height:36px; padding:9px; }
     </style>
 </head>
 <body class="text-slate-900 min-h-[100dvh] flex flex-col items-center">
