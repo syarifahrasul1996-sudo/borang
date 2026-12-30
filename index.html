@@ -2101,10 +2101,11 @@ Malay or English letter?
                     continue;
                 }
                 for(const f of it.fields){
+                    if(page==='resign'&&f.mode==='letter-language')continue;
                     const v=value(f);if(!v)continue;
                     addHeader();
                     if(f.mode==='certificate'){output.push((en?'Certificate Type':'Jenis Sijil')+': '+literal(v));continue;}
-                    const label=labelOf(f),bulleted=f.mode==='bullet'||(f.mode==='append'&&/\b(?:Tugasan Harian|Daily Tasks|Peranan, Penerangan|Role)/i.test(f.label));
+                    const label=page==='resign'&&/^Notice Period\b/i.test(f.label)?'Notice Period':labelOf(f),bulleted=f.mode==='bullet'||(f.mode==='append'&&/\b(?:Tugasan Harian|Daily Tasks|Peranan, Penerangan|Role)/i.test(f.label));
                     if(bulleted){
                         if(lastBullet!==label&&!/^(?:MAKLUMAT LAIN|OTHER INFORMATION|SIJIL, PENCAPAIAN|CERTIFICATES, ACHIEVEMENTS)/i.test(label)){
                             if(!output.at(-1)?.includes('*'+label.toUpperCase()+'*'))output.push(label+':');
@@ -2136,7 +2137,10 @@ Malay or English letter?
             if(all.length)all.push('');
             all.push(headingLine(group.title),...(lines.length?lines:[none]));
         }
-        if(page==='resign')all.push('',lang==='bm'?'(Send gambar sign sekali kalau nak letak sign terus)':'(Send a signature image if you want it included directly)');
+        if(page==='resign'){
+            const selected=String(values['letter-language']||'').trim();
+            all.push('',headingLine(en?'LETTER LANGUAGE':'BAHASA SURAT'),selected?literal(selected):none,'',en?'(Send a signature image if you want it included directly)':'(Send gambar sign sekali kalau nak letak sign terus)');
+        }
         return {text:all.join('\n'),tokens};
     }
     function cleanCopyText(model,values,lang,page){
