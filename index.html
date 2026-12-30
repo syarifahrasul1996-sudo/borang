@@ -857,6 +857,12 @@
  .ipa-flow-header .ipa-flow-back,.ipa-flow-header .ipa-language-pill { border:0; box-shadow:none; }
  .ipa-flow-header .ipa-flow-back:hover,.ipa-flow-header .ipa-language-pill:hover { border:0; background:#fff8fb; }
  .ipa-flow-header .ipa-flow-back:focus-visible,.ipa-flow-header .ipa-language-pill:focus-visible { outline:2px solid #a13a58; outline-offset:1px; }
+ /* Landing's fixed 64px language-control backdrop must never overlay the inner form. */
+ body.ipa-dedicated-flow #floating-ui::before { content:none!important; display:none!important; }
+ .ipa-flow-shell,.ipa-flow-content,.ipa-inline-mode { overflow:visible; }
+ .ipa-flow-header { position:sticky; top:0; }
+ .ipa-flow-content { padding-top:12px; }
+ .ipa-inline-mode { scroll-margin-top:72px; }
 </style>
 </head>
 <body class="text-slate-900 min-h-[100dvh] flex flex-col items-center">
@@ -2491,13 +2497,17 @@ function fieldMarkup(f){
         const locked=panel.querySelector('.ipa-guidance-body pre');
         if(locked)formattedPreview(locked,model.items.filter(it=>it.type==='locked').map(it=>it.line).join('\n'));
     }
+    function resetEntryScroll(){
+        const page=currentPage,mode=formMode;
+        const reset=()=>{if(currentPage!==page||formMode!==mode)return;document.scrollingElement.scrollTop=0;window.scrollTo({top:0,behavior:'instant'});};
+        reset();requestAnimationFrame(()=>{reset();requestAnimationFrame(()=>{if(!document.activeElement?.matches('input,textarea,select,[contenteditable="true"]'))reset();});});
+    }
     function setFormMode(mode){
         if(mode==='fill'&&!buildFillModel(currentPage,currentLang,draftFor(currentPage,currentLang)).fields.length)return;
         formMode=mode;
         if(mode==='fill'){const draft=draftFor(currentPage,currentLang);draft.flowReview=false;draft.flowIndex=0;}
         render();
-        window.scrollTo({top:0,behavior:'instant'});
-        requestAnimationFrame(()=>window.scrollTo({top:0,behavior:'instant'}));
+        resetEntryScroll();
     }
     function addWorkExperience(){
         const draft=draftFor(currentPage,currentLang);
@@ -2640,8 +2650,7 @@ function fieldMarkup(f){
                 backBtn.classList.add('flex');
             }
             render();
-            window.scrollTo({top:0,behavior:'instant'});
-            requestAnimationFrame(()=>window.scrollTo({top:0,behavior:'instant'}));
+            resetEntryScroll();
         }
 
         function toggleLang() {
