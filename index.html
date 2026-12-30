@@ -61,6 +61,234 @@
         ::-webkit-scrollbar-thumb:hover {
             background: #f9a8d4;
         }
+        /* Mobile layout only: preserve the original desktop presentation and form text. */
+        @media (max-width: 639px) {
+            html, body {
+                overflow-x: clip;
+                overflow-y: visible;
+            }
+            #floating-ui::before {
+                content: "";
+                position: fixed;
+                inset: 0 0 auto;
+                height: calc(64px + env(safe-area-inset-top, 0px));
+                background: #fafbfc;
+                z-index: 35;
+                pointer-events: none;
+            }
+            #floating-ui > button:not(#to-top) {
+                top: calc(8px + env(safe-area-inset-top, 0px));
+                min-width: 44px;
+                min-height: 44px;
+                border-radius: 14px;
+            }
+            #floating-ui > button:first-child {
+                right: max(12px, env(safe-area-inset-right, 0px));
+                padding: 8px 12px;
+                gap: 6px;
+            }
+            #lang-label {
+                font-size: 12px;
+                letter-spacing: .05em;
+            }
+            #floating-back {
+                left: max(12px, env(safe-area-inset-left, 0px));
+                padding: 10px;
+            }
+            #to-top {
+                right: max(12px, env(safe-area-inset-right, 0px));
+                bottom: calc(12px + env(safe-area-inset-bottom, 0px));
+                padding: 12px;
+            }
+            #toast {
+                top: calc(64px + env(safe-area-inset-top, 0px));
+                width: calc(100% - 24px);
+            }
+            #toast > div {
+                padding: 12px 14px;
+                gap: 10px;
+                border-radius: 16px;
+            }
+            #toast-msg {
+                font-size: 13px;
+            }
+            #app-root .ipa-landing {
+                padding: calc(68px + env(safe-area-inset-top, 0px)) 12px calc(24px + env(safe-area-inset-bottom, 0px));
+            }
+            #app-root .ipa-landing header {
+                flex-direction: row;
+                align-items: center;
+                text-align: left;
+                gap: 12px;
+                margin-bottom: 20px;
+            }
+            #app-root .ipa-landing header > div:first-child {
+                width: 64px;
+                height: 64px;
+                border-radius: 18px;
+            }
+            #app-root .ipa-landing header > div:last-child {
+                min-width: 0;
+            }
+            #app-root .ipa-landing h1 {
+                font-size: clamp(21px, 5.5vw, 26px);
+                line-height: 1.16;
+                margin-bottom: 5px;
+                overflow-wrap: anywhere;
+            }
+            #app-root .ipa-landing header p {
+                font-size: 13px;
+                line-height: 1.5;
+                opacity: 1;
+                color: #526075;
+            }
+            #app-root .ipa-form-list {
+                gap: 10px;
+            }
+            #app-root .ipa-form-choice {
+                padding: 12px;
+                min-height: 76px;
+                border-radius: 16px;
+                gap: 6px;
+                min-width: 0;
+            }
+            #app-root .ipa-form-choice > div:nth-child(2) {
+                gap: 10px;
+                flex: 1 1 auto;
+                min-width: 0;
+            }
+            #app-root .ipa-form-choice > div:nth-child(2) > div:first-child {
+                width: 40px;
+                height: 40px;
+                flex: 0 0 40px;
+                padding: 9px;
+                border-radius: 12px;
+            }
+            #app-root .ipa-form-choice > div:nth-child(2) > div:first-child svg {
+                width: 22px;
+                height: 22px;
+            }
+            #app-root .ipa-form-choice > div:nth-child(2) > div:last-child {
+                min-width: 0;
+            }
+            #app-root .ipa-form-choice span:first-child {
+                font-size: 16px;
+                line-height: 1.33;
+                overflow-wrap: anywhere;
+            }
+            #app-root .ipa-form-choice span:last-child {
+                margin-top: 2px;
+                font-size: 13px;
+                line-height: 1.4;
+                color: #526075;
+                overflow-wrap: anywhere;
+            }
+            #app-root .ipa-form-choice > div:last-child {
+                flex: 0 0 20px;
+                color: #64748b;
+            }
+            #app-root .ipa-form-choice > div:last-child svg {
+                width: 20px;
+                height: 20px;
+            }
+            #app-root .ipa-landing footer {
+                margin-top: 28px;
+                padding: 18px 4px 0;
+            }
+            #app-root .ipa-landing footer p {
+                color: #64748b;
+                margin-bottom: 12px;
+            }
+            #app-root .ipa-landing footer > div {
+                gap: 12px;
+            }
+            #app-root .ipa-form-detail {
+                margin-top: calc(68px + env(safe-area-inset-top, 0px));
+                padding: 0 12px calc(24px + env(safe-area-inset-bottom, 0px));
+                overflow: visible;
+            }
+            #app-root .ipa-form-card {
+                overflow: visible;
+                border-radius: 20px;
+            }
+            #app-root .ipa-form-toolbar {
+                position: sticky;
+                top: calc(64px + env(safe-area-inset-top, 0px));
+                gap: 12px;
+                padding: 14px 12px;
+                border-radius: 20px 20px 0 0;
+                background: #fff;
+                border-bottom: 1px solid #e2e8f0;
+            }
+            #app-root .ipa-form-toolbar h2 {
+                font-size: 19px;
+                line-height: 1.25;
+                overflow-wrap: anywhere;
+            }
+            #app-root .ipa-form-actions {
+                display: grid;
+                grid-template-columns: minmax(0, .9fr) minmax(0, 1.3fr);
+                gap: 8px;
+            }
+            #app-root .ipa-form-actions > * {
+                min-width: 0;
+                min-height: 48px;
+                padding: 9px 8px;
+                gap: 6px;
+                border-radius: 12px;
+                font-size: 13px;
+                line-height: 1.3;
+                text-align: center;
+                box-shadow: none;
+            }
+            #app-root .ipa-form-actions > a {
+                background-color: #15803d;
+            }
+            #app-root .ipa-form-actions svg {
+                width: 17px;
+                height: 17px;
+                flex: 0 0 17px;
+            }
+            #app-root .ipa-form-actions span {
+                min-width: 0;
+                white-space: normal;
+                overflow-wrap: anywhere;
+            }
+            #app-root .ipa-form-body {
+                padding: 10px;
+                min-height: 0;
+                border-radius: 0 0 20px 20px;
+            }
+            #app-root .ipa-form-paper {
+                padding: 12px;
+                border-radius: 14px;
+                min-width: 0;
+            }
+            #app-root .ipa-form-paper pre {
+                font-size: 13.5px;
+                line-height: 1.7;
+                overflow-wrap: anywhere;
+                overflow-x: visible;
+                min-width: 0;
+            }
+            #app-root .ipa-form-hint {
+                margin-top: 16px;
+                padding: 16px;
+                border-radius: 16px;
+            }
+            #app-root button:focus-visible, #app-root a:focus-visible,
+            #floating-ui button:focus-visible {
+                outline: 3px solid #be185d;
+                outline-offset: 2px;
+            }
+            #app-root .fade-in-content {
+                animation-duration: .2s;
+            }
+        }
+        @media (max-width: 639px) and (prefers-reduced-motion: reduce) {
+            body { scroll-behavior: auto; }
+            #app-root .fade-in-content { animation: none; }
+        }
     </style>
 </head>
 <body class="text-slate-900 min-h-[100dvh] flex flex-col items-center">
@@ -887,7 +1115,7 @@ Malay or English letter?`
 
             if (currentPage === 'landing') {
                 root.innerHTML = `
-                    <div class="fade-in-content flex flex-col items-center w-full max-w-4xl px-4 sm:px-6 py-8 sm:py-16 relative overflow-hidden">
+                    <div class="ipa-landing fade-in-content flex flex-col items-center w-full max-w-4xl px-4 sm:px-6 py-8 sm:py-16 relative overflow-hidden">
                         <div class="absolute top-0 left-0 w-64 h-64 bg-pink-100/30 blur-[100px] -z-10 rounded-full pointer-events-none"></div>
                         
                         <header class="flex flex-col sm:flex-row items-center sm:items-start gap-6 sm:gap-10 mb-10 sm:mb-16 w-full relative text-center sm:text-left">
@@ -909,9 +1137,9 @@ Malay or English letter?`
                             </div>
                         </header>
 
-                        <div class="w-full grid gap-4 sm:gap-6">
+                        <div class="ipa-form-list w-full grid gap-4 sm:gap-6">
                             ${Object.keys(templates).map(id => `
-                                <button onclick="navigateTo('${id}')" class="group relative w-full flex items-center justify-between p-5 sm:p-7 bg-white border border-slate-100 rounded-[1.5rem] sm:rounded-[2rem] shadow-sm hover:shadow-xl hover:shadow-pink-100 hover:border-pink-200 active:bg-slate-50 transition-all duration-300 text-left overflow-hidden">
+                                <button onclick="navigateTo('${id}')" class="ipa-form-choice group relative w-full flex items-center justify-between p-5 sm:p-7 bg-white border border-slate-100 rounded-[1.5rem] sm:rounded-[2rem] shadow-sm hover:shadow-xl hover:shadow-pink-100 hover:border-pink-200 active:bg-slate-50 transition-all duration-300 text-left overflow-hidden">
                                     <div class="absolute top-0 right-0 w-32 h-32 bg-pink-50/50 rounded-full blur-3xl -z-10 translate-x-16 -translate-y-16 group-hover:scale-150 transition-transform duration-700 pointer-events-none"></div>
                                     <div class="flex items-center gap-4 sm:gap-6">
                                         <div class="p-3 sm:p-4 bg-gradient-to-br from-pink-400 to-rose-400 rounded-2xl sm:rounded-[1.25rem] text-white shadow-lg shadow-pink-200/50 transform transition-transform group-hover:rotate-6">
@@ -958,15 +1186,15 @@ Malay or English letter?`
             } else {
                 const template = templates[currentPage];
                 root.innerHTML = `
-                    <div class="fade-in-content w-full max-w-5xl px-4 py-8 sm:py-12 relative overflow-hidden mt-16 sm:mt-20">
-                        <div class="bg-white rounded-[2rem] sm:rounded-[3rem] border border-slate-100 shadow-2xl shadow-slate-200/50 overflow-hidden flex flex-col">
-                            <div class="p-6 sm:p-10 border-b border-slate-50 flex flex-col sm:flex-row sm:items-center justify-between gap-6 bg-white/80 backdrop-blur-xl sticky top-0 z-20">
+                    <div class="ipa-form-detail fade-in-content w-full max-w-5xl px-4 py-8 sm:py-12 relative overflow-hidden mt-16 sm:mt-20">
+                        <div class="ipa-form-card bg-white rounded-[2rem] sm:rounded-[3rem] border border-slate-100 shadow-2xl shadow-slate-200/50 overflow-hidden flex flex-col">
+                            <div class="ipa-form-toolbar p-6 sm:p-10 border-b border-slate-50 flex flex-col sm:flex-row sm:items-center justify-between gap-6 bg-white/80 backdrop-blur-xl sticky top-0 z-20">
                                 <div class="flex flex-col gap-1 text-left">
                                     <h2 class="text-xl sm:text-3xl font-black text-slate-800 leading-tight">
                                         ${template.title[currentLang]}
                                     </h2>
                                 </div>
-                                <div class="flex flex-wrap gap-3">
+                                <div class="ipa-form-actions flex flex-wrap gap-3">
                                     <button onclick="copyText(templates['${currentPage}'].text['${currentLang}'])" class="group flex items-center justify-center gap-3 bg-slate-900 text-white px-6 py-4 rounded-2xl hover:bg-pink-600 active:scale-95 transition-all shadow-xl shadow-slate-200">
                                         <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="group-hover:-rotate-12 transition-transform"><rect width="14" height="14" x="8" y="8" rx="2" ry="2"/><path d="M4 16c-1.1 0-2-.9-2-2V4c0-1.1.9-2 2-2h10c1.1 0 2 .9 2 2"/></svg>
                                         <span class="font-bold sm:text-lg">${content[currentLang].copyBtn}</span>
@@ -978,8 +1206,8 @@ Malay or English letter?`
                                 </div>
                             </div>
                             
-                            <div class="p-4 sm:p-10 bg-slate-50 flex-grow min-h-[500px]">
-                                <div class="bg-white p-6 sm:p-14 rounded-3xl border border-slate-200 shadow-sm relative overflow-hidden">
+                            <div class="ipa-form-body p-4 sm:p-10 bg-slate-50 flex-grow min-h-[500px]">
+                                <div class="ipa-form-paper bg-white p-6 sm:p-14 rounded-3xl border border-slate-200 shadow-sm relative overflow-hidden">
                                     <div class="absolute inset-0 opacity-[0.03] pointer-events-none" style="background-image: radial-gradient(#000 0.5px, transparent 0.5px); background-size: 24px 24px;"></div>
                                     <pre class="relative text-left whitespace-pre-wrap break-words font-mono text-xs sm:text-base text-slate-700 leading-[1.8] sm:leading-[2] overflow-x-auto max-w-full selection:bg-pink-100 selection:text-pink-600">
 ${template.text[currentLang]}
@@ -988,7 +1216,7 @@ ${template.text[currentLang]}
                             </div>
                         </div>
 
-                        <div class="mt-8 p-6 sm:p-10 bg-slate-900 rounded-[2rem] text-slate-300 text-center shadow-xl shadow-slate-200">
+                        <div class="ipa-form-hint mt-8 p-6 sm:p-10 bg-slate-900 rounded-[2rem] text-slate-300 text-center shadow-xl shadow-slate-200">
                             <p class="text-sm sm:text-lg font-medium leading-relaxed">
                                 ${content[currentLang].hint}
                             </p>
