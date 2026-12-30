@@ -753,6 +753,22 @@
  .ipa-flow-shell .ipa-fill-panel textarea { overflow-y:hidden; resize:none; box-sizing:border-box; }
  .ipa-flow-shell textarea[data-bullet-keys] { min-height:68px; }
 @media(max-width:639px){.ipa-flow-shell .ipa-fill-field select { font-size:15px; }.ipa-flow-shell .ipa-fill-field select:focus { font-size:16px; }}
+
+ .ipa-phone-fields { grid-column:1/-1; display:flex; flex-direction:column; gap:5px; min-width:0; }
+ .ipa-phone-extra { display:grid; grid-template-columns:minmax(0,1fr) 44px; gap:6px; align-items:end; min-width:0; }
+ .ipa-phone-extra .ipa-fill-field { min-width:0; }
+ .ipa-flow-shell .ipa-add-phone { min-height:44px; font-size:13px; padding:4px 2px; margin:0; color:#a13a58; }
+
+ .ipa-wa-fallback { background:#fff6f8; border:1px solid #e9d3dc; border-radius:10px; padding:10px; margin:8px 0; font-size:12px; line-height:1.45; color:#6b4755; }
+ .ipa-wa-fallback p { margin:0 0 8px; }
+ .ipa-wa-fallback .ipa-flow-actions { margin:0; }
+
+ body.ipa-dedicated-flow #floating-ui { display:contents; }
+ body.ipa-dedicated-flow #floating-ui > button:not(#to-top) { display:none!important; }
+ #to-top[hidden] { display:none!important; }
+ body.ipa-dedicated-flow #to-top:not([hidden]) { width:44px; height:44px; padding:0; display:grid; place-items:center; color:#49152a; background:rgba(158,57,87,.55); border:1px solid rgba(158,57,87,.35); border-radius:12px; box-shadow:0 3px 12px #28161f18; right:max(12px,env(safe-area-inset-right)); bottom:calc(12px + env(safe-area-inset-bottom)); }
+ body.ipa-dedicated-flow #to-top:not([hidden]):hover,body.ipa-dedicated-flow #to-top:not([hidden]):focus-visible { background:#9e3957; color:white; outline:2px solid #e5b4c5; outline-offset:2px; }
+ body.ipa-dedicated-flow #to-top svg { width:19px; height:19px; }
 </style>
 </head>
 <body class="text-slate-900 min-h-[100dvh] flex flex-col items-center">
@@ -786,7 +802,7 @@
         </button>
 
         <!-- Butang Kembali Ke Atas -->
-        <button id="to-top" onclick="window.scrollTo({top: 0, behavior: 'smooth'})" class="fixed bottom-6 right-6 z-40 bg-slate-900 text-white p-4 rounded-2xl shadow-2xl opacity-0 translate-y-10 pointer-events-none transition-all duration-500 hover:bg-pink-600 active:scale-90">
+        <button id="to-top" aria-label="Kembali ke atas" title="Kembali ke atas" hidden onclick="window.scrollTo({top:0,behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth'})" class="fixed bottom-6 right-6 z-40 bg-slate-900 text-white p-4 rounded-2xl shadow-2xl opacity-0 translate-y-10 pointer-events-none transition-all duration-500 hover:bg-pink-600 active:scale-90">
             <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" class="rotate-90"><path d="m15 18-6-6 6-6"/></svg>
         </button>
     </div>
@@ -1885,7 +1901,7 @@ Malay or English letter?`
     };
     function draftFor(page,lang){
         const key=page+'-'+lang;
-        if(!formDrafts[key])formDrafts[key]={values:Object.create(null),extraWork:0,extraEducation:0,eduCount:1,workCount:1,languageCount:0,removedEdu:[],removedWork:[]};
+        if(!formDrafts[key])formDrafts[key]={values:Object.create(null),extraWork:0,extraEducation:0,eduCount:1,workCount:1,languageCount:0,removedEdu:[],removedWork:[],phoneExtras:Object.create(null)};
         return formDrafts[key];
     }
     function safeText(value){
@@ -1995,8 +2011,12 @@ Malay or English letter?`
         }
         return {text:all.join('\n'),tokens};
     }
+    function cleanCopyText(model,values,lang,page){
+        const projected=cleanReviewProjection(model,values,lang,page);
+        return projected.text.replace(/\uE000([\w-]+)\uE001/g,(match,key)=>Object.prototype.hasOwnProperty.call(projected.tokens,key)?projected.tokens[key]:match);
+    }
     function formatCompletedPreview(model,draft){
-        const projected=cleanReviewProjection(model,draft.values,currentLang,currentPage);
+        const projected=cleanReviewProjection(model,combinedPhoneValues(draft),currentLang,currentPage);
         formattedPreview(document.getElementById('ipa-completed-preview'),projected.text,projected.tokens);
     }
     function groupedFields(model){
@@ -2147,6 +2167,33 @@ function removeLanguage(index){
  },true);
 }
 function addLanguage(){const draft=draftFor(currentPage,currentLang);draft.languageCount++;render();const last=[...document.querySelectorAll('.ipa-extra-language')].at(-1);if(last){const g=last.closest('details');if(g){g.open=true;last.scrollIntoView({block:'start'});}}}
+function combinedPhoneValues(draft){
+ const result=Object.assign(Object.create(null),draft.values);
+ for(const [key,extras] of Object.entries(draft.phoneExtras||{})){
+  const numbers=[draft.values[key]||'',...extras].map(v=>String(v).trim()).filter(Boolean);
+  if(numbers.length)result[key]=numbers.join(' / ');else delete result[key];
+ }
+ return result;
+}
+function phoneExtraMarkup(key){
+ const draft=draftFor(currentPage,currentLang),en=currentLang==='en',numbers=draft.phoneExtras[key]||[];
+ return numbers.map((_,i)=>{
+  const label=(en?'Phone number ':'Nombor telefon ')+(i+2);
+  return '<div class="ipa-phone-extra"><label class="ipa-fill-field"><span>'+safeText(label)+'</span><input type="text" inputmode="tel" autocomplete="off" data-phone-key="'+key+'" data-phone-index="'+i+'" placeholder="'+(en?'E.g. +65 00000000':'Cth: +65 00000000')+'"></label>'+removeButton('removePhoneExtra(\''+key+'\','+i+')',(en?'Remove ':'Buang ')+label)+'</div>';
+ }).join('')+'<button type="button" class="ipa-add-record ipa-add-phone" onclick="addPhoneExtra(\''+key+'\')"><span aria-hidden="true">⊕</span> '+(en?'Add phone number':'Tambah nombor telefon')+'</button>';
+}
+function addPhoneExtra(key){
+ const draft=draftFor(currentPage,currentLang),extras=draft.phoneExtras[key]||(draft.phoneExtras[key]=[]);
+ extras.push('');render();
+ const last=[...document.querySelectorAll('[data-phone-key="'+key+'"]')].at(-1);
+ if(last){last.scrollIntoView({block:'nearest',behavior:'auto'});last.focus({preventScroll:true});}
+}
+function removePhoneExtra(key,index){
+ const draft=draftFor(currentPage,currentLang),extras=draft.phoneExtras[key];
+ if(!extras||index<0||index>=extras.length)return;
+ const en=currentLang==='en';
+ openConfirmDialog(en?'Remove phone number?':'Buang nombor telefon?',en?'Only this number will be removed. Other entries will stay.':'Hanya nombor ini akan dibuang. Isian lain kekal.',en?'Remove':'Buang',()=>{extras.splice(index,1);render();});
+}
 function fieldMarkup(f){
         const id='ipa-fill-'+f.key;
         const optional=f.label.match(/\s*\((?:Pilihan\s*-\s*Tak wajib|Optional\s*-\s*Not mandatory|Pilihan\/tak wajib|optional)\)\s*$/i);
@@ -2162,7 +2209,8 @@ function fieldMarkup(f){
         const mode=f.kind==='text'&&/(?:Tahun|Year)\s*(?:Tamat|Bermula|Dijangka Tamat|of Completion|of Entry|Expected)/i.test(label)?'numeric':f.kind;
         const control=f.mode==='score'?'<select'+attrs+'><option value="">'+(currentLang==='bm'?'Pilih tahap':'Choose level')+'</option>'+(currentLang==='bm'?['Tiada','Asas','Baik','Fasih']:['None','Basic','Good','Fluent']).map(v=>'<option value="'+safeText(v)+'">'+safeText(v)+'</option>').join('')+'</select>':f.kind==='long' ? '<textarea'+attrs+' rows="2"></textarea>' : '<input'+attrs+' type="text" '+(mode!=='text'?'inputmode="'+mode+'"':'')+'>';
         const full=f.kind==='long'||/^(?:Nama Penuh|Full Name|Nombor Telefon|Phone Number)$/i.test(label);
-        return '<label class="ipa-fill-field'+(full?' ipa-fill-field-wide':'')+(f.mode==='score'?' ipa-language-score':'')+'" for="'+id+'"><span>'+safeText(label)+(optional?' <span class="ipa-optional-badge" title="'+safeText(optional[0].trim())+'">'+(currentLang==='bm'?'PILIHAN':'OPTIONAL')+'</span>':'')+'</span>'+control+'</label>';
+        const markup='<label class="ipa-fill-field'+(full?' ipa-fill-field-wide':'')+(f.mode==='score'?' ipa-language-score':'')+'" for="'+id+'"><span>'+safeText(label)+(optional?' <span class="ipa-optional-badge" title="'+safeText(optional[0].trim())+'">'+(currentLang==='bm'?'PILIHAN':'OPTIONAL')+'</span>':'')+'</span>'+control+'</label>';
+        return /^(?:Nombor Telefon|Phone Number)$/i.test(label)?'<div class="ipa-phone-fields">'+markup+phoneExtraMarkup(f.key)+'</div>':markup;
     }
     function itemMarkup(item){
         if(item.type==='space')return '';
@@ -2179,8 +2227,8 @@ function fieldMarkup(f){
         const ui=fillUI[currentLang], en=currentLang==='en';
         const locked=model.items.filter(item=>item.type==='locked').map(item=>item.line).join('\n');
         return '<div class="ipa-fill-panel"><div class="ipa-fill-fields">'+groupedFields(model)+'</div>'+
-          '<section class="ipa-fill-end"><div class="ipa-flow-actions"><button type="button" class="ipa-flow-primary" onclick="copyCompletedForm()"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect width="13" height="13" x="8" y="8" rx="2"/><path d="M16 8V5a2 2 0 0 0-2-2H5a2 2 0 0 0-2 2v9a2 2 0 0 0 2 2h3"/></svg>'+(en?'Copy Form':'Copy Borang')+'</button><a class="ipa-flow-secondary ipa-whatsapp" href="'+WHATSAPP_URL+'" target="_blank" rel="noopener noreferrer"><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20.6 11.7A8.6 8.6 0 0 1 8 19.3L3.5 20.5l1.2-4.4A8.6 8.6 0 1 1 20.6 11.7Z"/><path d="M8 7.8c.3-.5.7-.5 1-.3l1.2 2.3c.2.3-.1.8-.7 1.3.7 1.4 1.6 2.3 3 3 .5-.6 1-.9 1.3-.7l2.3 1.2c.4.2.1 1.5-.4 1.8-1.1.7-3.6-.4-5.5-2.2C8.2 12.2 7 9.2 8 7.8Z"/></svg>WhatsApp</a></div>'+
-          '<p class="ipa-review-message">'+(en?'Copy and paste the completed form into WhatsApp.':'Salin dan tampal borang diisi ke WhatsApp.')+'</p><details class="ipa-review-details"><summary><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 12s4-7 10-7 10 7 10 7-4 7-10 7S2 12 2 12Z"/><circle cx="12" cy="12" r="3"/></svg><span>'+(en?'Preview completed form':'Pratonton Borang Diisi')+'</span><svg class="ipa-preview-chevron" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></summary><p class="ipa-review-message">'+(en?'Cleaned preview. Copy Form retains the full template and terms.':'Pratonton ringkas. Copy Borang mengekalkan templat penuh dan terma.')+'</p><pre id="ipa-completed-preview" class="ipa-preview-text ipa-flow-preview"></pre></details><button type="button" class="ipa-flow-reset" onclick="clearFormEntries()">'+ui.reset+'</button></section>'+
+          '<section class="ipa-fill-end"><div class="ipa-flow-actions"><button type="button" class="ipa-flow-primary" onclick="copyCompletedForm()"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect width="13" height="13" x="8" y="8" rx="2"/><path d="M16 8V5a2 2 0 0 0-2-2H5a2 2 0 0 0-2 2v9a2 2 0 0 0 2 2h3"/></svg>'+(en?'Copy Form':'Copy Borang')+'</button><a class="ipa-flow-secondary ipa-whatsapp" href="'+WHATSAPP_URL+'" target="_blank" rel="noopener noreferrer" onclick="prepareFilledWhatsApp(event)"><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20.6 11.7A8.6 8.6 0 0 1 8 19.3L3.5 20.5l1.2-4.4A8.6 8.6 0 1 1 20.6 11.7Z"/><path d="M8 7.8c.3-.5.7-.5 1-.3l1.2 2.3c.2.3-.1.8-.7 1.3.7 1.4 1.6 2.3 3 3 .5-.6 1-.9 1.3-.7l2.3 1.2c.4.2.1 1.5-.4 1.8-1.1.7-3.6-.4-5.5-2.2C8.2 12.2 7 9.2 8 7.8Z"/></svg>WhatsApp</a></div>'+
+          '<p class="ipa-review-message">'+(en?'WhatsApp opens with the completed message. If it does not, copy the form and paste it in WhatsApp.':'WhatsApp dibuka dengan mesej borang diisi. Jika tidak, salin dan tampal borang di WhatsApp.')+'</p><div class="ipa-wa-fallback" hidden role="status"><p>'+(en?'The form is too long for a reliable WhatsApp link. Copy the form, then open WhatsApp and paste it.':'Borang terlalu panjang untuk pautan WhatsApp yang stabil. Salin borang, kemudian buka WhatsApp dan tampal.')+'</p><div class="ipa-flow-actions"><button type="button" class="ipa-flow-primary" onclick="copyCompletedForm()">'+(en?'Copy Form':'Copy Borang')+'</button><a href="'+WHATSAPP_URL+'" class="ipa-flow-secondary ipa-whatsapp" target="_blank" rel="noopener noreferrer">'+(en?'Open WhatsApp':'Buka WhatsApp')+'</a></div></div><details class="ipa-review-details"><summary><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 12s4-7 10-7 10 7 10 7-4 7-10 7S2 12 2 12Z"/><circle cx="12" cy="12" r="3"/></svg><span>'+(en?'Preview completed form':'Pratonton Borang Diisi')+'</span><svg class="ipa-preview-chevron" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></summary><pre id="ipa-completed-preview" class="ipa-preview-text ipa-flow-preview"></pre></details><button type="button" class="ipa-flow-reset" onclick="clearFormEntries()">'+ui.reset+'</button></section>'+
           '<details class="ipa-guidance"><summary>'+(en?'Guide, privacy and terms':'Panduan, privasi & terma')+'</summary><div class="ipa-guidance-body"><h3>'+(en?'Privacy':'Privasi')+'</h3><p class="ipa-fill-privacy">'+safeText(ui.memory)+'</p>'+
           (locked?'<h3>'+safeText(ui.locked)+'</h3><pre class="ipa-preview-text">'+safeText(locked)+'</pre>':'')+'</div></details></div>';
     }
@@ -2206,6 +2254,21 @@ function fieldMarkup(f){
                 if(control.tagName==='TEXTAREA')resizeListInput(control);
                 formatCompletedPreview(model,draft);
                 updateFillProgress(panel,model,draft);
+            });
+        });
+        panel.querySelectorAll('[data-phone-key]').forEach(control=>{
+            const key=control.dataset.phoneKey,index=Number(control.dataset.phoneIndex);
+            control.value=draft.phoneExtras[key]?.[index]||'';
+            control.addEventListener('input',()=>{draft.phoneExtras[key][index]=control.value;formatCompletedPreview(model,draft);});
+        });
+        panel.querySelectorAll('input[inputmode="tel"]').forEach(control=>{
+            control.addEventListener('paste',event=>{
+                const pasted=event.clipboardData?.getData('text/plain')||'';
+                if(!/[\r\n]/.test(pasted))return;
+                event.preventDefault();
+                const normalized=pasted.split(/\r?\n/).map(v=>v.trim()).filter(Boolean).join(' / ');
+                control.setRangeText(normalized,control.selectionStart??control.value.length,control.selectionEnd??control.value.length,'end');
+                control.dispatchEvent(new Event('input',{bubbles:true}));
             });
         });
         panel.querySelectorAll('[data-bullet-keys]').forEach(control=>{
@@ -2253,10 +2316,10 @@ function fieldMarkup(f){
         }
     }
     function clearFormEntries(){
-        const draft=draftFor(currentPage,currentLang),hasValues=Object.values(draft.values).some(Boolean);
-        if(!hasValues&&draft.eduCount===1&&draft.workCount===1&&!draft.languageCount&&!draft.removedEdu.length&&!draft.removedWork.length)return;
+        const draft=draftFor(currentPage,currentLang),hasValues=Object.values(draft.values).some(Boolean)||Object.values(draft.phoneExtras||{}).some(v=>v.some(Boolean));
+        if(!hasValues&&draft.eduCount===1&&draft.workCount===1&&!draft.languageCount&&!draft.removedEdu.length&&!draft.removedWork.length&&!Object.values(draft.phoneExtras||{}).some(v=>v.length))return;
         const reset=()=>{
-            draft.values=Object.create(null);
+            draft.values=Object.create(null);draft.phoneExtras=Object.create(null);
             draft.extraWork=0;draft.extraEducation=0;draft.eduCount=1;draft.workCount=1;draft.languageCount=0;draft.removedEdu=[];draft.removedWork=[];draft.flowIndex=0;draft.flowReview=false;
             render();window.scrollTo({top:0,behavior:'auto'});
         };
@@ -2274,22 +2337,47 @@ function fieldMarkup(f){
     function flowBack(){navigateTo('landing');}
     function reviewFilledForm(){const preview=document.querySelector('.ipa-review-details');if(preview){preview.open=true;preview.scrollIntoView({block:'start'});}}
 
+    function filledWhatsAppLink(model,values,lang,page){
+        const message=cleanCopyText(model,values,lang,page);
+        const url=WHATSAPP_URL+'?text='+encodeURIComponent(message);
+        return {message,url,tooLong:url.length>1900};
+    }
+    function prepareFilledWhatsApp(event){
+        const draft=draftFor(currentPage,currentLang),model=buildFillModel(currentPage,currentLang,draft);
+        const link=filledWhatsAppLink(model,combinedPhoneValues(draft),currentLang,currentPage);
+        const fallback=document.querySelector('.ipa-wa-fallback');
+        if(link.tooLong){
+            event.preventDefault();
+            if(fallback){fallback.hidden=false;fallback.scrollIntoView({block:'nearest'});}
+            return;
+        }
+        if(fallback)fallback.hidden=true;
+        event.currentTarget.href=link.url;
+        // The customer still decides whether to send in WhatsApp.
+        const anchor=event.currentTarget;setTimeout(()=>{if(anchor.isConnected)anchor.href=WHATSAPP_URL;},1000);
+    }
     function copyCompletedForm(){
         const draft=draftFor(currentPage,currentLang);
-        const text=completedText(buildFillModel(currentPage,currentLang,draft),draft.values);
+        const text=cleanCopyText(buildFillModel(currentPage,currentLang,draft),combinedPhoneValues(draft),currentLang,currentPage);
         copyText(text,fillUI[currentLang].copied);
     }
 
-        window.addEventListener('scroll', () => {
-            const toTopBtn = document.getElementById('to-top');
-            if (window.scrollY > 400) {
-                toTopBtn.classList.remove('opacity-0', 'translate-y-10', 'pointer-events-none');
-                toTopBtn.classList.add('opacity-100', 'translate-y-0', 'pointer-events-auto');
-            } else {
-                toTopBtn.classList.add('opacity-0', 'translate-y-10', 'pointer-events-none');
-                toTopBtn.classList.remove('opacity-100', 'translate-y-0', 'pointer-events-auto');
-            }
-        });
+        function updateBackToTop(){
+            const btn=document.getElementById('to-top');if(!btn)return;
+            const editing=document.activeElement?.matches('input,textarea,select,[contenteditable="true"]');
+            const modal=!!document.querySelector('dialog[open]');
+            const controls=document.querySelector('.ipa-fill-end .ipa-flow-actions');
+            const rect=controls?.getBoundingClientRect();
+            const actionOverlap=rect&&rect.top<innerHeight-8&&rect.bottom>innerHeight-66;
+            const show=window.scrollY>400&&!editing&&!modal&&!actionOverlap;
+            btn.hidden=!show;btn.disabled=!show;btn.setAttribute('aria-label',currentLang==='bm'?'Kembali ke atas':'Back to top');btn.title=btn.getAttribute('aria-label');
+            btn.classList.toggle('opacity-0',!show);btn.classList.toggle('translate-y-10',!show);btn.classList.toggle('pointer-events-none',!show);
+            btn.classList.toggle('opacity-100',show);btn.classList.toggle('translate-y-0',show);btn.classList.toggle('pointer-events-auto',show);
+        }
+        window.addEventListener('scroll',updateBackToTop,{passive:true});
+        window.addEventListener('resize',updateBackToTop);
+        document.addEventListener('focusin',updateBackToTop);
+        document.addEventListener('focusout',()=>requestAnimationFrame(updateBackToTop));
 
         function showToast(title, msg) {
             const toast = document.getElementById('toast');
@@ -2338,6 +2426,7 @@ function fieldMarkup(f){
             const root = document.getElementById('app-root');
             document.getElementById('lang-label').innerText = currentLang === 'bm' ? 'English' : 'B. Melayu';
             document.body.classList.toggle('ipa-dedicated-flow', currentPage !== 'landing');
+            requestAnimationFrame(updateBackToTop);
 
             if (currentPage === 'landing') {
                 root.innerHTML = `
