@@ -709,6 +709,50 @@
    .ipa-flow-shell .ipa-record-head { margin-bottom:3px; }
    .ipa-flow-shell .ipa-repeat-record { padding-bottom:10px; }
  }
+
+ .ipa-mode-explained button { display:flex; flex-direction:column; gap:2px; align-items:center; justify-content:center; padding:7px 5px; min-height:65px; line-height:1.3; }
+ .ipa-mode-explained button strong { font-size:13px; font-weight:650; }
+ .ipa-mode-explained button small { display:block; font-size:11px; font-weight:400; line-height:1.35; color:#67717e; }
+ .ipa-mode-explained button[aria-pressed=true] small { color:#79495b; }
+ .ipa-mode-explained button:last-child:not([disabled]):not([aria-pressed=true]) { box-shadow:inset 0 0 0 1px #e7c7d2; color:#91324f; }
+ @media(max-width:359px){.ipa-mode-explained button strong {font-size:12px;}.ipa-mode-explained button small {font-size:10.5px;}}
+
+ @media(max-width:639px){
+  .ipa-flow-shell .ipa-language-score { grid-template-columns:minmax(0,1fr) minmax(150px,49%); }
+  .ipa-flow-shell .ipa-language-score select { min-width:0; padding-right:8px; }
+ }
+ @media(max-width:359px){
+  .ipa-flow-shell .ipa-language-score { grid-template-columns:minmax(0,1fr); gap:4px; }
+ }
+
+ .ipa-confirm-dialog { width:min(380px,calc(100% - 32px)); max-width:100%; padding:0; border:1px solid #eadce2; border-radius:17px; box-shadow:0 16px 48px #28161f35; color:#27232a; font-family:'Poppins',system-ui,sans-serif; }
+ .ipa-confirm-dialog::backdrop { background:rgba(32,23,30,.42); }
+ .ipa-confirm-inner { padding:19px; }
+ .ipa-confirm-symbol { width:40px; height:40px; display:grid; place-items:center; background:#fbe7ef; border-radius:12px; color:#a13a58; margin-bottom:10px; }
+ .ipa-confirm-dialog h2 { font-size:17px; font-weight:650; margin:0 0 6px; }
+ .ipa-confirm-dialog p { font-size:13px; line-height:1.5; color:#665b63; margin:0 0 16px; }
+ .ipa-confirm-actions { display:grid; grid-template-columns:minmax(0,1fr) minmax(0,1fr); gap:8px; }
+ .ipa-confirm-actions button { min-height:44px; padding:8px 10px; border-radius:9px; font-size:13px; font-weight:650; }
+ .ipa-confirm-cancel { color:#514954; background:#fff; border:1px solid #d9dce2; }
+ .ipa-confirm-delete { color:white; background:#9e3957; border:1px solid #9e3957; }
+ .ipa-confirm-actions button:focus-visible { outline:2px solid #a13a58; outline-offset:2px; }
+ @media(max-width:639px){.ipa-confirm-dialog { width:calc(100% - 24px); margin:auto auto max(12px,env(safe-area-inset-bottom)); }.ipa-confirm-inner { padding:16px; }}
+
+ body.ipa-dedicated-flow { -webkit-text-size-adjust:100%; text-size-adjust:100%; }
+ @media(max-width:639px){
+  .ipa-flow-shell .ipa-fill-field { gap:2px; }
+  .ipa-flow-shell .ipa-fill-section-body,.ipa-flow-shell .ipa-record-grid { gap:6px; }
+  .ipa-flow-shell .ipa-fill-field input:not([type=hidden]),.ipa-flow-shell .ipa-fill-field textarea,.ipa-flow-shell .ipa-fill-field select { font-size:16px; font-weight:400; line-height:1.25; padding:5px 7px; min-height:44px; }
+  .ipa-flow-shell .ipa-fill-field input::placeholder,.ipa-flow-shell .ipa-fill-field textarea::placeholder { font-size:15px; font-weight:400; line-height:1.25; }
+  .ipa-flow-shell .ipa-fill-field textarea { min-height:48px; }
+  .ipa-flow-shell .ipa-fill-field textarea[data-bullet-keys] { min-height:68px; }
+  .ipa-flow-shell .ipa-fill-section-body { padding:7px 0 9px; }
+  .ipa-flow-shell .ipa-language-score { gap:5px; }
+ }
+
+ .ipa-flow-shell .ipa-fill-panel textarea { overflow-y:hidden; resize:none; box-sizing:border-box; }
+ .ipa-flow-shell textarea[data-bullet-keys] { min-height:68px; }
+@media(max-width:639px){.ipa-flow-shell .ipa-fill-field select { font-size:15px; }.ipa-flow-shell .ipa-fill-field select:focus { font-size:16px; }}
 </style>
 </head>
 <body class="text-slate-900 min-h-[100dvh] flex flex-col items-center">
@@ -1339,7 +1383,192 @@ Contoh pengiraan masa siap:
 🔒 *5. Privasi & Layanan*
 • Maklumat anda adalah sulit
 • Kami berhak batalkan tempahan jika pelanggan guna bahasa kasar / ugutan / tidak profesional`,
-                    en: `... existing code ...`
+                    en: `✅ *DOUBLE CHECK INFORMATION BEFORE SENDING*
+
+🚨*Ensure all information is COMPLETE & ACCURATE*
+Changes/Additions after the resume is ready will incur Additional Charges
+
+📌 *Terms & conditions are listed below. Please read before making payment*
+
+
+*INTERNSHIP RESUME FORM*
+
+🔹 *1. YOUR INFORMATION*
+
+• Full Name:
+• Phone Number:
+• Email:
+• Current City & State:
+• Field of Study:
+> 💡 *Example: Computer Science*
+
+
+🎓 *2. EDUCATIONAL BACKGROUND*
+
+*Degree Obtained*
+Program Name / Field:
+• University / Institution Name:
+• Year Started:
+• Expected Year of Completion:
+• CGPA _(only if 3.00 or above)_:
+
+*Previous Diploma / Certificate*
+Program Name / Field:
+• Institution Name:
+• Year Started:
+• Year of Completion:
+• Result _(only if 3.00 or above)_:
+
+
+💼 *3. WORK EXPERIENCE* _(if any)_
+
+*Work Experience 1*
+• Company Name:
+• Location:
+• Position:
+• Start (Month & Year):
+• End (Month & Year):
+• Daily Tasks *(Mandatory – Minimum 3 tasks)*:
+  -
+  -
+> 💡 *Example tasks:*
+  - Organize files & update data
+  - Prepare daily reports
+  - Assist with office administration
+
+*Work Experience 2*
+• Company Name:
+• Location:
+• Position:
+• Start (Month & Year):
+• End (Month & Year):
+• Daily Tasks:
+  -
+  -
+> 💡 *Example tasks:*
+  - Serve customers
+  - Record sales
+  - Count stock
+
+_(Continue with work 3 and onwards if any)_
+
+
+🧪 *4. ACADEMIC PROJECTS*
+
+*Project 1*
+Project Title:
+Role, Description & Project Outcomes:
+  -
+> 💡 *Example:*
+  - Social Media Campaign Project – “KopiKita” Café
+  - Role: Team Lead (plan content strategy)
+  - Tasks: IG & TikTok content (Canva & Photoshop)
+  - Results: Followers increased by 40%, 25% engagement (1 month)
+
+
+🛠️ *5. SKILLS*
+• *Technical Skills:*
+  -
+  -
+> 💡 *Example:*
+  - Microsoft Office, AutoCAD, Python, SQL
+
+• *Soft Skills:*
+  -
+  -
+> 💡 *Example:*
+  - Communication, Leadership
+
+• *Language Skills*
+_Rate from 1 (weak) to 10 (expert)_
+
+Malay:
+  - Speaking: /10
+  - Writing: /10
+
+English:
+  - Speaking: /10
+  - Writing: /10
+
+Other Language ______:
+  - Speaking: /10
+  - Writing: /10
+
+
+🏅 *6. ACHIEVEMENTS / AWARDS* _(if any)_
+  -
+  -
+> 💡 *Example:*
+  - Dean's List Award (2022)
+
+📚 *7. CERTIFICATES / RELATED COURSES* _(if any)_
+  -
+  -
+> 💡 *Example:*
+  - UBS Accounting Course (2020)
+  - Google Data Analytics Certificate (2023)
+
+
+🌍 *8. EXTERNAL / CO-CURRICULAR INVOLVEMENT & ACHIEVEMENTS*
+  -
+  -
+> 💡 *Example:*
+  - Robotics Club President (2022)
+  - Flood Relief Program Volunteer (2023)
+
+
+📞 *9. REFERENCES* _(Optional)_
+_Individuals who can verify your work experience / projects_
+
+• Name:
+• Position:
+• Company / Institution:
+• Phone No.:
+• Email:
+
+
+______            ______            ______            ______
+
+
+⚠️ *TERMS & CONDITIONS (MUST READ)*
+
+⏳ *1. Resume Completion Time*
+The resume will be prepared according to the package you choose. Completion time is calculated *after complete information & full payment are received.*
+
+Examples of completion time:
+
+* 🐢 Non Urgent - 3 Days
+  Order *Monday, 10 AM* → Ready *Thursday, 10 AM*
+
+* 🐇 Semi Urgent - 2 Days
+  Order *Monday, 10 AM* → Ready *Wednesday, 10 AM*
+
+* 🚗 Urgent - 24 Hours
+  Order *Monday, 10 AM* → Ready *Tuesday, 10 AM*
+
+* 🚀 Super Urgent - 2 Hours
+  Order *Monday, 10 AM* → Ready *12 noon (same day)*
+
+📌 _Orders after 9 PM are calculated from the next morning_
+📌 _Changing a package = the new completion time follows the payment time of the new package_
+
+✅ *2. Accurate Information*
+• We only use information in this form
+• Please check carefully before sending
+
+✏️ *3. Revisions*
+• 1 minor revision = Free
+• Major revisions / adding new information = Additional charges
+• Changing the template after completion = RM10 charge
+
+💰 *4. Payment & Refund*
+• All payments are final
+• No refunds unless the request cannot be fulfilled at all
+• Payment for an order means the customer agrees to and understands all the terms
+
+🔒 *5. Privacy & Conduct*
+• Your information is confidential
+• We reserve the right to cancel orders if customers use abusive language / threats / unprofessional conduct`
                 }
             },
             general: {
@@ -1525,7 +1754,7 @@ Malay or English letter?`
                 type='field';
                 fields.push(modelField(key+'-lang',fillLabel(trimmed.split(':')[0]),'underscore'));
                 fields.push(modelField(key+'-score',(lang==='bm'?'Nilai':'Rating')+' /10','score','numeric'));
-            }else if(/^Bahasa ______:$/.test(trimmed)){
+            }else if(/^(?:Bahasa|Other Language) ______:$/.test(trimmed)){
                 type='field';
                 fields.push(modelField(key+'-lang',lang==='bm'?'Bahasa Lain':'Other Language','underscore'));
             }else if(/\/10$/.test(trimmed)){
@@ -1540,16 +1769,16 @@ Malay or English letter?`
             }else if((page==='resign' && /^\*(?:Sebab Pemberhentian|Reason for Resignation).+:\*$/.test(trimmed))||
                      /^(?:•\s+|[*]\s+).+:$/.test(trimmed)||
                      (/^[^*•>_⚠️].+:$/.test(trimmed)
-                         && !/^(?:Maklumat Penghantar \(anda\)|Maklumat Penerima|Sender Information \(You\)|Recipient Information|Bahasa Melayu|Bahasa Inggeris):$/.test(trimmed))) {
+                         && !/^(?:Maklumat Penghantar \(anda\)|Maklumat Penerima|Sender Information \(You\)|Recipient Information|Bahasa Melayu|Bahasa Inggeris|Malay|English):$/.test(trimmed))) {
                 type='field';
                 const label=fillLabel(trimmed);
-                if(isResume&&/^(?:Tugasan Harian|Daily Tasks|Peranan, Penerangan & Hasil Projek)/i.test(label)){
+                if(isResume&&/^(?:Tugasan Harian|Daily Tasks|Peranan, Penerangan & Hasil Projek|Role, Description & Project Outcomes)/i.test(label)){
                     bulletLabel=label;bulletNo=1;
                     fields.push(modelField(key,label+' 1','append','long'));
                 }else{
                     fields.push(modelField(key,label,'append',formInputKind(label)));
                 }
-            } else if(/^(?:•\s+)?\*[^*]+\*/.test(trimmed)||/^(?:Maklumat Penghantar \(anda\)|Maklumat Penerima|Sender Information \(You\)|Recipient Information|Bahasa Melayu|Bahasa Inggeris):$/.test(trimmed)||
+            } else if(/^(?:•\s+)?\*[^*]+\*/.test(trimmed)||/^(?:Maklumat Penghantar \(anda\)|Maklumat Penerima|Sender Information \(You\)|Recipient Information|Bahasa Melayu|Bahasa Inggeris|Malay|English):$/.test(trimmed)||
                 /^[^\w<]*\*\d+\./.test(trimmed)){
                 heading=true;bulletLabel=fillLabel(trimmed);bulletNo=0;
             } else if(/^[^*•>_]+:\s*$/.test(trimmed)){
@@ -1569,7 +1798,7 @@ Malay or English letter?`
                 }
                 items.splice(other+src.length,0,...extra);
             }
-            const eduStarts=items.map((it,i)=>it.type==='heading'&&/^\*(?:SPM \/|Diploma \/|Ijazah Yang)/i.test(it.line.trim())?i:-1).filter(i=>i>=0);
+            const eduStarts=items.map((it,i)=>it.type==='heading'&&/^\*(?:SPM \/|Diploma \/|Ijazah Yang|Degree Obtained|Previous Diploma \/)/i.test(it.line.trim())?i:-1).filter(i=>i>=0);
             for(const idx of eduStarts){
                 const item=items[idx];
                 item.fields.push(modelField('cert-'+idx,lang==='bm'?'Jenis Sijil':'Certificate Type','certificate'));
@@ -1694,12 +1923,81 @@ Malay or English letter?`
             }else inline(target,line);
         });
     }
-    function formatCompletedPreview(model,draft){
-        const tokens=Object.create(null),values=Object.create(null);
-        for(const f of model.fields)if(draft.values[f.key]){
-            tokens[f.key]='\uE000'+f.key+'\uE001';values[f.key]=draft.values[f.key];
+    function cleanReviewProjection(model,values,lang,page){
+        const en=lang==='en', none=en?'None':'Tiada', isResume=['resume','internship'].includes(page);
+        const tokens=Object.create(null);
+        let next=0;
+        function literal(value){const key='review-'+next++;tokens[key]=String(value);return '\uE000'+key+'\uE001';}
+        function heading(line){return fillLabel(line).replace(/^[^\w]*\d+\.\s*/,'').replace(/\s*\((?:Jika ada|Pilihan|If any|Optional)\)\s*$/i,'').replace(/^[^A-Za-zÀ-ÖØ-öø-ÿ]+/,'').replace(/:\s*$/,'').trim().toUpperCase();}
+        function labelOf(f){return f.label.replace(/\s+\d+$/,'').replace(/\s*\/10\s*$/,'').replace(/\s*\((?:Wajib[^)]*|Mandatory[^)]*|Jika ada|If any|jika cemerlang|if excellent|Pilihan[^)]*|Optional[^)]*|jika 3\.00 ke atas sahaja)\)\s*/ig,'').replace(/^[^\w]*\d+\.\s*/,'').trim();}
+        function value(f){return String(values[f.key]||'').trim();}
+        function headingLine(title){return '*'+title+'*';}
+        function dataIn(items){return items.some(it=>it.items?dataIn(it.items):it.fields.some(f=>!!value(f)));}
+        function valueLines(v){return String(v).split(/\r?\n/).map(cleanBulletLine).filter(Boolean);}
+        function itemLines(items,personal=false){
+            let output=[],lastBullet='',pendingHeader=null,eduNo=0,workNo=0;
+            items=items.flatMap(it=>it.items?it.items:it);
+            const addHeader=()=>{if(pendingHeader){if(output.length)output.push('');const title=pendingHeader==='@edu'?(en?'EDUCATION ':'PENDIDIKAN ')+ ++eduNo:pendingHeader==='@work'?(en?'WORK EXPERIENCE ':'PENGALAMAN KERJA ')+ ++workNo:pendingHeader;output.push(headingLine(title));pendingHeader=null;}};
+            for(let i=0;i<items.length;i++){
+                const it=items[i];
+                if(it.type==='locked')break;
+                if(it.items){
+                    if(!dataIn(it.items))continue;
+                    const sub=itemLines(it.items,personal);if(sub.length){if(output.length)output.push('');output.push(...sub);}continue;
+                }
+                if(it.type==='heading'){
+                    lastBullet='';pendingHeader=heading(it.line);
+                    if(/^\*(?:SPM \/|Diploma \/|Ijazah Yang|Degree Obtained|Previous Diploma \/)/i.test(it.line.trim()))pendingHeader='@edu';
+                    else if(/^\*(?:Pengalaman Kerja|Work Experience)\s+\d+/i.test(it.line.trim()))pendingHeader='@work';
+                }
+                if(!it.fields.length)continue;
+                const other=it.fields.find(f=>f.mode==='underscore'),rating=it.fields.find(f=>f.mode==='score');
+                if(other){
+                    const name=value(other),level=rating?value(rating):'';
+                    if(name||level){addHeader();output.push((name?literal(name):labelOf(other))+(level?': '+literal(level):''));}
+                    continue;
+                }
+                for(const f of it.fields){
+                    const v=value(f);if(!v)continue;
+                    addHeader();
+                    if(f.mode==='certificate'){output.push((en?'Certificate Type':'Jenis Sijil')+': '+literal(v));continue;}
+                    const label=labelOf(f),bulleted=f.mode==='bullet'||(f.mode==='append'&&/\b(?:Tugasan Harian|Daily Tasks|Peranan, Penerangan|Role)/i.test(f.label));
+                    if(bulleted){
+                        if(lastBullet!==label&&!/^(?:MAKLUMAT LAIN|OTHER INFORMATION|SIJIL, PENCAPAIAN|CERTIFICATES, ACHIEVEMENTS)/i.test(label)){
+                            if(!output.at(-1)?.includes('*'+label.toUpperCase()+'*'))output.push(label+':');
+                        }
+                        lastBullet=label;
+                        output.push(...valueLines(v).map(line=>'• '+literal(line)));continue;
+                    }
+                    lastBullet='';
+                    if(personal&&f.mode!=='score')output.push(literal(v));
+                    else output.push((label||f.label)+': '+literal(v));
+                }
+            }
+            return output;
         }
-        formattedPreview(document.getElementById('ipa-completed-preview'),completedText(model,tokens).replace(/\n{3,}/g,'\n\n'),values);
+        const groups=[];let group=null;
+        for(const item of model.items){
+            if(item.type==='locked')break;
+            const numbered=item.type==='heading'&&/^[^\w*]*\*\d+\.\s+/.test(item.line);
+            const letterHeading=!isResume&&item.type==='heading';
+            if(numbered||letterHeading){group={title:heading(item.line),items:[]};groups.push(group);}
+            else if(!group&&item.fields.length&&!isResume){group={title:en?'DETAILS':'MAKLUMAT',items:[]};groups.push(group);group.items.push(item);}
+            else if(group)group.items.push(item);
+        }
+        if(!groups.length&&model.fields.length)groups.push({title:en?'DETAILS':'MAKLUMAT',items:model.items});
+        const all=[];
+        for(const group of groups){if(!group.title)continue;
+            const personal=/^(?:MAKLUMAT DIRI|MAKLUMAT ANDA|PERSONAL INFORMATION|RUJUKAN|REFERENCES)$/.test(group.title);
+            const lines=itemLines(group.items,personal);
+            if(all.length)all.push('');
+            all.push(headingLine(group.title),...(lines.length?lines:[none]));
+        }
+        return {text:all.join('\n'),tokens};
+    }
+    function formatCompletedPreview(model,draft){
+        const projected=cleanReviewProjection(model,draft.values,currentLang,currentPage);
+        formattedPreview(document.getElementById('ipa-completed-preview'),projected.text,projected.tokens);
     }
     function groupedFields(model){
         const groups=[{title:currentLang==='bm'?'Panduan pengisian':'Filling instructions',items:[]}];
@@ -1719,7 +2017,7 @@ Malay or English letter?`
     function repeatMarkup(items,kind){
         let records=[],record=null,tail=[];
         const isEdu=kind==='edu';
-        const isHeading=it=>it.type==='heading'&&(isEdu?/^\*(?:SPM \/|Diploma \/|Ijazah Yang)/i.test(it.line.trim()):/^\*(?:Pengalaman Kerja|Work Experience)\s+\d+\*/.test(it.line.trim()));
+        const isHeading=it=>it.type==='heading'&&(isEdu?/^\*(?:SPM \/|Diploma \/|Ijazah Yang|Degree Obtained|Previous Diploma \/)/i.test(it.line.trim()):/^\*(?:Pengalaman Kerja|Work Experience)\s+\d+\*/.test(it.line.trim()));
         for(const it of items){
             if(isHeading(it)){record=[it];records.push(record);}
             else if(it.type===(isEdu?'extra-education':'extra-work')){record=it.items;records.push(record);record=null;}
@@ -1752,16 +2050,40 @@ Malay or English letter?`
         const records=document.querySelectorAll('[data-repeat="'+kind+'"]'),last=records[records.length-1];
         if(last){const g=last.closest('details');if(g){g.hidden=false;g.open=true;}last.scrollIntoView({block:'start',behavior:'auto'});}
     }
+    function openConfirmDialog(question,description,actionLabel,onConfirm){
+        const en=currentLang==='en',previous=document.activeElement,dlg=document.createElement('dialog');
+        dlg.className='ipa-confirm-dialog';dlg.setAttribute('role','dialog');dlg.setAttribute('aria-modal','true');dlg.setAttribute('aria-labelledby','ipa-confirm-title');dlg.setAttribute('aria-describedby','ipa-confirm-description');
+        dlg.innerHTML='<div class="ipa-confirm-inner"><div class="ipa-confirm-symbol" aria-hidden="true"><svg width="23" height="23" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 6h18M8 6V4a1 1 0 0 1 1-1h6a1 1 0 0 1 1 1v2m3 0-1 14a1 1 0 0 1-1 1H7a1 1 0 0 1-1-1L5 6m5 4v7m4-7v7"/></svg></div><h2 id="ipa-confirm-title"></h2><p id="ipa-confirm-description"></p><div class="ipa-confirm-actions"><button type="button" class="ipa-confirm-cancel"></button><button type="button" class="ipa-confirm-delete"></button></div></div>';
+        dlg.querySelector('h2').textContent=question;dlg.querySelector('p').textContent=description;
+        const cancel=dlg.querySelector('.ipa-confirm-cancel'),confirm=dlg.querySelector('.ipa-confirm-delete');
+        cancel.textContent=en?'Cancel':'Batal';confirm.textContent=actionLabel;
+        function finish(yes){
+            if(dlg.open)dlg.close();dlg.remove();
+            if(yes)onConfirm();
+            if(previous?.isConnected)previous.focus({preventScroll:true});
+            else document.querySelector('.ipa-flow-back')?.focus({preventScroll:true});
+        }
+        cancel.addEventListener('click',()=>finish(false));confirm.addEventListener('click',()=>finish(true));
+        dlg.addEventListener('cancel',event=>{event.preventDefault();finish(false);});
+        document.body.append(dlg);dlg.showModal();cancel.focus();
+    }
+    function confirmRecordRemoval(onConfirm,language=false){
+        const en=currentLang==='en';
+        openConfirmDialog(en?(language?'Remove language?':'Remove record?'):(language?'Buang bahasa?':'Buang rekod?'),
+            en?'Only this entry will be removed. Other entries will be kept.':'Hanya rekod ini akan dibuang. Isian lain kekal.',
+            en?'Remove':'Buang',onConfirm);
+    }
     function removeButton(handler,label){
         return '<button type="button" class="ipa-remove-record" onclick="'+handler+'" aria-label="'+safeText(label)+'" title="'+safeText(label)+'"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 6h18M8 6V4a1 1 0 0 1 1-1h6a1 1 0 0 1 1 1v2m3 0-1 14a1 1 0 0 1-1 1H7a1 1 0 0 1-1-1L5 6m5 4v7m4-7v7"/></svg></button>';
     }
     function removeRecord(kind,index){
         const draft=draftFor(currentPage,currentLang),record=document.querySelector('[data-repeat="'+kind+'"][data-record="'+index+'"]');
         if(!record)return;
-        if(!window.confirm(currentLang==='bm'?'Buang rekod ini dan semua isian di dalamnya?':'Remove this record and its entries?'))return;
-        record.querySelectorAll('[data-fill-key]').forEach(el=>delete draft.values[el.dataset.fillKey]);
-        const removed=kind==='edu'?draft.removedEdu:draft.removedWork;removed.push(index);
-        render();openRecord(kind,false);
+        confirmRecordRemoval(()=>{
+            record.querySelectorAll('[data-fill-key]').forEach(el=>delete draft.values[el.dataset.fillKey]);
+            const removed=kind==='edu'?draft.removedEdu:draft.removedWork;removed.push(index);
+            render();openRecord(kind,false);
+        });
     }
     function updateFillProgress(){}
 
@@ -1818,10 +2140,11 @@ function languageBlock(items,index){
 }
 function removeLanguage(index){
  const draft=draftFor(currentPage,currentLang),records=[...document.querySelectorAll('[data-language-index]')];if(!records[index])return;
- if(!window.confirm(currentLang==='bm'?'Buang bahasa ini dan semua isian di dalamnya?':'Remove this language and its entries?'))return;
+ confirmRecordRemoval(()=>{
  const keys=rec=>[...rec.querySelectorAll('[data-fill-key]')].map(x=>x.dataset.fillKey);
  for(let i=index;i<records.length;i++){const target=keys(records[i]),src=records[i+1]?keys(records[i+1]):[],values=src.map(k=>draft.values[k]||'');target.forEach((k,j)=>{if(values[j])draft.values[k]=values[j];else delete draft.values[k];});}
  draft.languageCount--;render();document.querySelector('.ipa-extra-language')?.scrollIntoView({block:'center'});
+ },true);
 }
 function addLanguage(){const draft=draftFor(currentPage,currentLang);draft.languageCount++;render();const last=[...document.querySelectorAll('.ipa-extra-language')].at(-1);if(last){const g=last.closest('details');if(g){g.open=true;last.scrollIntoView({block:'start'});}}}
 function fieldMarkup(f){
@@ -1857,10 +2180,20 @@ function fieldMarkup(f){
         const locked=model.items.filter(item=>item.type==='locked').map(item=>item.line).join('\n');
         return '<div class="ipa-fill-panel"><div class="ipa-fill-fields">'+groupedFields(model)+'</div>'+
           '<section class="ipa-fill-end"><div class="ipa-flow-actions"><button type="button" class="ipa-flow-primary" onclick="copyCompletedForm()"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect width="13" height="13" x="8" y="8" rx="2"/><path d="M16 8V5a2 2 0 0 0-2-2H5a2 2 0 0 0-2 2v9a2 2 0 0 0 2 2h3"/></svg>'+(en?'Copy Form':'Copy Borang')+'</button><a class="ipa-flow-secondary ipa-whatsapp" href="'+WHATSAPP_URL+'" target="_blank" rel="noopener noreferrer"><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20.6 11.7A8.6 8.6 0 0 1 8 19.3L3.5 20.5l1.2-4.4A8.6 8.6 0 1 1 20.6 11.7Z"/><path d="M8 7.8c.3-.5.7-.5 1-.3l1.2 2.3c.2.3-.1.8-.7 1.3.7 1.4 1.6 2.3 3 3 .5-.6 1-.9 1.3-.7l2.3 1.2c.4.2.1 1.5-.4 1.8-1.1.7-3.6-.4-5.5-2.2C8.2 12.2 7 9.2 8 7.8Z"/></svg>WhatsApp</a></div>'+
-          '<p class="ipa-review-message">'+(en?'Copy and paste the completed form into WhatsApp.':'Salin dan tampal borang diisi ke WhatsApp.')+'</p><details class="ipa-review-details"><summary><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 12s4-7 10-7 10 7 10 7-4 7-10 7S2 12 2 12Z"/><circle cx="12" cy="12" r="3"/></svg><span>'+(en?'Preview completed form':'Pratonton Borang Diisi')+'</span><svg class="ipa-preview-chevron" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></summary><pre id="ipa-completed-preview" class="ipa-preview-text ipa-flow-preview"></pre></details><button type="button" class="ipa-flow-reset" onclick="clearFormEntries()">'+ui.reset+'</button></section>'+
+          '<p class="ipa-review-message">'+(en?'Copy and paste the completed form into WhatsApp.':'Salin dan tampal borang diisi ke WhatsApp.')+'</p><details class="ipa-review-details"><summary><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 12s4-7 10-7 10 7 10 7-4 7-10 7S2 12 2 12Z"/><circle cx="12" cy="12" r="3"/></svg><span>'+(en?'Preview completed form':'Pratonton Borang Diisi')+'</span><svg class="ipa-preview-chevron" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></summary><p class="ipa-review-message">'+(en?'Cleaned preview. Copy Form retains the full template and terms.':'Pratonton ringkas. Copy Borang mengekalkan templat penuh dan terma.')+'</p><pre id="ipa-completed-preview" class="ipa-preview-text ipa-flow-preview"></pre></details><button type="button" class="ipa-flow-reset" onclick="clearFormEntries()">'+ui.reset+'</button></section>'+
           '<details class="ipa-guidance"><summary>'+(en?'Guide, privacy and terms':'Panduan, privasi & terma')+'</summary><div class="ipa-guidance-body"><h3>'+(en?'Privacy':'Privasi')+'</h3><p class="ipa-fill-privacy">'+safeText(ui.memory)+'</p>'+
           (locked?'<h3>'+safeText(ui.locked)+'</h3><pre class="ipa-preview-text">'+safeText(locked)+'</pre>':'')+'</div></details></div>';
     }
+    function resizeListInput(control){
+        if(!control||!control.isConnected||control.offsetWidth===0)return;
+        const previous=control.style.height;
+        control.style.height='auto';
+        const borders=control.offsetHeight-control.clientHeight;
+        const target=Math.max(control.hasAttribute('data-bullet-keys')?68:48,Math.ceil(control.scrollHeight+borders));
+        control.style.height=target+'px';
+    }
+    function resizeVisibleLists(){document.querySelectorAll('.ipa-fill-panel textarea').forEach(resizeListInput);}
+    window.addEventListener('resize',()=>requestAnimationFrame(resizeVisibleLists));
     function populateFillPanel(model){
         const draft=draftFor(currentPage,currentLang);
         const panel=document.querySelector('.ipa-fill-panel');
@@ -1870,6 +2203,7 @@ function fieldMarkup(f){
             control.value=draft.values[control.dataset.fillKey]||'';
             control.addEventListener('input',()=>{
                 draft.values[control.dataset.fillKey]=control.value;
+                if(control.tagName==='TEXTAREA')resizeListInput(control);
                 formatCompletedPreview(model,draft);
                 updateFillProgress(panel,model,draft);
             });
@@ -1884,9 +2218,12 @@ function fieldMarkup(f){
                 keys.forEach((k,i)=>{const v=i===keys.length-1?result.lines.slice(i).join('\n  - '):result.lines[i]||'';draft.values[k]=v;const hidden=panel.querySelector('[data-fill-key="'+k+'"]');if(hidden)hidden.value=v;});
                 formatCompletedPreview(model,draft);
             }
-            control.addEventListener('input',saveBulletEntries);
-            control.addEventListener('compositionend',saveBulletEntries);
+            control.addEventListener('input',event=>{saveBulletEntries(event);resizeListInput(control);});
+            control.addEventListener('compositionend',event=>{saveBulletEntries(event);resizeListInput(control);});
+            resizeListInput(control);
         });
+        panel.querySelectorAll('.ipa-fill-section').forEach(section=>section.addEventListener('toggle',()=>{if(section.open)requestAnimationFrame(resizeVisibleLists);}));
+        requestAnimationFrame(resizeVisibleLists);
         formatCompletedPreview(model,draft);
         updateFillProgress(panel,model,draft);
         panel.querySelectorAll('.ipa-fill-note').forEach(note=>formattedPreview(note,note.textContent.replace(/^>\s*/,'')));
@@ -1916,13 +2253,15 @@ function fieldMarkup(f){
         }
     }
     function clearFormEntries(){
-        const draft=draftFor(currentPage,currentLang);
-        if(!Object.values(draft.values).some(Boolean)&&draft.eduCount===1&&draft.workCount===1&&!draft.languageCount&&!draft.removedEdu.length&&!draft.removedWork.length)return;
-        if(Object.values(draft.values).some(Boolean)&&!window.confirm(fillUI[currentLang].resetConfirm))return;
-        draft.values=Object.create(null);
-        draft.extraWork=0;draft.extraEducation=0;draft.eduCount=1;draft.workCount=1;draft.languageCount=0;draft.removedEdu=[];draft.removedWork=[];draft.flowIndex=0;draft.flowReview=false;
-        render();
-        window.scrollTo({top:0,behavior:'auto'});
+        const draft=draftFor(currentPage,currentLang),hasValues=Object.values(draft.values).some(Boolean);
+        if(!hasValues&&draft.eduCount===1&&draft.workCount===1&&!draft.languageCount&&!draft.removedEdu.length&&!draft.removedWork.length)return;
+        const reset=()=>{
+            draft.values=Object.create(null);
+            draft.extraWork=0;draft.extraEducation=0;draft.eduCount=1;draft.workCount=1;draft.languageCount=0;draft.removedEdu=[];draft.removedWork=[];draft.flowIndex=0;draft.flowReview=false;
+            render();window.scrollTo({top:0,behavior:'auto'});
+        };
+        if(hasValues)openConfirmDialog(currentLang==='en'?'Clear entries?':'Kosongkan isian?',currentLang==='en'?'All entries in this form will be cleared.':'Semua isian borang ini akan dikosongkan.',currentLang==='en'?'Clear':'Kosongkan',reset);
+        else reset();
     }
     function sectionList(){return [...document.querySelectorAll('.ipa-fill-section')].filter(section=>section.querySelector('[data-fill-key],.ipa-add-record'));}
     function configureFillNavigation(panel){
@@ -2075,7 +2414,7 @@ function fieldMarkup(f){
                 const canFill=model.fields.length>0;
                 if(formMode==='fill'&&!canFill)formMode='preview';
                 const header='<header class="ipa-flow-header"><button type="button" onclick="flowBack()" class="ipa-flow-back" aria-label="'+(en?'Back':'Kembali')+'"><svg width="23" height="23" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m15 18-6-6 6-6"/></svg></button><h1>'+safeText(template.title[currentLang])+'</h1><button type="button" class="ipa-flow-lang" onclick="toggleLang()">'+(en?'BM':'EN')+'</button></header>';
-                const modes='<div class="ipa-inline-mode" role="group" aria-label="'+(en?'Form mode':'Cara isi borang')+'"><button type="button" aria-pressed="'+(formMode==='preview')+'" onclick="setFormMode(\'preview\')">'+ui.empty+'</button><button type="button" aria-pressed="'+(formMode==='fill')+'" onclick="setFormMode(\'fill\')" '+(canFill?'':'disabled')+'>'+ui.fill+'</button></div>';
+                const modes='<div class="ipa-inline-mode ipa-mode-explained" role="group" aria-label="'+(en?'Form mode':'Cara isi borang')+'"><button type="button" aria-pressed="'+(formMode==='preview')+'" onclick="setFormMode(\'preview\')"><strong>'+(en?'Copy blank form':'Salin borang kosong')+'</strong><small>'+(en?'Fill it in WhatsApp or Notes':'Isi sendiri di WhatsApp atau Notes')+'</small></button><button type="button" aria-pressed="'+(formMode==='fill')+'" onclick="setFormMode(\'fill\')" '+(canFill?'':'disabled')+'><strong>'+(en?'Fill in here':'Isi di sini')+'</strong><small>'+(en?'Complete the form on this page':'Isi terus dalam laman ini')+'</small></button></div>';
                 let body='';
                 if(formMode==='preview'){
                     body='<section class="ipa-blank-screen"><div class="ipa-flow-actions"><button type="button" class="ipa-flow-primary" onclick="copyText(templates[currentPage].text[currentLang])"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect width="13" height="13" x="8" y="8" rx="2"/><path d="M16 8V5a2 2 0 0 0-2-2H5a2 2 0 0 0-2 2v9a2 2 0 0 0 2 2h3"/></svg>'+safeText(content[currentLang].copyBtn)+'</button><a class="ipa-flow-secondary ipa-whatsapp" href="'+WHATSAPP_URL+'" target="_blank" rel="noopener noreferrer"><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20.6 11.7A8.6 8.6 0 0 1 8 19.3L3.5 20.5l1.2-4.4A8.6 8.6 0 1 1 20.6 11.7Z"/><path d="M8 7.8c.3-.5.7-.5 1-.3l1.2 2.3c.2.3-.1.8-.7 1.3.7 1.4 1.6 2.3 3 3 .5-.6 1-.9 1.3-.7l2.3 1.2c.4.2.1 1.5-.4 1.8-1.1.7-3.6-.4-5.5-2.2C8.2 12.2 7 9.2 8 7.8Z"/></svg>WhatsApp</a></div><pre class="ipa-preview-text ipa-flow-preview"></pre><p class="ipa-review-message">'+safeText(content[currentLang].hint)+'</p></section>';
