@@ -2623,7 +2623,7 @@ function fieldMarkup(f){
     function configureFillNavigation(panel){
         const groups=sectionList();
         panel.querySelectorAll('.ipa-fill-section').forEach(g=>{
-            if(!groups.includes(g)){const body=panel.querySelector('.ipa-guidance-body'),contents=g.querySelector('.ipa-fill-section-body');if(contents)body.prepend(contents);g.remove();return;}
+            if(!groups.includes(g)&&!g.hasAttribute('data-guide')){const body=panel.querySelector('.ipa-guidance-body'),contents=g.querySelector('.ipa-fill-section-body');if(contents)body.prepend(contents);g.remove();return;}
             g.hidden=false;g.open=true;
         });
     }
