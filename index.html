@@ -580,6 +580,81 @@
  .ipa-language-score { grid-column:1/-1; display:grid; grid-template-columns:minmax(0,1fr) minmax(110px,175px); align-items:center; gap:8px; border-bottom:1px solid #f1edf0; padding:3px 0; }
  .ipa-extra-language .ipa-language-score { grid-column:1/-1; }
  @media(max-width:639px){.ipa-language-score{grid-template-columns:minmax(0,1fr) minmax(100px,135px);}}
+
+ body.ipa-dedicated-flow #floating-ui { display:none; }
+ body.ipa-dedicated-flow { background:#faf9f9; font-family:system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif; }
+ .ipa-flow-shell { width:100%; max-width:760px; min-width:0; }
+ .ipa-flow-header { position:sticky; top:0; z-index:30; display:grid; grid-template-columns:44px minmax(0,1fr) 44px; align-items:center; gap:7px; min-height:56px; padding:6px 12px; background:#fff; border-bottom:1px solid #eee7e9; }
+ .ipa-flow-header h1 { font-size:16px; line-height:1.3; font-weight:650; text-align:center; margin:0; color:#27232a; overflow-wrap:anywhere; }
+ .ipa-flow-back,.ipa-flow-lang { width:44px; height:44px; color:#a13a58; display:grid; place-items:center; font-size:13px; font-weight:650; border-radius:10px; }
+ .ipa-flow-back:hover,.ipa-flow-lang:hover { background:#f9e8ef; }
+ .ipa-flow-content { padding:10px 12px 24px; max-width:100%; min-width:0; }
+ .ipa-flow-choice { max-width:540px; margin:16px auto 0; }
+ .ipa-flow-choice h2,.ipa-review-screen h2 { font-size:18px; color:#252329; font-weight:650; margin:7px 0 14px; line-height:1.4; }
+ .ipa-choice-option { width:100%; min-height:70px; padding:12px; margin-bottom:10px; display:grid; align-items:center; grid-template-columns:38px minmax(0,1fr) 20px; gap:10px; text-align:left; border:1px solid #e5d9de; border-radius:13px; background:white; color:#24202a; }
+ .ipa-choice-option:first-of-type { border-color:#d892aa; }
+ .ipa-choice-option:disabled { opacity:.5; }
+ .ipa-choice-option strong { display:block; font-size:16px; font-weight:650; }
+ .ipa-choice-option small { display:block; font-size:13px; color:#6b6266; margin-top:3px; line-height:1.35; }
+ .ipa-choice-symbol { display:grid; place-items:center; width:38px; height:38px; background:#f8e9ef; color:#a13a58; font-size:23px; border-radius:11px; }
+ .ipa-choice-arrow { color:#a13a58; font-size:24px; }
+ .ipa-flow-actions { display:grid; grid-template-columns:minmax(0,1.25fr) minmax(0,1fr); gap:8px; margin:0 0 12px; }
+ .ipa-flow-primary,.ipa-flow-secondary { min-height:44px; display:flex; justify-content:center; align-items:center; text-align:center; padding:9px 10px; border-radius:10px; font-size:14px; font-weight:650; line-height:1.3; }
+ .ipa-flow-primary { background:#9e3957; color:#fff; }
+ .ipa-flow-secondary { border:1px solid #d4ded7; background:white; color:#24623e; }
+ .ipa-flow-preview { font:400 14px/1.5 system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif; white-space:pre-wrap; overflow-wrap:anywhere; margin:0; padding:14px; border:1px solid #e8e1e4; background:white; border-radius:12px; color:#3d3840; }
+ .ipa-flow-preview strong { font-weight:650; color:#2d2930; }
+ .ipa-flow-preview .ipa-preview-heading { font-size:1em; color:#78354a; }
+ .ipa-review-message { font-size:13px; color:#69636b; line-height:1.5; margin:8px 0 12px; }
+ .ipa-flow-reset { min-height:44px; color:#9e3957; border:1px solid #e5d9de; padding:8px 14px; border-radius:10px; background:white; margin-top:12px; font-size:13px; font-weight:600; }
+ .ipa-flow-shell [hidden] { display:none!important; }
+ .ipa-flow-shell .ipa-fill-panel,.ipa-flow-shell .ipa-fill-fields { gap:8px; }
+ .ipa-flow-shell .ipa-fill-section { border:1px solid #e5d9de; border-radius:13px; padding:0 14px; box-shadow:none; }
+ .ipa-flow-shell .ipa-fill-section[open] { border-color:#e5d9de; }
+ .ipa-flow-shell .ipa-fill-section summary { min-height:50px; padding:7px 0; gap:8px; }
+ .ipa-flow-shell .ipa-fill-section:not(.ipa-guide-section) summary { cursor:default; }
+ .ipa-flow-shell .ipa-fill-section:not(.ipa-guide-section) summary::after { display:none; }
+ .ipa-flow-shell .ipa-section-badge { width:30px; min-width:30px; height:30px; border-radius:9px; font-size:14px; }
+ .ipa-flow-shell .ipa-section-title { font:650 16px/1.3 system-ui,-apple-system,sans-serif; color:#252329; }
+ .ipa-flow-shell .ipa-fill-section-body,.ipa-flow-shell .ipa-record-grid { gap:11px 12px; }
+ .ipa-flow-shell .ipa-fill-section-body { padding:10px 0 12px; }
+ .ipa-flow-shell .ipa-fill-field { font:500 14px/1.4 system-ui,-apple-system,sans-serif; gap:4px; }
+ .ipa-flow-shell .ipa-fill-field input:not([type=hidden]),.ipa-flow-shell .ipa-fill-field textarea,.ipa-flow-shell .ipa-fill-field select { font:400 16px/1.4 system-ui,-apple-system,sans-serif; min-height:44px; padding:9px 11px; border-radius:9px; }
+ .ipa-flow-shell .ipa-fill-field textarea { min-height:55px; }
+ .ipa-flow-shell .ipa-fill-field textarea[data-bullet-keys] { min-height:72px; }
+ .ipa-flow-shell .ipa-fill-field input::placeholder,.ipa-flow-shell .ipa-fill-field textarea::placeholder { color:#92717c; }
+ .ipa-flow-shell .ipa-record-head { font-size:15px; font-weight:650; margin-bottom:5px; }
+ .ipa-flow-shell .ipa-record-type,.ipa-flow-shell .ipa-fill-note { font-size:12px; line-height:1.45; }
+ .ipa-flow-shell .ipa-mobile-section-nav { display:grid; grid-template-columns:minmax(0,1fr) minmax(0,1.6fr); gap:8px; grid-column:1/-1; margin-top:2px; }
+ .ipa-flow-shell .ipa-mobile-section-nav button { min-height:44px; border:0; border-radius:9px; color:#923650; background:transparent; font-size:14px; font-weight:650; }
+ .ipa-flow-shell .ipa-mobile-section-nav button:last-child { background:#9e3957; color:white; }
+ .ipa-flow-shell .ipa-mobile-section-nav button:first-child[hidden]+button { grid-column:1/-1; }
+ .ipa-flow-shell .ipa-guidance-footer { display:flex; flex-direction:column; gap:6px; }
+ .ipa-flow-shell .ipa-guidance-footer .ipa-fill-details,.ipa-flow-shell .ipa-guide-section { border:1px solid #e8e1e4; border-radius:10px; background:white; padding:4px 9px; }
+ .ipa-flow-shell .ipa-guidance-footer summary { min-height:44px; font-size:13px; color:#635762; font-weight:550; padding:7px 0; }
+ .ipa-flow-shell .ipa-guidance-footer .ipa-section-title { font-size:13px; font-weight:550; color:#635762; }
+ .ipa-flow-shell .ipa-guidance-footer .ipa-fill-details pre { font:400 13px/1.45 system-ui,sans-serif; }
+ .ipa-flow-shell .ipa-language-score { padding:3px 0; }
+ @media(max-width:639px){
+  .ipa-flow-content { padding:8px 10px 24px; }
+  .ipa-flow-header { min-height:52px; padding:4px 8px; gap:4px; }
+  .ipa-flow-header h1 { font-size:15px; }
+  .ipa-flow-shell .ipa-fill-section { padding:0 11px; }
+  .ipa-flow-shell .ipa-fill-section-body,.ipa-flow-shell .ipa-record-grid { gap:9px; }
+  .ipa-flow-shell .ipa-fill-field label { font-size:13px; }
+  .ipa-flow-shell .ipa-fill-field input:not([type=hidden]),.ipa-flow-shell .ipa-fill-field textarea,.ipa-flow-shell .ipa-fill-field select { min-height:44px; padding:8px 10px; }
+  .ipa-flow-shell .ipa-flow-preview { padding:11px; font-size:13px; line-height:1.45; }
+ }
+
+ .ipa-flow-shell .ipa-guidance { border:0; background:transparent; padding:0 4px; }
+ .ipa-flow-shell .ipa-guidance summary { list-style:none; min-height:44px; display:flex; align-items:center; gap:7px; color:#746770; font-size:13px; font-weight:500; cursor:pointer; }
+ .ipa-flow-shell .ipa-guidance summary::before { content:'＋'; font-size:15px; color:#9e3957; }
+ .ipa-flow-shell .ipa-guidance[open] summary::before { content:'−'; }
+ .ipa-flow-shell .ipa-guidance-body { background:white; border:1px solid #e8e1e4; border-radius:10px; padding:10px; }
+ .ipa-flow-shell .ipa-guidance-body h3 { font-size:14px; font-weight:600; margin:7px 0; }
+ .ipa-flow-shell .ipa-guidance-body .ipa-fill-section-body { border:0; display:flex; flex-direction:column; }
+ .ipa-flow-shell .ipa-guidance-body .ipa-preview-text { font:400 13px/1.45 system-ui,sans-serif; }
+ .ipa-flow-shell .ipa-flow-reset { border:0; background:transparent; text-decoration:underline; padding:8px 0; font-weight:500; font-size:13px; }
 </style>
 </head>
 <body class="text-slate-900 min-h-[100dvh] flex flex-col items-center">
@@ -1566,7 +1641,7 @@ Malay or English letter?`
         for(const f of model.fields)if(draft.values[f.key]){
             tokens[f.key]='\uE000'+f.key+'\uE001';values[f.key]=draft.values[f.key];
         }
-        formattedPreview(document.getElementById('ipa-completed-preview'),completedText(model,tokens),values);
+        formattedPreview(document.getElementById('ipa-completed-preview'),completedText(model,tokens).replace(/\n{3,}/g,'\n\n'),values);
     }
     function groupedFields(model){
         const groups=[{title:currentLang==='bm'?'Panduan pengisian':'Filling instructions',items:[]}];
@@ -1616,7 +1691,7 @@ Malay or English letter?`
     }
     function openRecord(kind,focus){
         const records=document.querySelectorAll('[data-repeat="'+kind+'"]'),last=records[records.length-1];
-        if(last){const g=last.closest('details');if(window.matchMedia('(max-width:639px)').matches)document.querySelectorAll('.ipa-fill-section').forEach(s=>{if(s!==g)s.open=false;});g.open=true;last.scrollIntoView({block:'start',behavior:'auto'});if(focus)last.querySelector('input,textarea')?.focus({preventScroll:true});}
+        if(last){const g=last.closest('details');if(g){g.hidden=false;g.open=true;}last.scrollIntoView({block:'start',behavior:'auto'});}
     }
     function removeRecord(kind,index){
         if(index===0)return;
@@ -1693,13 +1768,12 @@ function fieldMarkup(f){
         return '<p class="ipa-fill-note">'+safeText(item.line)+'</p>';
     }
     function renderFillPanel(model){
-        const ui=fillUI[currentLang], locked=model.items.filter(item=>item.type==='locked').map(item=>item.line).join('\n');
-        const parts=groupedFields(model);
-        return '<div class="ipa-fill-panel"><p class="ipa-fill-privacy ipa-desktop-privacy">'+safeText(ui.memory)+'</p><div class="ipa-fill-progress-row"><button type="button" class="ipa-review-shortcut" onclick="reviewFilledForm()">'+(currentLang==='bm'?'Semak Isian':'Review Entries')+'</button></div><div class="ipa-mobile-jump"><label for="ipa-section-jump">'+(currentLang==='bm'?'Pergi ke bahagian':'Jump to section')+'</label><select id="ipa-section-jump" onchange="jumpToFillSection(this.value)"><option value="">'+(currentLang==='bm'?'Pilih bahagian':'Choose section')+'</option></select></div><div class="ipa-fill-fields">'+parts+'</div>'+
-            '<details class="ipa-mobile-privacy ipa-fill-details"><summary>'+(currentLang==='bm'?'Privasi isian':'Entry privacy')+'</summary><p class="ipa-fill-privacy">'+safeText(ui.memory)+'</p></details>'+
-            (locked?'<details class="ipa-fill-details"><summary>'+safeText(ui.locked)+'</summary><pre class="ipa-preview-text">'+safeText(locked)+'</pre></details>':'')+
-            '<details class="ipa-fill-details"><summary>'+safeText(ui.preview)+'</summary><pre id="ipa-completed-preview" class="ipa-preview-text"></pre></details>'+
-            '<div class="ipa-fill-footer-actions"><button type="button" onclick="copyCompletedForm()" class="ipa-fill-copy">'+ui.copy+'</button><button type="button" onclick="clearFormEntries()" class="ipa-fill-reset">'+ui.reset+'</button><a class="ipa-mobile-whatsapp" href="'+WHATSAPP_URL+'" target="_blank" rel="noopener noreferrer">'+content[currentLang].whatsappBtn+'</a></div></div>';
+        const ui=fillUI[currentLang], en=currentLang==='en';
+        const locked=model.items.filter(item=>item.type==='locked').map(item=>item.line).join('\n');
+        return '<div class="ipa-fill-panel"><div class="ipa-fill-fields">'+groupedFields(model)+'</div>'+
+            '<section class="ipa-review-screen" hidden><h2>'+(en?'Review completed form':'Semak borang diisi')+'</h2><p class="ipa-review-message">'+(en?'Check your entries, copy and paste into WhatsApp.':'Semak maklumat, salin dan tampal ke WhatsApp.')+'</p><div class="ipa-flow-actions"><button type="button" class="ipa-flow-primary" onclick="copyCompletedForm()">'+(en?'Copy Form':'Copy Borang')+'</button><a class="ipa-flow-secondary ipa-whatsapp" href="'+WHATSAPP_URL+'" target="_blank" rel="noopener noreferrer">WhatsApp</a></div><pre id="ipa-completed-preview" class="ipa-preview-text ipa-flow-preview"></pre><button type="button" class="ipa-flow-reset" onclick="clearFormEntries()">'+ui.reset+'</button></section>'+
+            '<div class="ipa-guidance-footer"><details class="ipa-guidance"><summary>'+(en?'Guide, privacy and terms':'Panduan, privasi & terma')+'</summary><div class="ipa-guidance-body"><h3>'+(en?'Privacy':'Privasi')+'</h3><p class="ipa-fill-privacy">'+safeText(ui.memory)+'</p>'+
+            (locked?'<h3>'+safeText(ui.locked)+'</h3><pre class="ipa-preview-text">'+safeText(locked)+'</pre>':'')+'</div></details></div></div>';
     }
     function populateFillPanel(model){
         const draft=draftFor(currentPage,currentLang);
@@ -1725,12 +1799,13 @@ function fieldMarkup(f){
         });
         formatCompletedPreview(model,draft);
         updateFillProgress(panel,model,draft);
-        const locked=panel.querySelector('.ipa-fill-details pre:not(#ipa-completed-preview)');
+        const locked=panel.querySelector('.ipa-guidance-body pre');
         if(locked)formattedPreview(locked,model.items.filter(it=>it.type==='locked').map(it=>it.line).join('\n'));
     }
     function setFormMode(mode){
         if(mode==='fill'&&!buildFillModel(currentPage,currentLang,draftFor(currentPage,currentLang)).fields.length)return;
         formMode=mode;
+        if(mode==='fill'){const draft=draftFor(currentPage,currentLang);draft.flowReview=false;draft.flowIndex=0;}
         render();
         window.scrollTo({top:0,behavior:'auto'});
     }
@@ -1754,32 +1829,31 @@ function fieldMarkup(f){
         if(!Object.values(draft.values).some(Boolean)&&draft.eduCount===1&&draft.workCount===1&&!draft.languageCount)return;
         if(Object.values(draft.values).some(Boolean)&&!window.confirm(fillUI[currentLang].resetConfirm))return;
         draft.values=Object.create(null);
-        draft.extraWork=0;draft.extraEducation=0;draft.eduCount=1;draft.workCount=1;draft.languageCount=0;
+        draft.extraWork=0;draft.extraEducation=0;draft.eduCount=1;draft.workCount=1;draft.languageCount=0;draft.flowIndex=0;draft.flowReview=false;
         render();
         window.scrollTo({top:0,behavior:'auto'});
     }
     function sectionList(){return [...document.querySelectorAll('.ipa-fill-section')].filter(section=>section.querySelector('[data-fill-key]'));}
     function configureFillNavigation(panel){
-        const picker=panel.querySelector('#ipa-section-jump');
-        const groups=sectionList();
-        groups.forEach((g,i)=>{
-            const option=document.createElement('option');option.value=g.dataset.group;option.textContent=g.querySelector('.ipa-section-title').textContent;picker.append(option);
+        const groups=sectionList(),draft=draftFor(currentPage,currentLang);
+        draft.flowIndex=Math.max(0,Math.min(draft.flowIndex||0,Math.max(0,groups.length-1)));
+        const review=!!draft.flowReview;
+        const steps=panel.querySelector('.ipa-fill-fields'),guide=panel.querySelector('.ipa-guidance-footer'),reviewPanel=panel.querySelector('.ipa-review-screen');
+        steps.hidden=review;guide.hidden=false;reviewPanel.hidden=!review;
+        panel.querySelectorAll('.ipa-fill-section').forEach(g=>{
+            const idx=groups.indexOf(g);
+            if(idx<0){const body=panel.querySelector('.ipa-guidance-body');const contents=g.querySelector('.ipa-fill-section-body');if(contents)body.prepend(contents);g.remove();return;}
+            g.hidden=idx!==draft.flowIndex;
+            g.open=idx===draft.flowIndex;
             const nav=g.querySelector('.ipa-mobile-section-nav');
-            if(nav){
-                nav.firstElementChild.disabled=i===0;
-                if(i===groups.length-1)nav.lastElementChild.textContent=currentLang==='bm'?'Semak Isian':'Review Entries';
-            }
-            g.addEventListener('toggle',()=>{if(g.open&&window.matchMedia('(max-width:639px)').matches){picker.value=g.dataset.group;}});
-            if(g.open)picker.value=g.dataset.group;
+            if(nav){nav.firstElementChild.hidden=idx===0;nav.lastElementChild.textContent=idx===groups.length-1?(currentLang==='bm'?'Semak Isian':'Review Entries'):(currentLang==='bm'?'Seterusnya':'Next');}
+            const summary=g.querySelector('summary');summary.addEventListener('click',e=>e.preventDefault());
         });
     }
     function jumpToFillSection(value){
-        if(!value)return;
-        const g=sectionList().find(section=>section.dataset.group===String(value));
-        if(!g)return;
-        if(window.matchMedia('(max-width:639px)').matches)document.querySelectorAll('.ipa-fill-section').forEach(section=>{if(section!==g)section.open=false;});
-        g.open=true;g.scrollIntoView({block:'start',behavior:'auto'});
-        const picker=document.getElementById('ipa-section-jump');if(picker)picker.value=g.dataset.group;
+        const groups=sectionList(),idx=groups.findIndex(g=>g.dataset.group===String(value));if(idx<0)return;
+        const draft=draftFor(currentPage,currentLang);draft.flowIndex=idx;draft.flowReview=false;
+        render();window.scrollTo({top:0,behavior:'auto'});
     }
     function moveFillSection(value,step){
         const groups=sectionList(),index=groups.findIndex(g=>g.dataset.group===String(value));
@@ -1787,7 +1861,18 @@ function fieldMarkup(f){
         if(index+step>=groups.length){reviewFilledForm();return;}
         if(index+step>=0)jumpToFillSection(groups[index+step].dataset.group);
     }
-    function reviewFilledForm(){const el=document.getElementById('ipa-completed-preview');if(el){const parent=el.closest('details');parent.open=true;parent.scrollIntoView({block:'start',behavior:'auto'});}}
+    function reviewFilledForm(){
+        const draft=draftFor(currentPage,currentLang);draft.flowReview=true;render();window.scrollTo({top:0,behavior:'auto'});
+    }
+    function flowBack(){
+        if(formMode==='fill'){
+            const draft=draftFor(currentPage,currentLang);
+            if(draft.flowReview){draft.flowReview=false;render();window.scrollTo({top:0,behavior:'auto'});return;}
+            if((draft.flowIndex||0)>0){draft.flowIndex--;render();window.scrollTo({top:0,behavior:'auto'});return;}
+        }
+        if(formMode==='choose'){navigateTo('landing');return;}
+        formMode='choose';render();window.scrollTo({top:0,behavior:'auto'});
+    }
     function copyCompletedForm(){
         const draft=draftFor(currentPage,currentLang);
         const text=completedText(buildFillModel(currentPage,currentLang,draft),draft.values);
@@ -1829,7 +1914,7 @@ function fieldMarkup(f){
 
         function navigateTo(page) {
             currentPage = page;
-            formMode = 'preview';
+            formMode = 'choose';
             const backBtn = document.getElementById('floating-back');
             if (page === 'landing') {
                 backBtn.classList.add('hidden');
@@ -1844,13 +1929,14 @@ function fieldMarkup(f){
 
         function toggleLang() {
             currentLang = currentLang === 'bm' ? 'en' : 'bm';
-            if(currentPage !== 'landing' && !buildFillModel(currentPage,currentLang,draftFor(currentPage,currentLang)).fields.length)formMode='preview';
+            if(currentPage !== 'landing' && formMode==='fill' && !buildFillModel(currentPage,currentLang,draftFor(currentPage,currentLang)).fields.length)formMode='choose';
             render();
         }
 
         function render() {
             const root = document.getElementById('app-root');
             document.getElementById('lang-label').innerText = currentLang === 'bm' ? 'English' : 'B. Melayu';
+            document.body.classList.toggle('ipa-dedicated-flow', currentPage !== 'landing');
 
             if (currentPage === 'landing') {
                 root.innerHTML = `
@@ -1923,56 +2009,19 @@ function fieldMarkup(f){
                     </div>
                 `;
             } else {
-                const template = templates[currentPage];
-                const draft = draftFor(currentPage,currentLang);
-                const model = buildFillModel(currentPage,currentLang,draft);
-                const canFill = model.fields.length > 0;
-                const filling = formMode === 'fill' && canFill;
-                const ui=fillUI[currentLang];
-                root.innerHTML = `
-                    <div class="ipa-form-detail ${filling ? 'ipa-fill-active' : ''} fade-in-content w-full max-w-5xl px-4 py-8 sm:py-12 relative overflow-hidden mt-16 sm:mt-20">
-                        <div class="ipa-form-card bg-white rounded-[2rem] sm:rounded-[3rem] border border-slate-100 shadow-2xl shadow-slate-200/50 overflow-hidden flex flex-col">
-                            <div class="ipa-form-toolbar p-6 sm:p-10 border-b border-slate-50 flex flex-col sm:flex-row sm:items-center justify-between gap-6 bg-white/80 backdrop-blur-xl sticky top-0 z-20">
-                                <div class="flex flex-col gap-1 text-left">
-                                    <h2 class="text-xl sm:text-3xl font-black text-slate-800 leading-tight">
-                                        ${template.title[currentLang]}
-                                    </h2>
-                                    <div class="ipa-form-mode" role="group">
-                                        <button type="button" aria-pressed="${!filling}" onclick="setFormMode('preview')">${ui.empty}</button>
-                                        <button type="button" aria-pressed="${filling}" ${canFill ? '' : 'disabled'} onclick="setFormMode('fill')">${ui.fill}</button>
-                                    </div>
-                                    ${canFill ? '' : `<p class="ipa-fill-note">${ui.unavailable}</p>`}
-                                </div>
-                                <div class="ipa-form-actions flex flex-wrap gap-3">
-                                    <button onclick="${filling ? 'copyCompletedForm()' : `copyText(templates['${currentPage}'].text['${currentLang}'])`}" class="group flex items-center justify-center gap-3 bg-slate-900 text-white px-6 py-4 rounded-2xl hover:bg-pink-600 active:scale-95 transition-all shadow-xl shadow-slate-200">
-                                        <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="group-hover:-rotate-12 transition-transform"><rect width="14" height="14" x="8" y="8" rx="2" ry="2"/><path d="M4 16c-1.1 0-2-.9-2-2V4c0-1.1.9-2 2-2h10c1.1 0 2 .9 2 2"/></svg>
-                                        <span class="font-bold sm:text-lg">${filling ? ui.copy : content[currentLang].copyBtn}</span>
-                                    </button>
-                                    <a href="${WHATSAPP_URL}" target="_blank" class="group flex items-center justify-center gap-3 bg-green-500 text-white px-6 py-4 rounded-2xl hover:bg-green-600 active:scale-95 transition-all shadow-xl shadow-green-100">
-                                        <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="group-hover:scale-110 transition-transform"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"/></svg>
-                                        <span class="font-bold sm:text-lg">${content[currentLang].whatsappBtn}</span>
-                                    </a>
-                                </div>
-                            </div>
-                            
-                            <div class="ipa-form-body p-4 sm:p-10 bg-slate-50 flex-grow min-h-[500px]">
-                                <div class="ipa-form-paper bg-white p-6 sm:p-14 rounded-3xl border border-slate-200 shadow-sm relative overflow-hidden">
-                                    <div class="absolute inset-0 opacity-[0.03] pointer-events-none" style="background-image: radial-gradient(#000 0.5px, transparent 0.5px); background-size: 24px 24px;"></div>
-                                    ${filling ? renderFillPanel(model) : `<pre class="ipa-preview-text relative text-left whitespace-pre-wrap break-words text-xs sm:text-base text-slate-700 leading-[1.8] sm:leading-[2] overflow-x-auto max-w-full selection:bg-pink-100 selection:text-pink-600">
-${safeText(template.text[currentLang])}
-                                    </pre>`}
-                                </div>
-                            </div>
-                        </div>
-
-                        <div class="ipa-form-hint mt-8 p-6 sm:p-10 bg-slate-900 rounded-[2rem] text-slate-300 text-center shadow-xl shadow-slate-200">
-                            <p class="text-sm sm:text-lg font-medium leading-relaxed">
-                                ${content[currentLang].hint}
-                            </p>
-                        </div>
-                    </div>
-                `;
-                if(filling)populateFillPanel(model);else formattedPreview(document.querySelector(".ipa-form-paper .ipa-preview-text"),template.text[currentLang]);
+                const template=templates[currentPage],draft=draftFor(currentPage,currentLang),model=buildFillModel(currentPage,currentLang,draft),ui=fillUI[currentLang],en=currentLang==='en';
+                const canFill=model.fields.length>0;
+                if(formMode==='fill'&&!canFill)formMode='choose';
+                const header='<header class="ipa-flow-header"><button type="button" onclick="flowBack()" class="ipa-flow-back" aria-label="'+(en?'Back':'Kembali')+'"><svg width="23" height="23" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m15 18-6-6 6-6"/></svg></button><h1>'+safeText(template.title[currentLang])+'</h1><button type="button" class="ipa-flow-lang" onclick="toggleLang()">'+(en?'BM':'EN')+'</button></header>';
+                let body='';
+                if(formMode==='choose'){
+                    body='<section class="ipa-flow-choice"><h2>'+(en?'How would you like to fill in the form?':'Pilih cara isi borang')+'</h2><button type="button" class="ipa-choice-option" onclick="setFormMode(\'fill\')" '+(canFill?'':'disabled')+'><span class="ipa-choice-symbol">✎</span><span><strong>'+ui.fill+'</strong><small>'+(en?'Fill in the form directly here':'Isi maklumat terus di sini')+'</small></span><span class="ipa-choice-arrow">›</span></button><button type="button" class="ipa-choice-option" onclick="setFormMode(\'preview\')"><span class="ipa-choice-symbol">▤</span><span><strong>'+ui.empty+'</strong><small>'+(en?'Copy template and fill in manually':'Salin teks dan isi sendiri')+'</small></span><span class="ipa-choice-arrow">›</span></button>'+(canFill?'':'<p class="ipa-review-message">'+ui.unavailable+'</p>')+'</section>';
+                }else if(formMode==='preview'){
+                    body='<section class="ipa-blank-screen"><div class="ipa-flow-actions"><button type="button" class="ipa-flow-primary" onclick="copyText(templates[currentPage].text[currentLang])">'+safeText(content[currentLang].copyBtn)+'</button><a class="ipa-flow-secondary ipa-whatsapp" href="'+WHATSAPP_URL+'" target="_blank" rel="noopener noreferrer">WhatsApp</a></div><pre class="ipa-preview-text ipa-flow-preview"></pre><p class="ipa-review-message">'+safeText(content[currentLang].hint)+'</p></section>';
+                }else body=renderFillPanel(model);
+                root.innerHTML='<div class="ipa-flow-shell">'+header+'<div class="ipa-flow-content">'+body+'</div></div>';
+                if(formMode==='fill')populateFillPanel(model);
+                else if(formMode==='preview')formattedPreview(document.querySelector('.ipa-flow-preview'),template.text[currentLang].replace(/\n{3,}/g,'\n\n'));
             }
         }
 
