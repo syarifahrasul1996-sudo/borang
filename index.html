@@ -2001,7 +2001,6 @@ Malay or English letter?`
             }
             if(marker>=0)items.splice(marker,0,...extras);
         }
-        if(page==='leave')items.push({type:'field',line:'',fields:[modelField('letter-language',lang==='bm'?'Bahasa surat':'Letter language','letter-language','text')]});
         return {blank,items,fields:items.flatMap(item=>['extra-work','extra-education','extra-language'].includes(item.type)?item.items.flatMap(it=>it.fields):item.fields),canAddWork:workInsert>=0&&workTemplate.length>0};
     }
     function filledLine(item, values){
